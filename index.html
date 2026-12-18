@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Признание в любви ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Montserrat:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        .heart {
+            position: fixed;
+            top: -10vh;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 20px;
+            animation: fall linear infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        .container {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 40px 30px;
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #880e4f;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.5);
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #6a1b4d;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        .songs-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .song-btn {
+            background: linear-gradient(45deg, #ec407a, #f06292);
+            border: none;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(236, 64, 122, 0.4);
+        }
+        .song-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(236, 64, 122, 0.6);
+        }
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal {
+            background: white;
+            border-radius: 25px;
+            padding: 30px 25px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        .modal-close {
+            position: sticky;
+            top: 0;
+            float: right;
+            background: #f06292;
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 1.3rem;
+            cursor: pointer;
+        }
+        .modal-close:hover { background: #c2185b; }
+        .modal h2 {
+            font-family: 'Dancing Script', cursive;
+            color: #880e4f;
+            font-size: 2rem;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .modal-lyrics {
+            white-space: pre-wrap;
+            line-height: 1.8;
+            color: #333;
+            font-size: 1rem;
+            text-align: center;
+        }
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .container { padding: 25px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Я тебя люблю ❤️</h1>
+        <p class="subtitle">
+            Здесь собраны слова, которые я хочу тебе сказать.<br>
+            Нажми на кнопку, чтобы прочитать текст песни.
+        </p>
+        <div class="songs-grid" id="songsContainer"></div>
+    </div>
+
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <button class="modal-close" id="modalClose" aria-label="Закрыть">✕</button>
+            <h2 id="modalTitle"></h2>
+            <div class="modal-lyrics" id="modalLyrics"></div>
+        </div>
+    </div>
+
+    <script>
+        // СПИСОК ПЕСЕН (пока заглушки — потом заменим на твои тексты)
+        const songs = [
+            {
+                title: "Песня 1",
+                lyrics: `Здесь скоро будет текст первой песни.
+Пришли мне текст, и я его сюда вставлю.`
+            },
+            {
+                title: "Песня 2",
+                lyrics: `Здесь скоро будет текст второй песни.`
+            },
+            {
+                title: "Песня 3",
+                lyrics: `Здесь скоро будет текст третьей песни.`
+            }
+        ];
+
+        const songsContainer = document.getElementById('songsContainer');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalLyrics = document.getElementById('modalLyrics');
+        const modalClose = document.getElementById('modalClose');
+
+        songs.forEach((song) => {
+            const btn = document.createElement('button');
+            btn.className = 'song-btn';
+            btn.textContent = song.title;
+            btn.addEventListener('click', () => {
+                modalTitle.textContent = song.title;
+                modalLyrics.textContent = song.lyrics;
+                modalOverlay.classList.add('active');
+            });
+            songsContainer.appendChild(btn);
+        });
+
+        function closeModal() {
+            modalOverlay.classList.remove('active');
+        }
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 6000);
+        }
+        setInterval(createHeart, 300);
+    </script>
+</body>
+</html>
