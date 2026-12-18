@@ -33,7 +33,6 @@
     position: relative;
   }
 
-  /* 2026 Aurora фон */
   .aurora {
     position: fixed;
     inset: 0;
@@ -57,7 +56,6 @@
     100% { transform: translate(40px, -35px) scale(1.12); }
   }
 
-  /* Телефон / Telegram окно */
   .tg-app {
     position: relative;
     z-index: 2;
@@ -75,7 +73,6 @@
     overflow: hidden;
   }
 
-  /* Шапка Telegram */
   .tg-header {
     padding: 14px 16px;
     background: rgba(15, 18, 29, 0.82);
@@ -129,7 +126,6 @@
     letter-spacing: 0.4px;
   }
 
-  /* Закреп */
   .pinned {
     background: rgba(124, 58, 237, 0.16);
     border-bottom: 1px solid var(--tg-border);
@@ -148,7 +144,6 @@
     background: linear-gradient(#ec4899, #a855f7);
   }
 
-  /* Лента чата */
   .chat {
     flex: 1;
     overflow-y: auto;
@@ -193,7 +188,6 @@
     box-shadow: 0 8px 24px rgba(236, 72, 153, 0.32);
   }
 
-  /* Специальное сообщение со строками песни */
   .bubble.love-quote {
     background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(236, 72, 153, 0.92));
     border: 1px solid rgba(255, 255, 255, 0.35);
@@ -234,7 +228,85 @@
   }
   .ticks { color: #67e8f9; font-weight: 700; }
 
-  /* Стикер-карточки */
+  /* ===== TELEGRAM MUSIC PLAYER BUBBLE ===== */
+  .music-player {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 4px;
+    min-width: 260px;
+  }
+  .disc-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+  .disc {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle at center, #fdf4ff 0%, #fdf4ff 18%, #111827 19%, #374151 55%, #111827 100%);
+    border: 2px solid rgba(255,255,255,0.4);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .disc.spinning { animation: spinDisc 4s linear infinite; }
+  @keyframes spinDisc { to { transform: rotate(360deg); } }
+
+  .play-btn-circle {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: none;
+    background: #ec4899;
+    color: white;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(236, 72, 153, 0.8);
+  }
+
+  .player-info { flex: 1; min-width: 0; }
+  .track-title {
+    font-size: 12.5px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 5px;
+  }
+  .progress-wrap {
+    height: 6px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 999px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 4px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 999px;
+    box-shadow: 0 0 8px #fff;
+  }
+  .time-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    opacity: 0.85;
+  }
+
   .sticker-pack {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -260,7 +332,6 @@
   .sticker-emoji { font-size: 30px; display: block; margin-bottom: 4px; }
   .sticker-label { font-size: 11px; color: #e2e8f0; font-weight: 600; }
 
-  /* Голосовое сообщение */
   .voice-bubble {
     display: flex;
     align-items: center;
@@ -301,7 +372,6 @@
     50% { height: 24px; }
   }
 
-  /* Реакции */
   .reactions-bar {
     display: flex;
     gap: 8px;
@@ -328,7 +398,6 @@
   }
   .react-pill:active { transform: scale(0.92); }
 
-  /* Кнопки песен */
   .songs-panel {
     padding: 10px 14px 12px;
     background: rgba(15, 18, 29, 0.85);
@@ -374,7 +443,6 @@
   .song-btn:active { transform: scale(0.96); }
   .song-btn.full { grid-column: 1 / -1; }
 
-  /* Модалка */
   .modal-overlay {
     position: fixed;
     inset: 0;
@@ -390,7 +458,7 @@
   .modal-card {
     width: 100%;
     max-width: 420px;
-    max-height: 80vh;
+    max-height: 82vh;
     background: rgba(22, 26, 40, 0.95);
     border: 1px solid rgba(255,255,255,0.14);
     border-radius: 28px;
@@ -437,7 +505,6 @@
   .modal-lyrics::-webkit-scrollbar { width: 4px; }
   .modal-lyrics::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 4px; }
 
-  /* Летящие эмодзи */
   .floating-emoji {
     position: fixed;
     pointer-events: none;
@@ -460,7 +527,6 @@
 </div>
 
 <div class="tg-app">
-  <!-- Шапка -->
   <div class="tg-header">
     <div class="avatar">💖<div class="online-dot"></div></div>
     <div class="tg-info">
@@ -470,7 +536,6 @@
     <div class="tg-badge">2026</div>
   </div>
 
-  <!-- Закреп -->
   <div class="pinned">
     <div class="pinned-line"></div>
     <div>
@@ -479,7 +544,6 @@
     </div>
   </div>
 
-  <!-- Чат -->
   <div class="chat" id="chat">
     <div class="msg-row">
       <div class="bubble other">
@@ -496,14 +560,32 @@
       </div>
     </div>
 
+    <!-- 🎵 МУЗЫКАЛЬНЫЙ ПЛЕЕР TELEGRAM -->
     <div class="msg-row me">
-      <div class="bubble me">
-        Карина, ты — мой любимый человек. С тобой даже обычный день превращается в лучший вайб на свете 🔥
-        <div class="meta">20:27 <span class="ticks">✓✓</span></div>
+      <div class="bubble me" style="width: 88%;">
+        <div class="music-player">
+          <div class="disc-wrap">
+            <div class="disc" id="discIcon">🎵</div>
+            <button class="play-btn-circle" id="mainPlayBtn" onclick="toggleMainAudio()">▶</button>
+          </div>
+          <div class="player-info">
+            <div class="track-title">GONE.Fludd — КАК ДЕЛИШКИ</div>
+            <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="time-row">
+              <span id="currentTime">0:00</span>
+              <span id="durationTime">0:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="meta">♪ нажми ▶ <span class="ticks">✓✓</span></div>
       </div>
     </div>
 
-    <!-- 🔥 ОТДЕЛЬНОЕ СООБЩЕНИЕ СО СТРОКАМИ ИЗ ПЕСНИ GONE.Fludd -->
+    <audio id="mainAudio" src="kak-delishki.mp3" preload="metadata"></audio>
+
+    <!-- Строки из песни -->
     <div class="msg-row me">
       <div class="bubble me love-quote">
         <span class="quote-tag">🎵 GONE.Fludd — Как делишки</span>
@@ -536,7 +618,6 @@
       </div>
     </div>
 
-    <!-- Реакции -->
     <div class="msg-row me">
       <div>
         <div class="reactions-bar">
@@ -549,7 +630,6 @@
       </div>
     </div>
 
-    <!-- Стикерпак -->
     <div class="msg-row">
       <div class="bubble other" style="max-width: 96%;">
         <div style="font-weight: 700; margin-bottom: 8px; font-size: 13px; color: #f9a8d4;">
@@ -585,14 +665,12 @@
     </div>
   </div>
 
-  <!-- Кнопки песен -->
   <div class="songs-panel">
     <div class="songs-title">🎵 Тексты песен для Карины — нажми на кнопку</div>
     <div class="songs-grid" id="songsContainer"></div>
   </div>
 </div>
 
-<!-- Модалка -->
 <div class="modal-overlay" id="modalOverlay">
   <div class="modal-card">
     <div class="modal-top">
@@ -604,12 +682,10 @@
 </div>
 
 <script>
-  // ============================================================
-  // 🎵 ПЕСНИ (сюда добавляем новые)
-  // ============================================================
   const songs = [
     {
       title: "🎵 КАК ДЕЛИШКИ — GONE.Fludd",
+      audio: "kak-delishki.mp3",
       lyrics: `Ну, как делишки?
 Е-е-е, е-е-е
 Ну, как делишки, эй?
@@ -685,7 +761,6 @@
     }
   ];
 
-  // Отрисовка кнопок
   const songsContainer = document.getElementById('songsContainer');
   songs.forEach((song, idx) => {
     const btn = document.createElement('button');
@@ -695,7 +770,6 @@
     songsContainer.appendChild(btn);
   });
 
-  // Модалка
   const modalOverlay = document.getElementById('modalOverlay');
   const modalTitle = document.getElementById('modalTitle');
   const modalLyrics = document.getElementById('modalLyrics');
@@ -705,17 +779,83 @@
     modalTitle.textContent = song.title;
     modalLyrics.textContent = song.lyrics;
     modalOverlay.classList.add('active');
+    if (song.audio) {
+      const audio = document.getElementById('mainAudio');
+      if (!audio.src.endsWith(song.audio)) {
+        audio.src = song.audio;
+      }
+      audio.play().catch(() => {});
+    }
   }
 
   function closeModal() {
     modalOverlay.classList.remove('active');
   }
-
   modalOverlay.addEventListener('click', (e) => {
     if (e.target === modalOverlay) closeModal();
   });
 
-  // Голосовая волна
+  const mainAudio = document.getElementById('mainAudio');
+  const mainPlayBtn = document.getElementById('mainPlayBtn');
+  const discIcon = document.getElementById('discIcon');
+  const progressFill = document.getElementById('progressFill');
+  const currentTimeEl = document.getElementById('currentTime');
+  const durationTimeEl = document.getElementById('durationTime');
+  const progressWrap = document.getElementById('progressWrap');
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || isNaN(sec)) return '0:00';
+    const m = Math.floor(sec / 60);
+    const s = Math.floor(sec % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function toggleMainAudio() {
+    if (mainAudio.paused) {
+      mainAudio.play().catch(() => {});
+    } else {
+      mainAudio.pause();
+    }
+  }
+
+  mainAudio.addEventListener('play', () => {
+    mainPlayBtn.textContent = '❚❚';
+    discIcon.classList.add('spinning');
+  });
+
+  mainAudio.addEventListener('pause', () => {
+    mainPlayBtn.textContent = '▶';
+    discIcon.classList.remove('spinning');
+  });
+
+  mainAudio.addEventListener('loadedmetadata', () => {
+    durationTimeEl.textContent = fmtTime(mainAudio.duration);
+  });
+
+  mainAudio.addEventListener('timeupdate', () => {
+    if (mainAudio.duration) {
+      const pct = (mainAudio.currentTime / mainAudio.duration) * 100;
+      progressFill.style.width = pct + '%';
+      currentTimeEl.textContent = fmtTime(mainAudio.currentTime);
+      durationTimeEl.textContent = fmtTime(mainAudio.duration);
+    }
+  });
+
+  mainAudio.addEventListener('ended', () => {
+    mainPlayBtn.textContent = '▶';
+    discIcon.classList.remove('spinning');
+    progressFill.style.width = '0%';
+    currentTimeEl.textContent = '0:00';
+  });
+
+  function seekAudio(e) {
+    const rect = progressWrap.getBoundingClientRect();
+    const ratio = (e.clientX - rect.left) / rect.width;
+    if (mainAudio.duration) {
+      mainAudio.currentTime = ratio * mainAudio.duration;
+    }
+  }
+
   const wave = document.getElementById('voiceWave');
   for (let i = 0; i < 18; i++) {
     const bar = document.createElement('span');
@@ -739,7 +879,6 @@
     }
   }
 
-  // Отправка стикера
   const chat = document.getElementById('chat');
   function sendSticker(emoji, text, ev) {
     const row = document.createElement('div');
@@ -756,7 +895,6 @@
     burst(emoji, ev);
   }
 
-  // Всплеск эмодзи
   function burst(emoji, ev) {
     const x = ev ? ev.clientX : window.innerWidth / 2;
     const y = ev ? ev.clientY : window.innerHeight / 2;
