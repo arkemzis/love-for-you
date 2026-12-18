@@ -5,20 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#07090c">
-<title>Карина • ВАЗ 2110 • Радиомаяк</title>
-<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#2a163f">
+<title>Карина • Радиомаяк • Sunset Wave</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800;900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --asphalt: #06080b;
-    --carbon: #10141b;
-    --carbon-2: #171d27;
-    --red: #ff2238;
-    --amber: #ffb703;
-    --cyan: #00e5ff;
-    --white: #f4f7fb;
-    --muted: #9aa7b8;
-    --border: rgba(255,255,255,0.13);
+    --ink: #fff9f5;
+    --ink-soft: rgba(255, 249, 245, 0.82);
+    --glass: rgba(255, 255, 255, 0.14);
+    --glass-strong: rgba(255, 255, 255, 0.22);
+    --glass-border: rgba(255, 255, 255, 0.36);
+    --peach: #ffb085;
+    --coral: #ff7e8b;
+    --gold: #ffe29a;
+    --lavender: #c7a6ff;
+    --aqua: #8be9fd;
+    --shadow: 0 22px 60px rgba(24, 10, 42, 0.45);
   }
 
   * {
@@ -33,9 +35,9 @@
     width: 100%;
     height: 100%;
     height: 100dvh;
-    background: #030406;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    color: var(--white);
+    background: #1b1030;
+    font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--ink);
     overflow: hidden;
     overscroll-behavior: none;
     touch-action: manipulation;
@@ -44,16 +46,17 @@
     justify-content: center;
   }
 
+  /* Оболочка под iPhone 11 */
   .app-shell {
     position: relative;
     z-index: 2;
     width: min(100vw, 430px);
     height: 100dvh;
     max-height: 890px;
-    background: #090c11;
-    border-radius: 30px;
+    border-radius: 34px;
     overflow: hidden;
-    box-shadow: 0 30px 90px rgba(0,0,0,0.92), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    background: linear-gradient(180deg, #2b1752 0%, #6c3483 32%, #e86f88 68%, #ffb784 100%);
+    box-shadow: 0 34px 90px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.22) inset;
     display: flex;
     flex-direction: column;
     transform: translateZ(0);
@@ -68,282 +71,305 @@
     }
   }
 
-  /* ==== Ночной фон: небо, луна, город, девушка на фоне, дорога ==== */
-  .night-scene {
+  /* ==== ЗАКАТНЫЙ ФОН ==== */
+  .sky-layer {
     position: absolute;
     inset: 0;
     z-index: 1;
     overflow: hidden;
-    background: linear-gradient(180deg, #05070e 0%, #0f0d20 32%, #22111f 58%, #0a0c10 100%);
+    background: linear-gradient(180deg, #24124a 0%, #5f2d84 30%, #d85c86 60%, #ff9a76 82%, #ffd08a 100%);
   }
 
-  .moon {
+  /* Солнце у горизонта */
+  .sun-orb {
     position: absolute;
-    top: 54px;
-    right: 34px;
-    width: 46px;
-    height: 46px;
+    left: 50%;
+    bottom: 18%;
+    width: 168px;
+    height: 168px;
     border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff8dc, #ffd166 70%, rgba(255,183,3,0.2) 100%);
-    box-shadow: 0 0 34px rgba(255,183,3,0.55);
-    opacity: 0.85;
-  }
-
-  .stars {
-    position: absolute;
-    inset: 0 0 48% 0;
-    background-image:
-      radial-gradient(1px 1px at 12% 22%, #fff, transparent),
-      radial-gradient(1px 1px at 32% 38%, rgba(255,255,255,0.7), transparent),
-      radial-gradient(1.5px 1.5px at 54% 15%, #ffd166, transparent),
-      radial-gradient(1px 1px at 74% 30%, #fff, transparent),
-      radial-gradient(1px 1px at 88% 46%, rgba(0,229,255,0.8), transparent),
-      radial-gradient(1px 1px at 44% 54%, rgba(255,255,255,0.6), transparent);
-    opacity: 0.8;
-  }
-
-  .neon-sunset {
-    position: absolute;
-    left: -15%;
-    right: -15%;
-    top: 22%;
-    height: 210px;
-    background: radial-gradient(ellipse at center, rgba(255,34,56,0.35) 0%, rgba(255,183,3,0.16) 45%, transparent 72%);
-    pointer-events: none;
-  }
-
-  /* Дальний город (двигается при движении) */
-  .skyline-track {
-    position: absolute;
-    left: 0;
-    bottom: 36%;
-    width: 200%;
-    height: 112px;
-    display: flex;
-    align-items: flex-end;
-    opacity: 0.8;
-    will-change: transform;
-    animation: skylineMove 14s linear infinite;
-  }
-  .app-shell:not(.playing) .skyline-track,
-  .app-shell:not(.playing) .road-dashes,
-  .app-shell:not(.playing) .road-lights,
-  .app-shell:not(.playing) .speed-lines {
-    animation-play-state: paused;
-  }
-
-  @keyframes skylineMove {
-    from { transform: translate3d(0,0,0); }
-    to   { transform: translate3d(-50%,0,0); }
-  }
-
-  .skyline-group {
-    width: 50%;
-    height: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-  }
-
-  .bldg {
-    background: #0b0e16;
-    border-top: 2px solid rgba(255,183,3,0.35);
-    position: relative;
-  }
-  .bldg::after {
-    content: "";
-    position: absolute;
-    inset: 7px 3px;
-    background-image: radial-gradient(rgba(255,183,3,0.75) 1px, transparent 1px);
-    background-size: 6px 8px;
-    opacity: 0.45;
-  }
-  .bldg:nth-child(1) { width: 16%; height: 52px; }
-  .bldg:nth-child(2) { width: 14%; height: 86px; }
-  .bldg:nth-child(3) { width: 18%; height: 64px; }
-  .bldg:nth-child(4) { width: 15%; height: 102px; }
-  .bldg:nth-child(5) { width: 17%; height: 72px; }
-
-  /* Девушка на фоне (Карина) — неоновый силуэт */
-  .bg-girl {
-    position: absolute;
-    right: 10px;
-    bottom: 34%;
-    width: 138px;
-    height: 232px;
-    z-index: 3;
-    pointer-events: none;
-    filter: drop-shadow(0 0 14px rgba(255,34,56,0.45));
-  }
-
-  .girl-name-neon {
-    position: absolute;
-    right: 18px;
-    bottom: calc(34% + 224px);
-    z-index: 4;
-    font-family: 'Russo One', sans-serif;
-    font-size: 14px;
-    letter-spacing: 3px;
-    color: #ffd1d6;
-    text-shadow: 0 0 10px #ff2238, 0 0 22px rgba(255,34,56,0.8), 0 0 34px rgba(0,229,255,0.5);
+    transform: translateX(-50%);
+    background: radial-gradient(circle at 42% 38%, #fff7d6 0%, #ffe29a 38%, #ffb085 72%, rgba(255,126,139,0) 100%);
+    box-shadow: 0 0 80px rgba(255, 210, 140, 0.65);
     opacity: 0.92;
     pointer-events: none;
   }
 
-  /* Дорога */
-  .road {
+  /* Мягкие стеклянные сферы */
+  .aura-orb {
     position: absolute;
-    left: 0; right: 0; bottom: 0;
-    height: 36%;
-    background: linear-gradient(180deg, #171b23 0%, #0b0d12 100%);
-    border-top: 2px solid rgba(255,255,255,0.15);
-    overflow: hidden;
-  }
-
-  .road-curb {
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 5px;
-    background: repeating-linear-gradient(90deg, var(--red) 0 16px, #f8fafc 16px 32px);
-    opacity: 0.75;
-  }
-
-  .road-dashes {
-    position: absolute;
-    top: 48%;
-    left: -100%;
-    width: 300%;
-    height: 8px;
-    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 42px, transparent 42px 88px);
-    animation: roadMove 0.5s linear infinite;
-    will-change: transform;
-  }
-
-  @keyframes roadMove {
-    from { transform: translate3d(0,0,0); }
-    to   { transform: translate3d(-88px,0,0); }
-  }
-
-  .road-lights {
-    position: absolute;
-    top: 12px;
-    left: -100%;
-    width: 300%;
-    height: 18px;
-    background: repeating-linear-gradient(90deg, rgba(255,183,3,0.65) 0 12px, transparent 12px 130px);
-    animation: roadMove 0.95s linear infinite;
-    will-change: transform;
-  }
-
-  .speed-lines {
-    position: absolute;
-    inset: 38% 0 36% 0;
-    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 22px);
-    animation: speedShift 0.35s linear infinite;
+    border-radius: 50%;
     pointer-events: none;
-    opacity: 0.55;
+    will-change: transform;
   }
-  @keyframes speedShift {
-    from { transform: translate3d(0,0,0); }
-    to   { transform: translate3d(-40px,0,0); }
+  .orb-a {
+    width: 240px; height: 240px;
+    top: -70px; left: -80px;
+    background: radial-gradient(circle, rgba(199,166,255,0.55), rgba(199,166,255,0) 70%);
+    animation: floatA 11s ease-in-out infinite alternate;
+  }
+  .orb-b {
+    width: 220px; height: 220px;
+    top: 26%; right: -70px;
+    background: radial-gradient(circle, rgba(139,233,253,0.45), rgba(139,233,253,0) 70%);
+    animation: floatB 13s ease-in-out infinite alternate;
+  }
+  .orb-c {
+    width: 260px; height: 260px;
+    bottom: 14%; left: -90px;
+    background: radial-gradient(circle, rgba(255,126,139,0.48), rgba(255,126,139,0) 70%);
+    animation: floatA 15s ease-in-out infinite alternate-reverse;
   }
 
-  /* ==== Верхняя панель ==== */
-  .dash-header {
+  @keyframes floatA {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(24px, -22px, 0) scale(1.08); }
+  }
+  @keyframes floatB {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to   { transform: translate3d(-22px, 18px, 0) scale(1.1); }
+  }
+
+  /* Искры */
+  .sparkles {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 18% 22%, rgba(255,255,255,0.9), transparent),
+      radial-gradient(1.5px 1.5px at 76% 16%, rgba(255,226,154,0.9), transparent),
+      radial-gradient(1px 1px at 42% 38%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 84% 44%, rgba(139,233,253,0.85), transparent),
+      radial-gradient(1px 1px at 26% 58%, rgba(255,255,255,0.65), transparent);
+    opacity: 0.85;
+    pointer-events: none;
+  }
+
+  /* Горизонт / волны моря */
+  .sea-waves {
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    bottom: 0;
+    height: 24%;
+    pointer-events: none;
+  }
+  .wave-band {
+    position: absolute;
+    left: 0; right: 0;
+    border-radius: 50% 50% 0 0;
+  }
+  .wave-1 {
+    bottom: 0; height: 110px;
+    background: rgba(43, 23, 82, 0.42);
+    animation: waveSway 6s ease-in-out infinite alternate;
+  }
+  .wave-2 {
+    bottom: 0; height: 74px;
+    background: rgba(43, 23, 82, 0.62);
+    animation: waveSway 8s ease-in-out infinite alternate-reverse;
+  }
+  @keyframes waveSway {
+    from { transform: translate3d(-14px, 0, 0); }
+    to   { transform: translate3d(14px, -4px, 0); }
+  }
+
+  /* ==== ВЕРХНЯЯ ПАНЕЛЬ ==== */
+  .top-hud {
     position: relative;
     z-index: 30;
     padding: calc(12px + env(safe-area-inset-top)) 14px 8px;
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: linear-gradient(180deg, rgba(0,0,0,0.72), transparent);
+    flex-direction: column;
+    gap: 9px;
     flex-shrink: 0;
   }
 
-  .car-badge {
+  .hud-row {
     display: flex;
+    justify-content: space-between;
     align-items: center;
     gap: 8px;
   }
 
-  .badge-box {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    color: #06131a;
-    background: linear-gradient(135deg, #d7e1ec, #9fb0c4);
-    padding: 4px 8px;
-    border-radius: 6px;
-    letter-spacing: 0.8px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
-  }
-
-  .badge-title {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.1;
-  }
-  .badge-title strong {
-    font-family: 'Russo One', sans-serif;
-    font-size: 13px;
-    letter-spacing: 0.8px;
-    color: var(--white);
-  }
-  .badge-title span {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 9.5px;
-    color: var(--amber);
-    letter-spacing: 1px;
-  }
-
-  .speed-box {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 12px;
-    color: var(--cyan);
-    background: rgba(0,0,0,0.55);
-    border: 1px solid rgba(0,229,255,0.35);
-    padding: 5px 9px;
-    border-radius: 8px;
-    display: flex;
+  .beacon-pill {
+    display: inline-flex;
     align-items: center;
-    gap: 6px;
-    box-shadow: 0 0 14px rgba(0,229,255,0.2);
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--ink);
   }
 
-  /* ==== Зона текста песни ==== */
-  .lyrics-zone {
+  .beacon-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+  .app-shell.playing .beacon-dot {
+    animation: dotPulse 1s infinite;
+  }
+  @keyframes dotPulse { 50% { opacity: 0.35; transform: scale(0.8); } }
+
+  .hud-timer {
+    font-variant-numeric: tabular-nums;
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--ink);
+    background: rgba(25, 12, 46, 0.35);
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+
+  .seg-bars {
+    display: flex;
+    gap: 4px;
+  }
+  .seg {
+    flex: 1;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.25);
+    overflow: hidden;
+  }
+  .seg-fill {
+    width: 100%; height: 100%;
+    background: #fff;
+    border-radius: 99px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+    box-shadow: 0 0 8px rgba(255,255,255,0.8);
+  }
+
+  /* ==== ЦЕНТРАЛЬНАЯ СЦЕНА ==== */
+  .stage {
     position: relative;
-    z-index: 22;
+    z-index: 15;
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
-    padding: 10px 16px 0;
-    margin-top: 12px;
-    pointer-events: none;
+    justify-content: center;
+    padding: 6px 18px 10px;
+    min-height: 0;
   }
 
-  .lyric-stage {
-    width: 100%;
-    max-width: 346px;
-    height: 158px;
+  /* Маяк / волна */
+  .beacon-ring-wrap {
     position: relative;
+    width: 168px;
+    height: 168px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+
+  .ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255,255,255,0.36);
+    pointer-events: none;
+  }
+  .ring-1 { width: 84px; height: 84px; }
+  .ring-2 { width: 120px; height: 120px; border-color: rgba(255,226,154,0.45); }
+  .ring-3 { width: 156px; height: 156px; border-style: dashed; border-color: rgba(139,233,253,0.4); }
+
+  .app-shell.playing .ring-1 { animation: ringPulse 2.2s ease-out infinite; }
+  .app-shell.playing .ring-2 { animation: ringPulse 2.2s ease-out infinite 0.5s; }
+  .app-shell.playing .ring-3 { animation: spinRing 16s linear infinite; }
+
+  @keyframes ringPulse {
+    0% { transform: scale(0.85); opacity: 0.9; }
+    70% { transform: scale(1.12); opacity: 0.25; }
+    100% { transform: scale(1.18); opacity: 0; }
+  }
+  @keyframes spinRing {
+    to { transform: rotate(360deg); }
+  }
+
+  .beacon-core {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #fff9f0, #ffd49c 55%, #ff7e8b 100%);
+    box-shadow: 0 0 28px rgba(255, 210, 140, 0.8), 0 0 0 1px rgba(255,255,255,0.6) inset;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 26px;
+    z-index: 2;
+  }
+
+  /* Мини-эквалайзер по кругу/снизу */
+  .eq-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 4px;
+    height: 26px;
+    margin-bottom: 12px;
+  }
+  .eq-bar {
+    width: 5px;
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(180deg, #fff, var(--gold), var(--coral));
+    transform-origin: bottom center;
+    transform: scaleY(0.25);
+    opacity: 0.85;
+    will-change: transform;
+  }
+  .app-shell.playing .eq-bar {
+    animation: eqBounce 0.85s ease-in-out infinite alternate;
+  }
+  .eq-bar:nth-child(2) { animation-delay: 0.1s; }
+  .eq-bar:nth-child(3) { animation-delay: 0.22s; }
+  .eq-bar:nth-child(4) { animation-delay: 0.08s; }
+  .eq-bar:nth-child(5) { animation-delay: 0.28s; }
+  .eq-bar:nth-child(6) { animation-delay: 0.15s; }
+  .eq-bar:nth-child(7) { animation-delay: 0.32s; }
+  @keyframes eqBounce {
+    0% { transform: scaleY(0.25); }
+    100% { transform: scaleY(1); }
+  }
+
+  /* Карточка со строкой */
+  .lyric-stage {
+    position: relative;
+    width: 100%;
+    max-width: 344px;
+    height: 166px;
+    flex-shrink: 0;
   }
 
   .lyric-card {
     position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    padding: 13px 15px;
-    border-radius: 18px;
-    background: linear-gradient(145deg, rgba(13,17,24,0.9), rgba(24,20,34,0.88));
-    border: 1px solid rgba(255,255,255,0.18);
-    box-shadow: 0 14px 34px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,34,56,0.14) inset;
+    inset: 0;
+    padding: 15px 17px;
+    border-radius: 26px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.22), rgba(255,255,255,0.1));
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
     opacity: 0;
-    transform: translate3d(0, 12px, 0) scale(0.95);
-    transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22,1,0.36,1);
+    transform: translate3d(0, 14px, 0) scale(0.95);
+    transition: opacity 0.28s ease, transform 0.3s cubic-bezier(0.22,1,0.36,1);
     will-change: transform, opacity;
   }
 
@@ -354,129 +380,85 @@
 
   .lyric-tag {
     display: inline-block;
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.1px;
     text-transform: uppercase;
-    color: var(--amber);
-    background: rgba(255,183,3,0.14);
-    border: 1px solid rgba(255,183,3,0.4);
-    padding: 3px 9px;
+    color: #2c133d;
+    background: linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,226,154,0.85));
+    padding: 4px 11px;
     border-radius: 999px;
-    margin-bottom: 7px;
+    margin-bottom: 9px;
+    box-shadow: 0 4px 14px rgba(44, 19, 61, 0.18);
   }
 
   .lyric-text {
-    font-family: 'Russo One', 'Inter', sans-serif;
-    font-size: clamp(17px, 4.9vw, 23px);
-    font-weight: 700;
-    line-height: 1.18;
+    font-family: 'Unbounded', 'Manrope', sans-serif;
+    font-size: clamp(17px, 4.8vw, 22px);
+    font-weight: 800;
+    line-height: 1.24;
     color: #fff;
-    text-transform: uppercase;
-    text-shadow: 0 3px 14px rgba(0,0,0,0.78);
+    text-shadow: 0 4px 18px rgba(34, 12, 56, 0.5);
   }
 
   .lyric-card.huge .lyric-text {
-    color: var(--amber);
-    font-size: clamp(20px, 5.6vw, 27px);
-    text-shadow: 0 0 18px rgba(255,34,56,0.85);
+    font-size: clamp(20px, 5.5vw, 26px);
+    color: #fff7d6;
+    text-shadow: 0 0 22px rgba(255, 190, 120, 0.85), 0 4px 16px rgba(34, 12, 56, 0.55);
   }
 
   .lyric-sub {
-    margin-top: 5px;
-    font-size: 12px;
+    margin-top: 6px;
+    font-size: 12.5px;
     font-weight: 700;
-    color: #ffd1d6;
+    color: rgba(255, 249, 245, 0.92);
   }
 
   .lyric-caption {
-    margin-top: 7px;
-    padding-top: 6px;
-    border-top: 1px dashed rgba(255,255,255,0.18);
+    margin-top: 8px;
     font-size: 11px;
-    color: var(--muted);
-    font-family: 'Share Tech Mono', monospace;
-    line-height: 1.28;
+    font-weight: 600;
+    color: rgba(255, 249, 245, 0.72);
+    line-height: 1.3;
   }
 
-  /* ==== ВАЗ 2110 ==== */
-  .car-stage {
-    position: absolute;
-    left: 50%;
-    bottom: 23.5%;
-    width: 356px;
-    height: 168px;
-    transform: translateX(-50%);
-    z-index: 15;
-    pointer-events: none;
-  }
-
-  .car-underglow {
-    position: absolute;
-    bottom: 12px;
-    left: 34px;
-    right: 34px;
-    height: 24px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(0,229,255,0.85) 0%, rgba(255,34,56,0.45) 55%, transparent 78%);
-    opacity: 0.8;
-    filter: blur(2px);
-  }
-  .app-shell:not(.playing) .car-underglow {
-    opacity: 0.35;
-  }
-
-  .car-svg-wrap {
-    width: 100%;
-    height: 100%;
-    animation: carBounce 1.8s ease-in-out infinite alternate;
-    will-change: transform;
-  }
-  .app-shell:not(.playing) .car-svg-wrap {
-    animation-play-state: paused;
-  }
-
-  @keyframes carBounce {
-    0% { transform: translateY(0) rotate(-0.35deg); }
-    100% { transform: translateY(-2px) rotate(0.35deg); }
-  }
-
-  /* ==== Нижняя панель ==== */
-  .deck-panel {
+  /* ==== НИЖНЯЯ ПАНЕЛЬ ==== */
+  .bottom-panel {
     position: relative;
     z-index: 30;
-    padding: 8px 14px calc(12px + env(safe-area-inset-bottom));
-    background: linear-gradient(0deg, rgba(5,7,10,0.96) 35%, rgba(5,7,10,0.55) 82%, transparent);
+    padding: 8px 14px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, rgba(24, 10, 44, 0.78) 35%, rgba(24, 10, 44, 0.25) 85%, transparent);
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 9px;
   }
 
   .progress-row {
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: 'Share Tech Mono', monospace;
     font-size: 11px;
-    color: var(--muted);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink-soft);
   }
 
   .progress-track {
     flex: 1;
-    height: 6px;
-    background: rgba(255,255,255,0.16);
+    height: 7px;
     border-radius: 999px;
+    background: rgba(255,255,255,0.24);
     overflow: hidden;
     cursor: pointer;
   }
 
   .progress-fill {
-    height: 100%;
     width: 0%;
-    background: linear-gradient(90deg, var(--red), var(--amber), var(--cyan));
+    height: 100%;
     border-radius: 999px;
+    background: linear-gradient(90deg, #fff, var(--gold), var(--coral));
+    will-change: width;
   }
 
   .controls-row {
@@ -485,186 +467,236 @@
     gap: 8px;
   }
 
-  .ctrl-btn {
-    height: 44px;
-    border-radius: 12px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.07);
-    color: var(--white);
-    font-family: 'Russo One', sans-serif;
-    font-size: 12px;
-    padding: 0 11px;
+  .btn {
+    height: 46px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 5px;
+    gap: 6px;
     transition: transform 0.14s ease, background 0.15s;
-    white-space: nowrap;
   }
-  .ctrl-btn:active { transform: scale(0.94); }
+  .btn:active { transform: scale(0.94); }
 
-  .ctrl-btn.main-play {
+  .btn-play {
     flex: 1;
-    background: linear-gradient(135deg, var(--red), #b91c1c);
+    height: 50px;
     border: none;
-    font-size: 14px;
-    letter-spacing: 0.8px;
-    box-shadow: 0 6px 22px rgba(255,34,56,0.45);
-    height: 48px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #fff2d6, #ffb085 55%, #ff7e8b 100%);
+    color: #2b133d;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+    box-shadow: 0 12px 30px rgba(255, 140, 120, 0.48);
   }
 
-  .ctrl-btn.icon {
-    width: 44px;
+  .btn-icon {
+    width: 46px;
     padding: 0;
     font-size: 17px;
   }
 
-  .line-nav-row {
+  .nav-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
   }
 
-  .line-nav-btn {
+  .nav-btn {
     flex: 1;
     height: 34px;
-    border-radius: 9px;
-    border: 1px solid rgba(255,255,255,0.14);
-    background: rgba(255,255,255,0.06);
-    color: var(--white);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(255,255,255,0.1);
+    color: var(--ink);
+    font-size: 11.5px;
+    font-weight: 700;
     cursor: pointer;
   }
-  .line-nav-btn:active { background: rgba(255,183,3,0.22); }
+  .nav-btn:active { background: rgba(255,255,255,0.24); }
 
-  .line-counter {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-    color: var(--amber);
+  .nav-counter {
     min-width: 68px;
     text-align: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--gold);
   }
 
-  /* ==== Стартовый экран ==== */
-  .start-gate {
+  /* ==== СТАРТОВЫЙ ЭКРАН ==== */
+  .start-overlay {
     position: absolute;
     inset: 0;
     z-index: 60;
-    background: rgba(6,8,12,0.93);
+    background: rgba(27, 14, 48, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px;
+    padding: 26px;
     text-align: center;
-    transition: opacity 0.35s ease, visibility 0.35s;
+    transition: opacity 0.38s ease, visibility 0.38s;
   }
-  .start-gate.hidden {
+  .start-overlay.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
 
-  .gate-badge {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-    color: var(--cyan);
-    border: 1px solid rgba(0,229,255,0.4);
-    background: rgba(0,229,255,0.1);
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 14px;
-    letter-spacing: 1px;
-  }
-
-  .start-gate h1 {
-    font-family: 'Russo One', sans-serif;
-    font-size: 28px;
-    line-height: 1.12;
+  .start-badge {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
     text-transform: uppercase;
+    color: #2c133d;
+    background: linear-gradient(135deg, #fff7d6, #ffb085);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    box-shadow: 0 8px 22px rgba(255, 176, 133, 0.35);
+  }
+
+  .start-overlay h1 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+    color: #fff;
     margin-bottom: 10px;
+    text-shadow: 0 6px 24px rgba(0,0,0,0.35);
   }
-  .start-gate h1 span {
-    color: var(--amber);
-    text-shadow: 0 0 18px rgba(255,183,3,0.5);
-  }
-
-  .start-gate p {
-    font-size: 13px;
-    line-height: 1.45;
-    color: var(--muted);
-    max-width: 280px;
-    margin-bottom: 24px;
+  .start-overlay h1 span {
+    background: linear-gradient(90deg, #fff7d6, #ffb085, #ff7e8b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
   }
 
-  .ignite-btn {
-    width: 112px;
-    height: 112px;
+  .start-overlay p {
+    font-size: 13.5px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    max-width: 285px;
+    margin-bottom: 26px;
+  }
+
+  .start-play-btn {
+    width: 108px;
+    height: 108px;
     border-radius: 50%;
-    border: 2px solid rgba(255,183,3,0.65);
-    background: radial-gradient(circle at 35% 30%, #ffd166, var(--amber) 55%, #b45309 100%);
-    color: #1b0f00;
-    font-family: 'Russo One', sans-serif;
-    font-size: 15px;
-    line-height: 1.1;
+    border: 2px solid rgba(255,255,255,0.7);
+    background: radial-gradient(circle at 35% 30%, #fff9ea, #ffd59e 48%, #ff7e8b 100%);
+    color: #2b133d;
+    font-size: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    box-shadow: 0 0 44px rgba(255,183,3,0.5);
-    margin-bottom: 12px;
+    box-shadow: 0 0 55px rgba(255, 170, 130, 0.7);
+    margin-bottom: 14px;
+    transition: transform 0.16s ease;
   }
-  .ignite-btn:active { transform: scale(0.92); }
+  .start-play-btn:active { transform: scale(0.92); }
 
-  /* ==== Финальный экран ==== */
-  .final-gate {
+  .start-note {
+    font-size: 11.5px;
+    color: rgba(255,249,245,0.65);
+  }
+
+  /* ==== ФИНАЛЬНЫЙ ЭКРАН ==== */
+  .final-overlay {
     position: absolute;
     inset: 0;
-    z-index: 55;
-    background: rgba(5,7,10,0.9);
+    z-index: 58;
+    background: linear-gradient(180deg, rgba(36, 18, 74, 0.92), rgba(216, 92, 134, 0.9), rgba(255, 154, 118, 0.92));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 26px 22px calc(26px + env(safe-area-inset-bottom));
+    padding: 28px 24px calc(28px + env(safe-area-inset-bottom));
     text-align: center;
   }
-  .final-gate.show {
+  .final-overlay.show {
     display: flex;
+    animation: fadeIn 0.45s ease both;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
   }
 
-  .final-gate h2 {
-    font-family: 'Russo One', sans-serif;
-    font-size: 25px;
-    line-height: 1.18;
-    color: var(--amber);
-    margin: 8px 0 10px;
+  .final-tag {
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #2c133d;
+    background: #fff7d6;
+    padding: 5px 13px;
+    border-radius: 999px;
+    margin-bottom: 14px;
   }
-  .final-gate p {
+
+  .final-overlay h2 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 26px;
+    line-height: 1.16;
+    color: #fff;
+    margin-bottom: 12px;
+    text-shadow: 0 6px 22px rgba(34, 12, 56, 0.5);
+  }
+
+  .final-glass {
+    background: rgba(255,255,255,0.18);
+    border: 1px solid rgba(255,255,255,0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 22px;
+    padding: 16px 18px;
+    max-width: 296px;
     font-size: 14px;
     line-height: 1.5;
-    color: var(--white);
-    max-width: 290px;
-    margin-bottom: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 22px;
+    box-shadow: 0 16px 40px rgba(24,10,42,0.35);
   }
 
   .replay-btn {
-    padding: 12px 22px;
-    border-radius: 12px;
+    padding: 13px 26px;
+    border-radius: 999px;
     border: none;
-    background: linear-gradient(135deg, var(--red), #b91c1c);
-    color: #fff;
-    font-family: 'Russo One', sans-serif;
-    font-size: 13px;
+    background: #fff7d6;
+    color: #2b133d;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12.5px;
+    font-weight: 800;
     cursor: pointer;
+    box-shadow: 0 10px 26px rgba(0,0,0,0.25);
   }
+  .replay-btn:active { transform: scale(0.95); }
 
-  /* ==== Редактор ==== */
+  /* ==== РЕДАКТОР ==== */
   .editor-modal {
     position: absolute;
     inset: 0;
-    z-index: 80;
-    background: rgba(7,9,13,0.98);
+    z-index: 85;
+    background: rgba(24, 12, 44, 0.98);
     display: none;
     flex-direction: column;
   }
@@ -672,8 +704,8 @@
 
   .editor-head {
     padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
-    background: #11151c;
-    border-bottom: 1px solid var(--border);
+    background: #22113d;
+    border-bottom: 1px solid rgba(255,255,255,0.14);
     flex-shrink: 0;
   }
   .editor-top {
@@ -683,30 +715,31 @@
     margin-bottom: 8px;
   }
   .editor-top h3 {
-    font-family: 'Russo One', sans-serif;
-    font-size: 14px;
-    color: var(--amber);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    color: var(--gold);
   }
   .close-editor {
-    background: rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.14);
     border: none;
     color: #fff;
     padding: 6px 12px;
-    border-radius: 8px;
-    font-size: 12px;
-    font-weight: 700;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
     cursor: pointer;
   }
   .editor-clock {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 26px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 24px;
     text-align: center;
     color: #fff;
     margin-bottom: 6px;
+    font-variant-numeric: tabular-nums;
   }
   .editor-range {
     width: 100%;
-    accent-color: var(--amber);
+    accent-color: #ffb085;
     margin-bottom: 8px;
   }
   .editor-audio-row {
@@ -716,18 +749,17 @@
   .editor-audio-row button {
     flex: 1;
     padding: 8px 4px;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.08);
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.1);
     color: #fff;
-    font-family: 'Share Tech Mono', monospace;
     font-size: 11px;
+    font-weight: 800;
     cursor: pointer;
   }
   .editor-audio-row button.main {
-    background: var(--amber);
-    color: #1c1200;
-    font-weight: 800;
+    background: linear-gradient(135deg, #fff2d6, #ffb085);
+    color: #2b133d;
     border: none;
     flex: 1.4;
   }
@@ -742,9 +774,9 @@
   }
 
   .cue-card {
-    background: rgba(255,255,255,0.05);
-    border: 1px solid var(--border);
-    border-radius: 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 16px;
     padding: 10px;
     display: flex;
     flex-direction: column;
@@ -759,366 +791,141 @@
     flex-wrap: wrap;
   }
   .cue-num {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 12px;
-    color: var(--cyan);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: var(--aqua);
   }
   .cue-time {
-    width: 74px;
-    background: rgba(0,0,0,0.45);
-    border: 1px solid rgba(255,183,3,0.4);
-    color: var(--amber);
-    font-family: 'Share Tech Mono', monospace;
+    width: 76px;
+    background: rgba(0,0,0,0.35);
+    border: 1px solid rgba(255,226,154,0.45);
+    color: var(--gold);
     font-size: 12px;
+    font-weight: 800;
     padding: 4px 6px;
-    border-radius: 6px;
+    border-radius: 8px;
     text-align: center;
   }
   .cue-btn {
-    background: var(--amber);
-    color: #1c1200;
+    background: linear-gradient(135deg, #fff2d6, #ffb085);
+    color: #2b133d;
     border: none;
     font-size: 11px;
     font-weight: 800;
     padding: 5px 8px;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
   }
   .cue-btn.ghost {
-    background: rgba(255,255,255,0.11);
+    background: rgba(255,255,255,0.13);
     color: #fff;
   }
   .cue-btn.red {
-    background: rgba(255,34,56,0.8);
+    background: rgba(255, 126, 139, 0.8);
     color: #fff;
   }
   .cue-input, .cue-area {
     width: 100%;
-    background: rgba(0,0,0,0.36);
-    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.16);
     color: #fff;
-    border-radius: 8px;
-    padding: 7px 9px;
+    border-radius: 10px;
+    padding: 8px 10px;
     font-family: inherit;
     font-size: 12.5px;
   }
-  .cue-area { min-height: 42px; resize: vertical; }
+  .cue-area { min-height: 44px; resize: vertical; }
 
   .editor-foot {
     position: absolute;
     left: 0; right: 0; bottom: 0;
     padding: 9px 12px calc(11px + env(safe-area-inset-bottom));
-    background: #11151c;
-    border-top: 1px solid var(--border);
+    background: #22113d;
+    border-top: 1px solid rgba(255,255,255,0.14);
     display: flex;
     gap: 6px;
   }
   .editor-foot button {
     flex: 1;
     padding: 10px 4px;
-    border-radius: 9px;
+    border-radius: 10px;
     border: none;
     font-size: 11.5px;
     font-weight: 800;
     cursor: pointer;
     color: #fff;
   }
-  .ef-add { background: rgba(255,255,255,0.15); }
-  .ef-save { background: #16a34a; }
-  .ef-dl { background: linear-gradient(135deg, var(--red), var(--amber)); color: #1c0d00; }
+  .ef-add { background: rgba(255,255,255,0.16); }
+  .ef-save { background: #22c55e; }
+  .ef-dl { background: linear-gradient(135deg, #ffb085, #ff7e8b); color: #2b133d; }
 
-  .spark {
+  /* Летящие искры/сердечки */
+  .float-spark {
     position: fixed;
     pointer-events: none;
     z-index: 100;
     font-size: 20px;
     will-change: transform, opacity;
-    animation: sparkUp 1.25s ease-out forwards;
+    animation: floatSpark 1.35s ease-out forwards;
   }
-  @keyframes sparkUp {
+  @keyframes floatSpark {
     0% { opacity: 1; transform: translate3d(0,0,0) scale(0.6); }
-    100% { opacity: 0; transform: translate3d(var(--dx,0), -120px, 0) scale(1.5) rotate(var(--rot,20deg)); }
+    100% { opacity: 0; transform: translate3d(var(--dx,0), -120px, 0) scale(1.5) rotate(var(--rot,15deg)); }
   }
 </style>
 </head>
 <body>
 
 <div class="app-shell" id="appShell">
-  <!-- Фон -->
-  <div class="night-scene">
-    <div class="stars"></div>
-    <div class="moon"></div>
-    <div class="neon-sunset"></div>
-
-    <div class="skyline-track">
-      <div class="skyline-group">
-        <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
-      </div>
-      <div class="skyline-group">
-        <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
-      </div>
-    </div>
-
-    <!-- Девушка на фоне (Карина) -->
-    <div class="girl-name-neon">КАРИНА</div>
-    <svg class="bg-girl" viewBox="0 0 138 232" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="girlGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffb703" stop-opacity="0.95"/>
-          <stop offset="45%" stop-color="#ff2238" stop-opacity="0.8"/>
-          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.35"/>
-        </linearGradient>
-        <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#ffd166" stop-opacity="0.85"/>
-          <stop offset="60%" stop-color="#ff2238" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.2"/>
-        </linearGradient>
-      </defs>
-      <!-- Развевающиеся длинные волосы -->
-      <path d="M78 22 C58 26 44 48 36 78 C28 108 18 138 8 168 C2 186 -2 202 -6 216 C14 204 28 180 40 150 C52 120 58 92 66 66 C70 52 76 40 84 34 Z" fill="url(#hairGrad)"/>
-      <path d="M74 24 C92 28 108 44 116 68 C124 92 128 118 132 144 C136 166 138 184 136 200 C126 184 118 160 110 132 C102 104 96 78 88 58 C84 46 80 36 74 24 Z" fill="url(#hairGrad)" opacity="0.8"/>
-      <!-- Голова -->
-      <circle cx="78" cy="28" r="17" fill="url(#girlGrad)"/>
-      <!-- Шея -->
-      <path d="M70 42 L86 42 L84 58 L72 58 Z" fill="url(#girlGrad)"/>
-      <!-- Плечи, куртка/топ, фигура -->
-      <path d="M72 54 C58 62 46 76 42 98 C38 120 44 142 48 164 C52 184 50 204 46 222 L98 222 C94 202 94 180 98 156 C102 130 106 102 98 80 C92 64 84 56 78 54 Z" fill="url(#girlGrad)"/>
-      <!-- Ветровка / рукав -->
-      <path d="M48 84 C36 94 30 112 28 132 C26 146 28 158 32 168 L46 164 C42 148 44 128 52 112 Z" fill="url(#girlGrad)" opacity="0.85"/>
-      <!-- Блик на волосах -->
-      <path d="M52 46 C42 66 34 94 26 124 C20 148 14 170 8 190" stroke="#fff8dc" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
-    </svg>
-
-    <div class="speed-lines"></div>
-
-    <div class="road">
-      <div class="road-curb"></div>
-      <div class="road-lights"></div>
-      <div class="road-dashes"></div>
+  <!-- Закатный фон -->
+  <div class="sky-layer">
+    <div class="aura-orb orb-a"></div>
+    <div class="aura-orb orb-b"></div>
+    <div class="aura-orb orb-c"></div>
+    <div class="sparkles"></div>
+    <div class="sun-orb"></div>
+    <div class="sea-waves">
+      <div class="wave-band wave-1"></div>
+      <div class="wave-band wave-2"></div>
     </div>
   </div>
 
   <!-- Верхняя панель -->
-  <div class="dash-header">
-    <div class="car-badge">
-      <div class="badge-box">2110</div>
-      <div class="badge-title">
-        <strong>РАДИОМАЯК</strong>
-        <span>ЧЕСТНЫЙ • ДЛЯ КАРИНЫ</span>
+  <div class="top-hud">
+    <div class="hud-row">
+      <div class="beacon-pill">
+        <span class="beacon-dot"></span>
+        РАДИОМАЯК • ДЛЯ КАРИНЫ
       </div>
+      <div class="hud-timer" id="hudTimer">0:00</div>
     </div>
-    <div class="speed-box">
-      <span id="speedNum">0</span>
-      <span>KM/H</span>
-    </div>
+    <div class="seg-bars" id="segBars"></div>
   </div>
 
-  <!-- Текст песни -->
-  <div class="lyrics-zone">
+  <!-- Центральная сцена -->
+  <div class="stage">
+    <div class="beacon-ring-wrap">
+      <div class="ring ring-1"></div>
+      <div class="ring ring-2"></div>
+      <div class="ring ring-3"></div>
+      <div class="beacon-core">📡</div>
+    </div>
+
+    <div class="eq-row">
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+      <div class="eq-bar"></div>
+    </div>
+
     <div class="lyric-stage" id="lyricStage"></div>
   </div>
 
-  <!-- ВАЗ 2110 (правильные пропорции седана) -->
-  <div class="car-stage">
-    <div class="car-underglow"></div>
-    <div class="car-svg-wrap">
-      <svg viewBox="0 0 420 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <!-- Металлик кузова (серебристый/графит как у 2110) -->
-          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#e3ebf5"/>
-            <stop offset="28%" stop-color="#9fb0c4"/>
-            <stop offset="62%" stop-color="#5b6b80"/>
-            <stop offset="100%" stop-color="#2a3442"/>
-          </linearGradient>
-          <!-- Тонировка стекла -->
-          <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#0a111a"/>
-            <stop offset="48%" stop-color="#16324a"/>
-            <stop offset="100%" stop-color="#05080d"/>
-          </linearGradient>
-          <!-- Фара -->
-          <radialGradient id="headGlow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="40%" stop-color="#bfefff"/>
-            <stop offset="100%" stop-color="rgba(0,229,255,0)"/>
-          </radialGradient>
-          <!-- Задний фонарь -->
-          <radialGradient id="tailGlow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%" stop-color="#ffd1d6"/>
-            <stop offset="45%" stop-color="#ff2238"/>
-            <stop offset="100%" stop-color="rgba(255,34,56,0)"/>
-          </radialGradient>
-          <!-- Диск колеса -->
-          <radialGradient id="rim" cx="0.45" cy="0.45" r="0.55">
-            <stop offset="0%" stop-color="#f8fafc"/>
-            <stop offset="65%" stop-color="#b9c6d6"/>
-            <stop offset="100%" stop-color="#64748b"/>
-          </radialGradient>
-        </defs>
-
-        <!-- Луч фар вперёд -->
-        <polygon points="388,78 420,58 420,114 388,96" fill="url(#headGlow)" opacity="0.55"/>
-        <!-- Красное свечение сзади -->
-        <ellipse cx="10" cy="80" rx="22" ry="12" fill="url(#tailGlow)" opacity="0.55"/>
-
-        <!-- Тень под машиной -->
-        <ellipse cx="205" cy="152" rx="182" ry="10" fill="#000" opacity="0.65"/>
-
-        <!-- Колёсные арки (тёмные ниши) -->
-        <circle cx="98" cy="124" r="34" fill="#07090d"/>
-        <circle cx="308" cy="124" r="34" fill="#07090d"/>
-
-        <!-- КУЗОВ ВАЗ 2110 (седан, 420x180) -->
-        <path d="M20 122
-                 L18 98
-                 C18 90 22 86 34 83
-                 L70 76
-                 C80 72 88 66 98 56
-                 L122 37
-                 C130 32 142 31 162 31
-                 L196 31
-                 C214 31 224 34 234 42
-                 L278 72
-                 C294 72 318 73 344 76
-                 L370 80
-                 C382 82 390 88 391 96
-                 L391 110
-                 C391 118 385 122 376 122
-                 L346 122
-                 A38 38 0 0 0 270 122
-                 L136 122
-                 A38 38 0 0 0 60 122
-                 Z"
-              fill="url(#paint)" stroke="#1b222c" stroke-width="1.6"/>
-
-        <!-- Нижний порог / тёмный пластик -->
-        <path d="M60 122 L136 122 L136 126 L60 126 Z" fill="#10141b"/>
-        <path d="M270 122 L346 122 L346 126 L270 126 Z" fill="#10141b"/>
-        <path d="M136 122 L270 122 L270 127 L136 127 Z" fill="#141a23"/>
-
-        <!-- Блик по крыше и капоту -->
-        <path d="M132 36 C148 33 178 33 200 34 C216 34 224 37 232 44 L274 71 C286 72 312 73 342 76"
-              stroke="rgba(255,255,255,0.72)" stroke-width="2" fill="none"/>
-
-        <!-- Окна (тонировка) -->
-        <!-- Заднее крыло/треугольное окошко -->
-        <path d="M76 74 L94 74 L102 56 L86 70 Z" fill="url(#tint)" stroke="#232f3d" stroke-width="1"/>
-        <!-- Задняя дверь -->
-        <path d="M96 73 L138 73 L138 40 C138 38 136 37 132 37 L122 38 C112 46 102 58 96 73 Z"
-              fill="url(#tint)" stroke="#232f3d" stroke-width="1.2"/>
-        <!-- Передняя дверь -->
-        <path d="M146 73 L256 72 L222 40 C216 36 206 35 196 35 L154 35 C150 35 146 36 146 40 Z"
-              fill="url(#tint)" stroke="#232f3d" stroke-width="1.2"/>
-        <!-- B-стойка (чёрная) -->
-        <path d="M138 36 L146 35 L146 73 L138 73 Z" fill="#0b0e14"/>
-        <!-- Блик на стекле -->
-        <path d="M160 42 L184 42 L162 69 L150 69 Z" fill="rgba(0,229,255,0.14)"/>
-        <path d="M106 48 L120 48 L108 69 L98 69 Z" fill="rgba(255,255,255,0.1)"/>
-
-        <!-- Линия дверей и крышки багажника -->
-        <path d="M146 35 L146 120" stroke="#1f2833" stroke-width="1.4"/>
-        <path d="M74 74 C72 90 72 106 74 120" stroke="#1f2833" stroke-width="1.3"/>
-        <path d="M262 72 C264 88 264 104 262 120" stroke="#1f2833" stroke-width="1.3"/>
-
-        <!-- Ручки дверей -->
-        <rect x="152" y="79" width="14" height="3.6" rx="1.8" fill="#11151c"/>
-        <rect x="108" y="79" width="14" height="3.6" rx="1.8" fill="#11151c"/>
-
-        <!-- Молдинг по борту (чёрный + хром) -->
-        <rect x="42" y="96" width="334" height="4.2" rx="2" fill="#151a22"/>
-        <rect x="42" y="95.4" width="334" height="1" fill="rgba(255,255,255,0.45)"/>
-
-        <!-- Шильдик 2110 на крыле -->
-        <rect x="46" y="86" width="24" height="7" rx="2" fill="rgba(15,20,28,0.7)"/>
-        <text x="58" y="91.8" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffb703" font-weight="bold">2110</text>
-
-        <!-- Спойлер на багажнике (характерно для 2110) -->
-        <path d="M20 82 L26 76 L68 70 L72 74 L30 80 Z" fill="#1b222c"/>
-        <path d="M22 81 L68 73" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-
-        <!-- Антенна на крыше -->
-        <line x1="126" y1="34" x2="108" y2="14" stroke="#9fb0c4" stroke-width="1.2"/>
-
-        <!-- Задний фонарь 2110 -->
-        <path d="M18 76 C18 72 22 71 28 71 L42 73 L42 90 L20 90 C18 88 18 82 18 76 Z"
-              fill="#b91c1c" stroke="#4b0f14" stroke-width="1"/>
-        <rect x="21" y="74" width="18" height="5" rx="1" fill="url(#tailGlow)"/>
-        <rect x="21" y="81" width="16" height="3" rx="1" fill="#ffb703" opacity="0.85"/>
-        <rect x="21" y="85" width="16" height="3" rx="1" fill="#f8fafc" opacity="0.75"/>
-
-        <!-- Передняя фара 2110 + поворотник -->
-        <path d="M332 75 C352 75 370 77 384 80 C387 82 387 88 384 92 L334 89 Z"
-              fill="#dff6ff" stroke="#334155" stroke-width="1.2"/>
-        <ellipse cx="362" cy="83" rx="15" ry="5.5" fill="url(#headGlow)"/>
-        <path d="M374 80 L388 83 L388 91 L374 90 Z" fill="#ffb703" opacity="0.9"/>
-
-        <!-- Передний бампер + ПТФ -->
-        <path d="M356 104 L390 102 L391 112 L376 118 L354 116 Z" fill="#1a202a"/>
-        <rect x="364" y="107" width="10" height="4" rx="2" fill="#fff2b2"/>
-
-        <!-- Задний бампер -->
-        <path d="M18 98 L32 98 L32 118 L20 118 C17 114 17 104 18 98 Z" fill="#1a202a"/>
-
-        <!-- Зеркало боковое -->
-        <path d="M258 70 L270 67 L273 74 L256 75 Z" fill="#7c8a9c" stroke="#1b222c" stroke-width="1"/>
-
-        <!-- Выхлопная труба -->
-        <rect x="8" y="128" width="16" height="6" rx="3" fill="#94a3b8"/>
-        <circle cx="8" cy="131" r="3.2" fill="#ffb703" opacity="0.6"/>
-
-        <!-- ПЕРЕДНЕЕ КОЛЕСО (центр 308,124) -->
-        <g id="wheelFront" transform="rotate(0 308 124)">
-          <circle cx="308" cy="124" r="26" fill="#0c0f14" stroke="#252d38" stroke-width="2"/>
-          <circle cx="308" cy="124" r="19" fill="#161b22"/>
-          <circle cx="308" cy="124" r="16" fill="url(#rim)"/>
-          <!-- 5 спиц (литые диски ВАЗ) -->
-          <g stroke="#232c37" stroke-width="3" stroke-linecap="round">
-            <line x1="308" y1="124" x2="308" y2="109"/>
-            <line x1="308" y1="124" x2="322" y2="119"/>
-            <line x1="308" y1="124" x2="317" y2="136"/>
-            <line x1="308" y1="124" x2="299" y2="136"/>
-            <line x1="308" y1="124" x2="294" y2="119"/>
-          </g>
-          <g stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round">
-            <line x1="308" y1="124" x2="308" y2="110"/>
-            <line x1="308" y1="124" x2="321" y2="120"/>
-            <line x1="308" y1="124" x2="316" y2="135"/>
-            <line x1="308" y1="124" x2="300" y2="135"/>
-            <line x1="308" y1="124" x2="295" y2="120"/>
-          </g>
-          <circle cx="308" cy="124" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-          <circle cx="308" cy="124" r="1.6" fill="#1e293b"/>
-        </g>
-
-        <!-- ЗАДНЕЕ КОЛЕСО (центр 98,124) -->
-        <g id="wheelRear" transform="rotate(0 98 124)">
-          <circle cx="98" cy="124" r="26" fill="#0c0f14" stroke="#252d38" stroke-width="2"/>
-          <circle cx="98" cy="124" r="19" fill="#161b22"/>
-          <circle cx="98" cy="124" r="16" fill="url(#rim)"/>
-          <g stroke="#232c37" stroke-width="3" stroke-linecap="round">
-            <line x1="98" y1="124" x2="98" y2="109"/>
-            <line x1="98" y1="124" x2="112" y2="119"/>
-            <line x1="98" y1="124" x2="107" y2="136"/>
-            <line x1="98" y1="124" x2="89" y2="136"/>
-            <line x1="98" y1="124" x2="84" y2="119"/>
-          </g>
-          <g stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round">
-            <line x1="98" y1="124" x2="98" y2="110"/>
-            <line x1="98" y1="124" x2="111" y2="120"/>
-            <line x1="98" y1="124" x2="106" y2="135"/>
-            <line x1="98" y1="124" x2="90" y2="135"/>
-            <line x1="98" y1="124" x2="85" y2="120"/>
-          </g>
-          <circle cx="98" cy="124" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
-          <circle cx="98" cy="124" r="1.6" fill="#1e293b"/>
-        </g>
-      </svg>
-    </div>
-  </div>
-
-  <!-- Нижняя панель управления -->
-  <div class="deck-panel">
+  <!-- Нижняя панель -->
+  <div class="bottom-panel">
     <div class="progress-row">
       <span id="curTime">0:00</span>
       <div class="progress-track" id="progressTrack" onclick="seekByClick(event)">
@@ -1128,36 +935,39 @@
     </div>
 
     <div class="controls-row">
-      <button class="ctrl-btn icon" onclick="prevLine()" aria-label="Предыдущая строка">⏮</button>
-      <button class="ctrl-btn main-play" id="mainPlayBtn" onclick="togglePlay()">▶ ЗАВЕСТИ ДЕСЯТКУ</button>
-      <button class="ctrl-btn icon" onclick="nextLine()" aria-label="Следующая строка">⏭</button>
-      <button class="ctrl-btn icon" onclick="openEditor()" aria-label="Редактор кадров">⚙️</button>
+      <button class="btn btn-icon" onclick="prevLine()" aria-label="Предыдущая строка">⏮</button>
+      <button class="btn btn-play" id="mainPlayBtn" onclick="togglePlay()">▶ ВКЛЮЧИТЬ ВОЛНУ</button>
+      <button class="btn btn-icon" onclick="nextLine()" aria-label="Следующая строка">⏭</button>
+      <button class="btn btn-icon" onclick="openEditor()" aria-label="Настройка таймингов">⚙️</button>
     </div>
 
-    <div class="line-nav-row">
-      <button class="line-nav-btn" onclick="prevLine()">‹ Пред. строка</button>
-      <div class="line-counter" id="lineCounter">0 / 0</div>
-      <button class="line-nav-btn" onclick="nextLine()">След. строка ›</button>
+    <div class="nav-row">
+      <button class="nav-btn" onclick="prevLine()">‹ Пред. строка</button>
+      <div class="nav-counter" id="navCounter">0 / 0</div>
+      <button class="nav-btn" onclick="nextLine()">След. строка ›</button>
     </div>
   </div>
 
   <!-- Стартовый экран -->
-  <div class="start-gate" id="startGate">
-    <span class="gate-badge">ВАЗ 2110 • НОЧНАЯ ТРАССА • 2026</span>
-    <h1>КАРИНА,<br><span>ЛОВИ СИГНАЛ</span></h1>
-    <p>Радиомаяк на связи. Нажми, чтобы завести «десятку» и включить текст под песню без пропусков.</p>
-    <button class="ignite-btn" onclick="startExperience()">▶<br>ЗАВЕСТИ</button>
+  <div class="start-overlay" id="startOverlay">
+    <span class="start-badge">SUNSET WAVE • 2026</span>
+    <h1>КАРИНА,<br><span>ТЫ МОЙ МАЯК</span></h1>
+    <p>Нажми на кнопку, чтобы поймать волну и запустить строки песни «Радиомаяк» без пропусков.</p>
+    <button class="start-play-btn" onclick="startExperience()" aria-label="Запустить">▶</button>
+    <div class="start-note">Честный — Радиомаяк • со звуком</div>
   </div>
 
   <!-- Финальный экран -->
-  <div class="final-gate" id="finalGate">
-    <span class="gate-badge">СИГНАЛ ПРИНЯТ • 2110</span>
-    <h2>ТЫ МОЙ РАДИОМАЯК ❤️</h2>
-    <p>Карина, куда бы ни занесло — я всегда поймаю твой сигнал. Спасибо, что ты рядом.</p>
-    <button class="replay-btn" onclick="replayAll()">🔁 Врубить ещё раз</button>
+  <div class="final-overlay" id="finalOverlay">
+    <span class="final-tag">ВОЛНА ПОЙМАНА ✨</span>
+    <h2>ТЫ ВСЕГДА<br>ДАЙ МНЕ ЗНАК</h2>
+    <div class="final-glass">
+      Карина, где бы я ни был — я всегда слышу твой сигнал. Ты мой радиомаяк 📡💫
+    </div>
+    <button class="replay-btn" onclick="replayAll()">🔁 Включить ещё раз</button>
   </div>
 
-  <!-- Редактор -->
+  <!-- Редактор таймингов -->
   <div class="editor-modal" id="editorModal">
     <div class="editor-head">
       <div class="editor-top">
@@ -1185,7 +995,7 @@
   </div>
 </div>
 
-<audio id="audio" src="radiomayak.mp3?v=4" preload="auto" playsinline webkit-playsinline></audio>
+<audio id="audio" src="radiomayak.mp3?v=5" preload="auto" playsinline webkit-playsinline></audio>
 
 <script id="initial-frames" type="application/json">
 [
@@ -1207,7 +1017,7 @@
   },
   {
     "time": 19.0,
-    "tag": "🚗 ТРАССА",
+    "tag": "🌅 ЗАКАТ",
     "text": "Просто утону в тебе",
     "sub": "Пока пацаны в делах",
     "caption": "«Просто утону в тебе, пока пацаны в делах»",
@@ -1231,7 +1041,7 @@
   },
   {
     "time": 37.0,
-    "tag": "🌸 ЦВЕТЫ",
+    "tag": "🌸 МЕЧТЫ",
     "text": "Сохраню в своих мечтах,<br>как ты купаешься в цветах",
     "sub": "",
     "caption": "«Сохраню в своих мечтах, как ты купаешься в цветах»",
@@ -1239,7 +1049,7 @@
   },
   {
     "time": 44.0,
-    "tag": "📡 ГЛАВНОЕ",
+    "tag": "✨ ГЛАВНОЕ",
     "text": "Ты мой радиомаяк",
     "sub": "Слышь, алло, ты дай мне знак",
     "caption": "«Ты мой радиомаяк, слышь, алло, ты дай мне знак»",
@@ -1271,7 +1081,7 @@
   },
   {
     "time": 73.0,
-    "tag": "❤️ ДЛЯ КАРИНЫ",
+    "tag": "💫 ДЛЯ КАРИНЫ",
     "text": "Ты мой радиомаяк.<br>Я на волне.",
     "sub": "Карина, всегда дай мне знак",
     "caption": "Ты мой радиомаяк. Я на волне.",
@@ -1281,8 +1091,8 @@
 </script>
 
 <script>
-  const STORAGE_KEY = 'karina_vaz2110_frames_v4';
-  const MIN_SHOW_MS = 1350;
+  const STORAGE_KEY = 'karina_sunset_wave_frames_v5';
+  const MIN_SHOW_MS = 1400; // защита от пропуска строк
 
   function loadFrames() {
     try {
@@ -1313,25 +1123,23 @@
 
   const audio = document.getElementById('audio');
   const appShell = document.getElementById('appShell');
-  const startGate = document.getElementById('startGate');
-  const finalGate = document.getElementById('finalGate');
+  const startOverlay = document.getElementById('startOverlay');
+  const finalOverlay = document.getElementById('finalOverlay');
   const lyricStage = document.getElementById('lyricStage');
+  const segBars = document.getElementById('segBars');
+  const hudTimer = document.getElementById('hudTimer');
   const mainPlayBtn = document.getElementById('mainPlayBtn');
   const curTimeEl = document.getElementById('curTime');
   const durTimeEl = document.getElementById('durTime');
   const progressFill = document.getElementById('progressFill');
   const progressTrack = document.getElementById('progressTrack');
-  const lineCounter = document.getElementById('lineCounter');
-  const speedNum = document.getElementById('speedNum');
+  const navCounter = document.getElementById('navCounter');
 
   const editorModal = document.getElementById('editorModal');
   const editorList = document.getElementById('editorList');
   const editorClock = document.getElementById('editorClock');
   const editorRange = document.getElementById('editorRange');
   const editorPlayBtn = document.getElementById('editorPlayBtn');
-
-  const wheelFront = document.getElementById('wheelFront');
-  const wheelRear = document.getElementById('wheelRear');
 
   function fmt(sec, tenths = false) {
     if (!isFinite(sec) || sec < 0) sec = 0;
@@ -1360,26 +1168,37 @@
     });
 
     lyricStage.innerHTML = '';
+    segBars.innerHTML = '';
+
     scenes.forEach((sc, idx) => {
       const card = document.createElement('div');
       card.className = 'lyric-card' + (sc.huge ? ' huge' : '');
       card.dataset.idx = idx;
+
       let inner = '';
       if (sc.tag) inner += `<div class="lyric-tag">${sc.tag}</div>`;
       if (sc.text) inner += `<div class="lyric-text">${sc.text}</div>`;
       if (sc.sub) inner += `<div class="lyric-sub">${sc.sub}</div>`;
       if (sc.caption) inner += `<div class="lyric-caption">${sc.caption}</div>`;
+
       card.innerHTML = inner;
       lyricStage.appendChild(card);
+
+      const seg = document.createElement('div');
+      seg.className = 'seg';
+      seg.innerHTML = `<div class="seg-fill" id="segFill-${idx}"></div>`;
+      segBars.appendChild(seg);
     });
 
     displayedIdx = -1;
     pendingQueue = [];
+    navCounter.textContent = `0 / ${scenes.length}`;
   }
 
   function showScene(idx, force = false) {
     if (idx < 0 || idx >= scenes.length) return;
     if (!force && idx === displayedIdx) return;
+
     displayedIdx = idx;
     lastVisualChange = performance.now();
 
@@ -1388,44 +1207,49 @@
       cards[i].classList.toggle('active', i === idx);
     }
 
-    lineCounter.textContent = `${idx + 1} / ${scenes.length}`;
+    navCounter.textContent = `${idx + 1} / ${scenes.length}`;
 
-    if (scenes[idx].huge) burstSparks(8);
+    if (scenes[idx].huge) {
+      burstSparkles(10);
+    }
   }
 
-  function updateProgressAndTime(t) {
+  function updateTimeAndSegments(t) {
     curTimeEl.textContent = fmt(t);
+    hudTimer.textContent = fmt(t);
     const dur = isFinite(audio.duration) ? audio.duration : 0;
     durTimeEl.textContent = fmt(dur);
+
     if (dur > 0) {
       const pct = Math.min(100, Math.max(0, (t / dur) * 100));
       progressFill.style.width = pct.toFixed(2) + '%';
     }
-  }
 
-  function updateWheelsAndSpeed() {
-    if (!playing) {
-      speedNum.textContent = '0';
-      return;
+    for (let i = 0; i < scenes.length; i++) {
+      const fill = document.getElementById('segFill-' + i);
+      if (!fill) continue;
+      const sc = scenes[i];
+      let p = 0;
+      if (t >= sc.end) p = 1;
+      else if (t >= sc.time) {
+        p = (t - sc.time) / Math.max(0.01, sc.end - sc.time);
+        p = Math.min(1, Math.max(0, p));
+      }
+      fill.style.transform = `scaleX(${p.toFixed(4)})`;
     }
-    const angle = (audio.currentTime * 760) % 360;
-    wheelFront.setAttribute('transform', `rotate(${angle.toFixed(1)} 308 124)`);
-    wheelRear.setAttribute('transform', `rotate(${angle.toFixed(1)} 98 124)`);
-
-    const spd = 84 + Math.floor(Math.sin(audio.currentTime * 2.1) * 9 + Math.sin(audio.currentTime * 5.3) * 4);
-    speedNum.textContent = String(Math.max(60, Math.min(128, spd)));
   }
 
+  // Главный цикл с защитой от пропусков
   function tick() {
     if (!playing) return;
 
     const t = audio.currentTime;
-    updateProgressAndTime(t);
-    updateWheelsAndSpeed();
+    updateTimeAndSegments(t);
 
     if (!isBuffering && !audio.seeking) {
       const now = performance.now();
 
+      // Очередь пропущенных строк
       if (pendingQueue.length > 0) {
         if (now - lastVisualChange >= MIN_SHOW_MS) {
           const nextIdx = pendingQueue.shift();
@@ -1441,6 +1265,7 @@
       if (displayedIdx < 0) {
         showScene(0, true);
       } else if (targetIdx > displayedIdx) {
+        // Если перескочило несколько строк — ставим все в очередь по порядку
         for (let i = displayedIdx + 1; i <= targetIdx; i++) {
           if (!pendingQueue.includes(i)) pendingQueue.push(i);
         }
@@ -1450,6 +1275,7 @@
         }
       }
 
+      // Финал только после того, как показана последняя строка и очередь пуста
       if (pendingQueue.length === 0 && displayedIdx === scenes.length - 1 && scenes.length > 0) {
         const lastEnd = scenes[scenes.length - 1].end;
         if (t >= lastEnd && !finished) {
@@ -1463,12 +1289,13 @@
 
   function startPlayback() {
     if (!scenes.length) return;
-    startGate.classList.add('hidden');
-    finalGate.classList.remove('show');
+    startOverlay.classList.add('hidden');
+    finalOverlay.classList.remove('show');
     finished = false;
 
     const startTime = Math.max(0, scenes[0].time - 0.25);
 
+    // Разблокировка звука на iOS внутри жеста
     const p = audio.play();
     try { audio.currentTime = startTime; } catch (e) {}
 
@@ -1487,7 +1314,7 @@
 
     if (p && p.then) {
       p.then(onSuccess).catch(() => {
-        startGate.classList.remove('hidden');
+        startOverlay.classList.remove('hidden');
         appShell.classList.remove('playing');
       });
     } else {
@@ -1504,11 +1331,11 @@
   }
 
   function togglePlay() {
-    if (!startGate.classList.contains('hidden')) {
+    if (!startOverlay.classList.contains('hidden')) {
       startPlayback();
       return;
     }
-    if (finalGate.classList.contains('show')) {
+    if (finalOverlay.classList.contains('show')) {
       replayAll();
       return;
     }
@@ -1537,13 +1364,13 @@
     cancelAnimationFrame(rafId);
     appShell.classList.remove('playing');
     audio.pause();
-    mainPlayBtn.textContent = '▶ ЗАВЕСТИ ДЕСЯТКУ';
-    finalGate.classList.add('show');
-    burstSparks(18);
+    mainPlayBtn.textContent = '▶ ВКЛЮЧИТЬ ВОЛНУ';
+    finalOverlay.classList.add('show');
+    burstSparkles(20);
   }
 
   function replayAll() {
-    finalGate.classList.remove('show');
+    finalOverlay.classList.remove('show');
     finished = false;
     displayedIdx = -1;
     pendingQueue = [];
@@ -1575,6 +1402,7 @@
     const rect = progressTrack.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     audio.currentTime = ratio * audio.duration;
+
     let nearest = 0;
     for (let i = 0; i < scenes.length; i++) {
       if (audio.currentTime >= scenes[i].time) nearest = i;
@@ -1596,6 +1424,7 @@
     if (isFinite(audio.duration)) editorRange.max = audio.duration.toFixed(2);
   });
 
+  // ===== РЕДАКТОР =====
   function openEditor() {
     editorOpen = true;
     audio.pause();
@@ -1616,8 +1445,8 @@
     playing = false;
     editorModal.classList.remove('open');
     buildScenes();
-    if (startGate.classList.contains('hidden')) {
-      mainPlayBtn.textContent = '▶ ЗАВЕСТИ ДЕСЯТКУ';
+    if (startOverlay.classList.contains('hidden')) {
+      mainPlayBtn.textContent = '▶ ВКЛЮЧИТЬ ВОЛНУ';
     }
   }
 
@@ -1639,7 +1468,7 @@
         <textarea class="cue-area" placeholder="Текст строки (можно <br>)" oninput="editField(${idx},'text',this.value)">${escHtml(f.text || '')}</textarea>
         <input class="cue-input" type="text" placeholder="Подзаголовок (sub)" value="${escAttr(f.sub || '')}" oninput="editField(${idx},'sub',this.value)">
         <input class="cue-input" type="text" placeholder="Субтитр внизу" value="${escAttr(f.caption || '')}" oninput="editField(${idx},'caption',this.value)">
-        <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#9aa7b8;">
+        <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:rgba(255,249,245,0.8);">
           <input type="checkbox" ${f.huge ? 'checked' : ''} onchange="editField(${idx},'huge',this.checked)"> Крупная строка (акцент)
         </label>
       `;
@@ -1660,7 +1489,7 @@
   function addCue() {
     frames.push({
       time: Number(audio.currentTime.toFixed(2)),
-      tag: "📡 НОВАЯ СТРОКА",
+      tag: "✨ НОВАЯ СТРОКА",
       text: "Текст строки",
       sub: "",
       caption: "",
@@ -1723,10 +1552,11 @@
     const cfg = clone.querySelector('#initial-frames');
     if (cfg) cfg.textContent = JSON.stringify(frames, null, 2);
     const em = clone.querySelector('#editorModal'); if (em) em.classList.remove('open');
-    const sg = clone.querySelector('#startGate'); if (sg) sg.classList.remove('hidden');
-    const fg = clone.querySelector('#finalGate'); if (fg) fg.classList.remove('show');
+    const so = clone.querySelector('#startOverlay'); if (so) so.classList.remove('hidden');
+    const fo = clone.querySelector('#finalOverlay'); if (fo) fo.classList.remove('show');
     const sh = clone.querySelector('#appShell'); if (sh) sh.classList.remove('playing');
     const ls = clone.querySelector('#lyricStage'); if (ls) ls.innerHTML = '';
+    const sb = clone.querySelector('#segBars'); if (sb) sb.innerHTML = '';
     const el = clone.querySelector('#editorList'); if (el) el.innerHTML = '';
 
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
@@ -1741,14 +1571,14 @@
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  function burstSparks(count) {
+  function burstSparkles(count) {
     const cx = window.innerWidth / 2;
     const cy = window.innerHeight * 0.42;
-    const icons = ['🔥','⚡','❤️','💨','✨','🏁'];
+    const icons = ['✨','💫','📡','🌅','🤍','💛'];
     for (let i = 0; i < count; i++) {
       setTimeout(() => {
         const el = document.createElement('div');
-        el.className = 'spark';
+        el.className = 'float-spark';
         el.textContent = icons[i % icons.length];
         const dx = (Math.random() * 120 - 60).toFixed(0) + 'px';
         const rot = (Math.random() * 30 - 15).toFixed(0) + 'deg';
@@ -1758,7 +1588,7 @@
         el.style.setProperty('--dx', dx);
         el.style.setProperty('--rot', rot);
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1250);
+        setTimeout(() => el.remove(), 1350);
       }, i * 26);
     }
   }
