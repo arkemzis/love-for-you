@@ -2,1128 +2,976 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Карина 💌 Telegram Love</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Карина ❤️ Видео-признание</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0e17;
-    --tg-panel: rgba(22, 26, 40, 0.78);
-    --tg-border: rgba(255, 255, 255, 0.09);
-    --bubble-me: linear-gradient(135deg, #7c3aed, #ec4899);
-    --bubble-other: rgba(34, 40, 60, 0.85);
-    --accent: #ff4d94;
-    --accent2: #a855f7;
-    --text: #f8fafc;
-    --muted: #94a3b8;
+    --bg: #07050f;
+    --pink: #ff3d8b;
+    --purple: #8b5cf6;
+    --cyan: #22d3ee;
+    --white: #ffffff;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-  body {
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #04020a;
     font-family: 'Inter', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
+    color: var(--white);
+    overflow: hidden;
     display: flex;
-    justify-content: center;
     align-items: center;
-    padding: 14px;
-    overflow-x: hidden;
-    position: relative;
+    justify-content: center;
   }
 
-  .aurora {
+  /* Фон вокруг видео на ПК */
+  .ambient {
     position: fixed;
     inset: 0;
     z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-  }
-  .blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(90px);
-    opacity: 0.55;
-    animation: floatBlob 12s ease-in-out infinite alternate;
-  }
-  .blob-1 { width: 420px; height: 420px; background: #7c3aed; top: -120px; left: -100px; }
-  .blob-2 { width: 380px; height: 380px; background: #ec4899; bottom: -100px; right: -80px; animation-delay: -4s; }
-  .blob-3 { width: 300px; height: 300px; background: #06b6d4; top: 35%; left: 55%; animation-delay: -8s; opacity: 0.35; }
-
-  @keyframes floatBlob {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(40px, -35px) scale(1.12); }
+    background:
+      radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.25), transparent 45%),
+      radial-gradient(circle at 80% 80%, rgba(255, 61, 139, 0.25), transparent 45%),
+      #04020a;
+    filter: blur(40px);
   }
 
-  .tg-app {
+  /* Вертикальный экран видео 9:16 */
+  .video-shell {
     position: relative;
     z-index: 2;
-    width: 100%;
-    max-width: 460px;
-    height: min(92vh, 840px);
-    background: var(--tg-panel);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
-    border: 1px solid var(--tg-border);
-    border-radius: 30px;
-    box-shadow: 0 30px 80px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.04) inset;
-    display: flex;
-    flex-direction: column;
+    width: min(100vw, 440px);
+    height: min(100vh, 860px);
+    aspect-ratio: 9 / 16;
+    background: #0a0616;
+    border-radius: 32px;
     overflow: hidden;
+    box-shadow: 0 30px 100px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.12) inset;
   }
 
-  .tg-header {
-    padding: 14px 16px;
-    background: rgba(15, 18, 29, 0.82);
-    border-bottom: 1px solid var(--tg-border);
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-  }
-  .avatar {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #ff4d94, #a855f7, #38bdf8);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    position: relative;
-    box-shadow: 0 0 18px rgba(255, 77, 148, 0.55);
-  }
-  .online-dot {
-    position: absolute;
-    bottom: 1px;
-    right: 1px;
-    width: 11px;
-    height: 11px;
-    background: #22c55e;
-    border: 2px solid #0f121d;
-    border-radius: 50%;
-  }
-  .tg-info { flex: 1; }
-  .tg-name {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 15px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .verified { font-size: 13px; color: #38bdf8; }
-  .tg-status { font-size: 12px; color: #4ade80; margin-top: 2px; }
-  .tg-badge {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 5px 10px;
-    border-radius: 999px;
-    background: rgba(255, 77, 148, 0.18);
-    border: 1px solid rgba(255, 77, 148, 0.45);
-    color: #ff8bb8;
-    letter-spacing: 0.4px;
+  @media (max-width: 480px) {
+    .video-shell {
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+    }
   }
 
-  .pinned {
-    background: rgba(124, 58, 237, 0.16);
-    border-bottom: 1px solid var(--tg-border);
-    padding: 8px 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 12px;
-    color: #d8b4fe;
-    flex-shrink: 0;
-  }
-  .pinned-line {
-    width: 3px;
-    height: 26px;
-    border-radius: 4px;
-    background: linear-gradient(#ec4899, #a855f7);
-  }
-
-  .chat {
-    flex: 1;
-    overflow-y: auto;
-    padding: 16px 14px 90px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    scroll-behavior: smooth;
-    position: relative;
-  }
-  .chat::-webkit-scrollbar { width: 5px; }
-  .chat::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
-
-  .msg-row {
-    display: flex;
-    gap: 8px;
-    align-items: flex-end;
-    animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-  @keyframes popIn {
-    from { opacity: 0; transform: translateY(12px) scale(0.96); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .msg-row.me { justify-content: flex-end; }
-
-  .bubble {
-    max-width: 84%;
-    padding: 11px 14px;
-    border-radius: 20px;
-    font-size: 14.5px;
-    line-height: 1.48;
-    position: relative;
-    word-wrap: break-word;
-  }
-  .bubble.other {
-    background: var(--bubble-other);
-    border: 1px solid var(--tg-border);
-    border-bottom-left-radius: 6px;
-  }
-  .bubble.me {
-    background: var(--bubble-me);
-    border-bottom-right-radius: 6px;
-    box-shadow: 0 8px 24px rgba(236, 72, 153, 0.32);
-  }
-
-  .bubble.love-quote {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(236, 72, 153, 0.95));
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    box-shadow: 0 0 32px rgba(236, 72, 153, 0.65);
-    font-weight: 500;
-  }
-  .quote-tag {
-    display: inline-block;
-    font-size: 10.5px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.22);
-    margin-bottom: 7px;
-  }
-  .quote-lines {
-    font-style: italic;
-    margin: 6px 0 8px;
-    padding-left: 10px;
-    border-left: 2px solid rgba(255,255,255,0.7);
-  }
-  .quote-final {
-    font-weight: 800;
-    font-size: 16px;
-    margin-top: 6px;
-    text-shadow: 0 0 12px rgba(255,255,255,0.6);
-  }
-
-  .meta {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 4px;
-    font-size: 10.5px;
-    opacity: 0.8;
-    margin-top: 4px;
-  }
-  .ticks { color: #67e8f9; font-weight: 700; }
-
-  /* ===== TELEGRAM MUSIC PLAYER ===== */
-  .music-player {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    padding: 4px 2px;
-    min-width: 260px;
-  }
-  .player-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .disc-wrap {
-    position: relative;
-    width: 44px;
-    height: 44px;
-    flex-shrink: 0;
-  }
-  .disc {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: radial-gradient(circle at center, #fdf4ff 0%, #fdf4ff 18%, #111827 19%, #374151 55%, #111827 100%);
-    border: 2px solid rgba(255,255,255,0.4);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.35);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-  }
-  .disc.spinning { animation: spinDisc 4s linear infinite; }
-  @keyframes spinDisc { to { transform: rotate(360deg); } }
-
-  .play-btn-circle {
+  /* Динамический фон */
+  .bg-layer {
     position: absolute;
     inset: 0;
-    margin: auto;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: none;
-    background: #ec4899;
-    color: white;
-    font-size: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 0 10px rgba(236, 72, 153, 0.8);
+    z-index: 1;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 20%, #3b0764 0%, #11051f 45%, #05020c 100%);
+    transition: filter 0.6s ease;
   }
 
-  .player-info { flex: 1; min-width: 0; }
-  .track-title {
-    font-size: 12.5px;
-    font-weight: 800;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-bottom: 5px;
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.7;
+    animation: orbFloat 10s ease-in-out infinite alternate;
   }
-  .progress-wrap {
-    height: 6px;
+  .orb-1 { width: 280px; height: 280px; background: #ec4899; top: -60px; left: -70px; }
+  .orb-2 { width: 260px; height: 260px; background: #8b5cf6; bottom: -50px; right: -60px; animation-delay: -3s; }
+  .orb-3 { width: 200px; height: 200px; background: #06b6d4; top: 40%; left: 45%; animation-delay: -6s; opacity: 0.45; }
+
+  @keyframes orbFloat {
+    0% { transform: translate(0,0) scale(1); }
+    100% { transform: translate(35px,-30px) scale(1.18); }
+  }
+
+  .grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 34px 34px;
+    mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+    pointer-events: none;
+  }
+
+  .vignette {
+    position: absolute;
+    inset: 0;
+    box-shadow: 0 0 120px rgba(0,0,0,0.85) inset;
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  /* Вспышка при кульминации */
+  .flash {
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 40;
+    transition: opacity 0.15s ease;
+  }
+  .flash.go { animation: flashAnim 0.45s ease-out forwards; }
+  @keyframes flashAnim {
+    0% { opacity: 0.9; }
+    100% { opacity: 0; }
+  }
+
+  /* Верхний прогресс (Stories) */
+  .top-ui {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    padding: 14px 14px 8px;
+    z-index: 30;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+  }
+  .story-bars {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 10px;
+  }
+  .story-seg {
+    flex: 1;
+    height: 3px;
     background: rgba(255,255,255,0.25);
-    border-radius: 999px;
-    cursor: pointer;
-    position: relative;
+    border-radius: 99px;
     overflow: hidden;
-    margin-bottom: 4px;
   }
-  .progress-fill {
+  .story-seg-fill {
     height: 100%;
     width: 0%;
     background: #fff;
-    border-radius: 999px;
+    border-radius: 99px;
     box-shadow: 0 0 8px #fff;
   }
-  .time-row {
+  .top-row {
     display: flex;
     justify-content: space-between;
-    font-size: 10px;
-    opacity: 0.85;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
   }
+  .live-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: rgba(255, 61, 139, 0.25);
+    border: 1px solid rgba(255, 61, 139, 0.6);
+    color: #ff9ec2;
+    font-size: 10px;
+  }
+  .live-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #ff3d8b;
+    box-shadow: 0 0 8px #ff3d8b;
+    animation: pulseDot 1s infinite;
+  }
+  @keyframes pulseDot { 50% { opacity: 0.35; } }
 
-  .sync-controls {
+  /* Сцены видео */
+  .scenes-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 6px;
-    background: rgba(0,0,0,0.22);
-    padding: 6px 8px;
-    border-radius: 12px;
+    justify-content: center;
+    padding: 70px 22px 120px;
   }
-  .sync-btn {
-    background: rgba(255,255,255,0.14);
-    border: 1px solid rgba(255,255,255,0.2);
-    color: #fff;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 5px 8px;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: background 0.2s;
-    white-space: nowrap;
-  }
-  .sync-btn:hover { background: rgba(255,255,255,0.28); }
-  .sync-label { font-size: 10px; opacity: 0.9; text-align: center; }
 
-  /* ===== LIVE KARAOKE CONFESSION STAGE ===== */
-  .lyric-stage {
+  .scene {
     position: absolute;
-    left: 14px;
-    right: 14px;
-    bottom: 12px;
-    z-index: 20;
-    pointer-events: none;
+    inset: 0;
+    padding: 70px 24px 120px;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 6px;
+    justify-content: center;
+    text-align: center;
     opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.35s ease, transform 0.35s ease;
+    transform: scale(0.86) translateY(24px);
+    filter: blur(10px);
+    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1), filter 0.55s ease;
+    pointer-events: none;
   }
-  .lyric-stage.show {
+  .scene.active {
     opacity: 1;
-    transform: translateY(0);
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+    pointer-events: auto;
   }
-  .lyric-prev {
-    font-size: 12px;
-    color: rgba(255,255,255,0.65);
-    text-align: center;
+
+  .pill-tag {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(10px);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: #fbcfe8;
+    margin-bottom: 16px;
   }
-  .lyric-current {
-    width: 100%;
-    text-align: center;
-    padding: 12px 16px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(236, 72, 153, 0.92));
-    border: 1px solid rgba(255,255,255,0.4);
-    box-shadow: 0 10px 35px rgba(236, 72, 153, 0.65);
+
+  .scene-title {
     font-family: 'Unbounded', sans-serif;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 900;
+    line-height: 1.08;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #fff 0%, #ff9ec2 50%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 10px 40px rgba(255, 61, 139, 0.45);
+    margin-bottom: 14px;
+  }
+
+  .scene-title.huge {
+    font-size: clamp(34px, 8.5vw, 50px);
+    background: linear-gradient(135deg, #ffffff, #ff3d8b, #ffd166);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 22px rgba(255, 61, 139, 0.9));
+    animation: beatZoom 1.6s ease-in-out infinite;
+  }
+
+  @keyframes beatZoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+  }
+
+  .scene-sub {
     font-size: 15px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.88);
+    max-width: 300px;
+    font-weight: 600;
+  }
+
+  .scene-quote {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(20px, 5vw, 26px);
+    font-weight: 800;
+    line-height: 1.3;
+    color: #fff;
+    text-shadow: 0 4px 25px rgba(139, 92, 246, 0.9);
+  }
+
+  .name-glow {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(42px, 11vw, 64px);
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff3d8b, #c084fc, #22d3ee, #ff3d8b);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradMove 3s linear infinite;
+    margin: 8px 0;
+  }
+  @keyframes gradMove {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+
+  .sticker-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .big-sticker {
+    font-size: 38px;
+    padding: 10px 14px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.22);
+    backdrop-filter: blur(12px);
+    animation: stickerBounce 2s ease-in-out infinite;
+  }
+  .big-sticker:nth-child(2) { animation-delay: 0.3s; }
+  .big-sticker:nth-child(3) { animation-delay: 0.6s; }
+  @keyframes stickerBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(4deg); }
+  }
+
+  /* Субтитры-караоке внизу */
+  .caption-bar {
+    position: absolute;
+    left: 16px;
+    right: 76px;
+    bottom: 78px;
+    z-index: 25;
+    pointer-events: none;
+  }
+  .caption-pill {
+    display: inline-block;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.16);
+    padding: 10px 14px;
+    border-radius: 16px;
+    font-size: 14px;
     font-weight: 800;
     line-height: 1.35;
     color: #fff;
-    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
-    animation: lyricPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    transition: transform 0.2s ease;
   }
-  .lyric-current.special {
-    background: linear-gradient(135deg, #ff4d94, #a855f7, #38bdf8);
-    box-shadow: 0 0 40px rgba(255, 77, 148, 0.95);
-    transform: scale(1.03);
-  }
-  @keyframes lyricPop {
-    from { opacity: 0; transform: translateY(10px) scale(0.92); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+  .caption-pill.pop {
+    transform: scale(1.04);
   }
 
-  /* Стикеры */
-  .sticker-pack {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 4px;
-  }
-  .sticker-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.12);
-    border-radius: 18px;
-    padding: 12px 6px;
-    text-align: center;
-    cursor: pointer;
-    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s;
-    user-select: none;
-  }
-  .sticker-card:hover {
-    transform: translateY(-4px) scale(1.05);
-    background: rgba(255, 77, 148, 0.18);
-    border-color: rgba(255, 77, 148, 0.5);
-  }
-  .sticker-card:active { transform: scale(0.94); }
-  .sticker-emoji { font-size: 30px; display: block; margin-bottom: 4px; }
-  .sticker-label { font-size: 11px; color: #e2e8f0; font-weight: 600; }
-
-  .voice-bubble {
+  /* Нижняя панель TikTok + диск */
+  .bottom-ui {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 12px 16px 18px;
+    z-index: 28;
     display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
+  }
+  .author-block {
+    font-size: 13px;
+    font-weight: 800;
+  }
+  .author-sub {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.78);
+    margin-top: 3px;
+    font-weight: 500;
+  }
+  .music-marquee {
+    margin-top: 8px;
+    display: inline-flex;
     align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    min-width: 230px;
-  }
-  .play-btn {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: white;
-    color: #7c3aed;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 15px;
-    flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-  }
-  .wave {
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    height: 26px;
-    flex: 1;
-  }
-  .wave span {
-    width: 3px;
-    background: rgba(255,255,255,0.8);
-    border-radius: 4px;
-    animation: wavePulse 1.2s infinite ease-in-out;
-  }
-  .wave span:nth-child(odd) { animation-delay: 0.15s; }
-  .wave span:nth-child(3n) { animation-delay: 0.3s; }
-  @keyframes wavePulse {
-    0%, 100% { height: 8px; }
-    50% { height: 24px; }
-  }
-
-  .reactions-bar {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 6px;
-  }
-  .react-pill {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.14);
-    color: white;
-    border-radius: 999px;
-    padding: 6px 12px;
-    font-size: 14px;
-    cursor: pointer;
-    transition: all 0.2s;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .react-pill:hover {
-    background: rgba(255, 77, 148, 0.28);
-    border-color: #ff4d94;
-    transform: scale(1.08);
-  }
-  .react-pill:active { transform: scale(0.92); }
-
-  .songs-panel {
-    padding: 10px 14px 12px;
-    background: rgba(15, 18, 29, 0.88);
-    border-top: 1px solid var(--tg-border);
-    flex-shrink: 0;
-  }
-  .songs-title {
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--muted);
-    margin-bottom: 8px;
-    font-weight: 700;
-  }
-  .songs-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 8px;
-  }
-  .song-btn {
-    background: linear-gradient(145deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
-    border: 1px solid rgba(255,255,255,0.14);
-    color: #fff;
-    padding: 11px 12px;
-    border-radius: 16px;
-    font-family: 'Inter', sans-serif;
-    font-size: 12.5px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     gap: 6px;
-    text-align: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #ffb3d1;
+    background: rgba(255, 61, 139, 0.16);
+    border: 1px solid rgba(255, 61, 139, 0.38);
+    padding: 4px 10px;
+    border-radius: 999px;
   }
-  .song-btn:hover {
-    background: linear-gradient(135deg, #7c3aed, #ec4899);
-    border-color: transparent;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
-  }
-  .song-btn:active { transform: scale(0.96); }
-  .song-btn.full { grid-column: 1 / -1; }
 
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(5, 7, 14, 0.72);
-    backdrop-filter: blur(10px);
-    z-index: 999;
-    display: none;
+  .disc-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0%, #fff 18%, #111 19%, #333 60%, #111 100%);
+    border: 2px solid rgba(255,255,255,0.6);
+    box-shadow: 0 0 18px rgba(255, 61, 139, 0.7);
+    display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    font-size: 18px;
   }
-  .modal-overlay.active { display: flex; }
-  .modal-card {
-    width: 100%;
-    max-width: 420px;
-    max-height: 82vh;
-    background: rgba(22, 26, 40, 0.95);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 28px;
-    padding: 22px 20px;
-    box-shadow: 0 25px 70px rgba(0,0,0,0.7);
+  .disc-box.spinning { animation: spinDisc 4s linear infinite; }
+  @keyframes spinDisc { to { transform: rotate(360deg); } }
+
+  /* Правая панель действий (лайки/стикеры) */
+  .side-rail {
+    position: absolute;
+    right: 12px;
+    bottom: 115px;
+    z-index: 29;
     display: flex;
     flex-direction: column;
-    animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .modal-top {
-    display: flex;
-    justify-content: space-between;
+    gap: 14px;
     align-items: center;
-    margin-bottom: 12px;
-    gap: 10px;
   }
-  .modal-title {
+  .rail-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+    background: rgba(18, 12, 32, 0.65);
+    backdrop-filter: blur(10px);
+    color: white;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s;
+    position: relative;
+  }
+  .rail-btn:hover {
+    transform: scale(1.12);
+    background: rgba(255, 61, 139, 0.35);
+  }
+  .rail-btn:active { transform: scale(0.9); }
+  .rail-count {
+    position: absolute;
+    bottom: -15px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #fff;
+  }
+
+  /* Обложка "Нажми чтобы включить" */
+  .cover {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgba(6, 3, 14, 0.86);
+    backdrop-filter: blur(18px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    transition: opacity 0.45s ease, visibility 0.45s;
+  }
+  .cover.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .cover-badge {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ff9ec2;
+    padding: 5px 12px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 61, 139, 0.45);
+    background: rgba(255, 61, 139, 0.14);
+    margin-bottom: 14px;
+  }
+  .cover h1 {
     font-family: 'Unbounded', sans-serif;
-    font-size: 15px;
-    background: linear-gradient(90deg, #ff8bb8, #c084fc);
+    font-size: 30px;
+    font-weight: 900;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff, #ff8bb8, #c084fc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    margin-bottom: 10px;
   }
-  .modal-close {
-    width: 34px;
-    height: 34px;
+  .cover p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.78);
+    max-width: 270px;
+    line-height: 1.5;
+    margin-bottom: 24px;
+  }
+  .play-cover-btn {
+    width: 92px;
+    height: 92px;
     border-radius: 50%;
     border: none;
-    background: rgba(255,255,255,0.1);
+    background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
     color: #fff;
-    font-size: 16px;
+    font-size: 32px;
     cursor: pointer;
-    flex-shrink: 0;
+    box-shadow: 0 0 45px rgba(255, 61, 139, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    margin-bottom: 12px;
   }
-  .modal-close:hover { background: #ec4899; }
-  .modal-lyrics {
-    white-space: pre-wrap;
-    overflow-y: auto;
-    line-height: 1.75;
-    font-size: 14.5px;
-    color: #e2e8f0;
-    padding-right: 6px;
+  .play-cover-btn:hover { transform: scale(1.08); }
+  .play-cover-btn:active { transform: scale(0.94); }
+  .cover-hint {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 18px;
   }
-  .modal-lyrics::-webkit-scrollbar { width: 4px; }
-  .modal-lyrics::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 4px; }
 
+  .sync-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    padding: 7px 10px;
+    border-radius: 14px;
+    font-size: 11px;
+  }
+  .sync-box button {
+    background: rgba(255,255,255,0.14);
+    border: none;
+    color: #fff;
+    padding: 5px 9px;
+    border-radius: 8px;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 11px;
+  }
+  .sync-box button:hover { background: #ff3d8b; }
+
+  /* Кнопка повтора в конце */
+  .end-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 55;
+    background: rgba(5, 2, 12, 0.72);
+    backdrop-filter: blur(10px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+  }
+  .end-overlay.show { display: flex; }
+  .replay-btn {
+    margin-top: 18px;
+    padding: 13px 24px;
+    border-radius: 999px;
+    border: none;
+    background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
+    color: #fff;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 10px 30px rgba(255, 61, 139, 0.55);
+  }
+  .replay-btn:active { transform: scale(0.95); }
+
+  /* Летящие сердечки */
   .floating-emoji {
     position: fixed;
     pointer-events: none;
-    z-index: 1000;
+    z-index: 100;
     font-size: 24px;
-    animation: floatUp 1.5s ease-out forwards;
+    animation: floatUp 1.6s ease-out forwards;
   }
   @keyframes floatUp {
-    0% { opacity: 1; transform: translateY(0) scale(0.6) rotate(0deg); }
-    100% { opacity: 0; transform: translateY(-140px) scale(1.5) rotate(25deg); }
+    0% { opacity: 1; transform: translateY(0) scale(0.6) rotate(0); }
+    100% { opacity: 0; transform: translateY(-160px) scale(1.7) rotate(30deg); }
   }
 </style>
 </head>
 <body>
 
-<div class="aurora">
-  <div class="blob blob-1"></div>
-  <div class="blob blob-2"></div>
-  <div class="blob blob-3"></div>
-</div>
+<div class="ambient"></div>
 
-<div class="tg-app">
-  <div class="tg-header">
-    <div class="avatar">💖<div class="online-dot"></div></div>
-    <div class="tg-info">
-      <div class="tg-name">Карина <span class="verified">✦</span></div>
-      <div class="tg-status">в сети • любимая</div>
+<div class="video-shell" id="videoShell">
+  <!-- Фон -->
+  <div class="bg-layer" id="bgLayer">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="vignette"></div>
+  <div class="flash" id="flash"></div>
+
+  <!-- Верхняя панель Stories -->
+  <div class="top-ui">
+    <div class="story-bars" id="storyBars"></div>
+    <div class="top-row">
+      <span class="live-badge"><span class="live-dot"></span> ВИДЕО ДЛЯ КАРИНЫ</span>
+      <span id="videoTimer">0:00</span>
     </div>
-    <div class="tg-badge">2026</div>
   </div>
 
-  <div class="pinned">
-    <div class="pinned-line"></div>
+  <!-- Сцены -->
+  <div class="scenes-wrap" id="scenesWrap">
+    <!-- Сцена 0 -->
+    <div class="scene active" data-scene="0">
+      <span class="pill-tag">2026 • SPECIAL VIDEO</span>
+      <div class="name-glow">КАРИНА</div>
+      <div class="scene-sub">У меня есть кое-что важное,<br>что я хочу сказать тебе под эту песню…</div>
+      <div class="sticker-row">
+        <div class="big-sticker">💌</div>
+        <div class="big-sticker">✨</div>
+        <div class="big-sticker">💖</div>
+      </div>
+    </div>
+
+    <!-- Сцена 1 -->
+    <div class="scene" data-scene="1">
+      <span class="pill-tag">🎵 GONE.Fludd — Как делишки</span>
+      <div class="scene-quote">«Детка, детка, детка,<br>уоу-эй...»</div>
+      <div class="sticker-row">
+        <div class="big-sticker">🔥</div>
+        <div class="big-sticker">💫</div>
+      </div>
+    </div>
+
+    <!-- Сцена 2: Главное признание -->
+    <div class="scene" data-scene="2">
+      <span class="pill-tag">❤️ ГЛАВНОЕ ПРИЗНАНИЕ</span>
+      <div class="scene-title huge">Я ХОЧУ, ЧТОБ ТЫ БЫЛА МОЕЙ ❤️</div>
+      <div class="scene-sub">Карина, слышишь? Это только для тебя.</div>
+      <div class="sticker-row">
+        <div class="big-sticker">💘</div>
+        <div class="big-sticker">🌹</div>
+        <div class="big-sticker">💍</div>
+      </div>
+    </div>
+
+    <!-- Сцена 3 -->
+    <div class="scene" data-scene="3">
+      <span class="pill-tag">✨ О НАС</span>
+      <div class="scene-title">Пока летает,<br>тает ночи тень</div>
+      <div class="scene-sub">Она — удача, я бегу за ней.<br>И я бегу за тобой, Карина.</div>
+    </div>
+
+    <!-- Сцена 4 -->
+    <div class="scene" data-scene="4">
+      <span class="pill-tag">🎰 JACKPOT</span>
+      <div class="scene-title">Ты мой джекпот,<br>я кричу: «БИНГО!»</div>
+      <div class="sticker-row">
+        <div class="big-sticker">🎰</div>
+        <div class="big-sticker">💘</div>
+        <div class="big-sticker">🔥</div>
+      </div>
+    </div>
+
+    <!-- Сцена 5 -->
+    <div class="scene" data-scene="5">
+      <span class="pill-tag">🫀 ПОЛОВИНКА</span>
+      <div class="scene-title">Заполонила меня<br>моя половинка</div>
+      <div class="scene-sub">Ты — моя половинка, Карина 💖</div>
+    </div>
+
+    <!-- Сцена 6 -->
+    <div class="scene" data-scene="6">
+      <span class="pill-tag">📞 АЛЛО?</span>
+      <div class="scene-quote">«Как делишки у моей малышки, алло?»</div>
+      <div class="scene-sub">У моей малышки — у тебя — всё будет отлично,<br>потому что я рядом ❤️</div>
+    </div>
+
+    <!-- Сцена 7: Финал -->
+    <div class="scene" data-scene="7">
+      <span class="pill-tag">💍 ФИНАЛ</span>
+      <div class="name-glow">КАРИНА</div>
+      <div class="scene-title">БУДЬ МОЕЙ<br>НАВСЕГДА ❤️</div>
+      <div class="scene-sub">Я тебя очень сильно люблю.</div>
+      <div class="sticker-row">
+        <div class="big-sticker">❤️</div>
+        <div class="big-sticker">💍</div>
+        <div class="big-sticker">✨</div>
+        <div class="big-sticker">💌</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Субтитры -->
+  <div class="caption-bar">
+    <div class="caption-pill" id="captionPill">Карина, нажми ▶ чтобы начать видео…</div>
+  </div>
+
+  <!-- Правая панель как в TikTok -->
+  <div class="side-rail">
+    <button class="rail-btn" id="likeBtn" onclick="likeBurst(event)">
+      ❤️<span class="rail-count" id="likeCount">1</span>
+    </button>
+    <button class="rail-btn" onclick="stickerBurst('🥹', event)">🥹</button>
+    <button class="rail-btn" onclick="stickerBurst('🔥', event)">🔥</button>
+    <button class="rail-btn" onclick="stickerBurst('✨', event)">✨</button>
+  </div>
+
+  <!-- Нижняя панель -->
+  <div class="bottom-ui">
     <div>
-      <strong>Закреплённое сообщение</strong><br>
-      Карина, этот чат создан только для тебя 💌
+      <div class="author-block">@arkemzis • для Карины 💌</div>
+      <div class="author-sub">Признание в любви • 2026</div>
+      <div class="music-marquee">🎵 GONE.Fludd — КАК ДЕЛИШКИ</div>
+    </div>
+    <div class="disc-box" id="discBox">💿</div>
+  </div>
+
+  <!-- Стартовая обложка -->
+  <div class="cover" id="cover">
+    <span class="cover-badge">Видео-признание • 2026</span>
+    <h1>Для Карины ❤️</h1>
+    <p>Нажми на кнопку, чтобы включить звук и запустить видео-признание.</p>
+    <button class="play-cover-btn" id="startVideoBtn" onclick="startVideo()">▶</button>
+    <div class="cover-hint">Звук включится автоматически</div>
+
+    <div class="sync-box">
+      <span>Старт с признания:</span>
+      <button onclick="adjustStart(-3)">-3с</button>
+      <strong id="startLabel">0:45</strong>
+      <button onclick="adjustStart(3)">+3с</button>
     </div>
   </div>
 
-  <div class="chat" id="chat">
-    <div class="msg-row">
-      <div class="bubble other">
-        <div style="font-size: 28px; margin-bottom: 4px;">🧸💌</div>
-        <div>Привет, Карина ✨</div>
-        <div class="meta">20:26</div>
-      </div>
-    </div>
-
-    <div class="msg-row me">
-      <div class="bubble me">
-        Я долго думал, как сказать тебе самое важное в 2026 году... и придумал сделать целый Telegram-сайт 💜
-        <div class="meta">20:26 <span class="ticks">✓✓</span></div>
-      </div>
-    </div>
-
-    <!-- 🎵 МУЗЫКАЛЬНЫЙ ПЛЕЕР С ЗАПУСКОМ С ПРИЗНАНИЯ -->
-    <div class="msg-row me">
-      <div class="bubble me" style="width: 90%;">
-        <div class="music-player">
-          <div class="player-top">
-            <div class="disc-wrap">
-              <div class="disc" id="discIcon">🎵</div>
-              <button class="play-btn-circle" id="mainPlayBtn" onclick="toggleMainAudio()">▶</button>
-            </div>
-            <div class="player-info">
-              <div class="track-title">GONE.Fludd — КАК ДЕЛИШКИ (с признания)</div>
-              <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)">
-                <div class="progress-fill" id="progressFill"></div>
-              </div>
-              <div class="time-row">
-                <span id="currentTime">0:00</span>
-                <span id="durationTime">0:00</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="sync-controls">
-            <button class="sync-btn" onclick="jumpToConfession()">⏮ Признание</button>
-            <span class="sync-label" id="syncLabel">старт с 0:45</span>
-            <button class="sync-btn" onclick="nudgeStart(-3)">-3с</button>
-            <button class="sync-btn" onclick="nudgeStart(3)">+3с</button>
-          </div>
-        </div>
-        <div class="meta">♪ нажми ▶ <span class="ticks">✓✓</span></div>
-      </div>
-    </div>
-
-    <audio id="mainAudio" src="kak-delishki.mp3" preload="metadata"></audio>
-
-    <!-- Строки из песни (признание) -->
-    <div class="msg-row me">
-      <div class="bubble me love-quote">
-        <span class="quote-tag">🎵 GONE.Fludd — Как делишки</span>
-        <div class="quote-lines">
-          «Детка, детка, детка, уоу-эй,<br>
-          Я хочу, чтоб ты была моей.<br>
-          Пока летает, тает ночи тень —<br>
-          Она — удача, я бегу за ней.<br><br>
-          Ты мой джекпот, я кричу: „Бинго!“<br>
-          Заполонила меня моя половинка.»
-        </div>
-        <div class="quote-final">Карина, я хочу, чтобы ты была моей ❤️</div>
-        <div class="meta">20:27 <span class="ticks">✓✓</span></div>
-      </div>
-    </div>
-
-    <!-- Голосовое -->
-    <div class="msg-row me">
-      <div class="bubble me voice-bubble" onclick="revealVoice(event)">
-        <div class="play-btn" id="voiceIcon">▶</div>
-        <div class="wave" id="voiceWave"></div>
-        <div style="font-size: 12px; font-weight: 700;">0:14</div>
-      </div>
-    </div>
-
-    <div class="msg-row me" id="voiceTextRow" style="display:none;">
-      <div class="bubble me">
-        🎙 «Карина, я тебя очень сильно люблю. Ты самая красивая, родная и особенная. Обещаю всегда быть рядом ❤️»
-        <div class="meta">20:28 <span class="ticks">✓✓</span></div>
-      </div>
-    </div>
-
-    <div class="msg-row me">
-      <div>
-        <div class="reactions-bar">
-          <button class="react-pill" onclick="burst('❤️', event)">❤️ <span>1</span></button>
-          <button class="react-pill" onclick="burst('🔥', event)">🔥 <span>1</span></button>
-          <button class="react-pill" onclick="burst('🥹', event)">🥹 <span>1</span></button>
-          <button class="react-pill" onclick="burst('✨', event)">✨ <span>1</span></button>
-          <button class="react-pill" onclick="burst('💌', event)">💌 <span>1</span></button>
-        </div>
-      </div>
-    </div>
-
-    <div class="msg-row">
-      <div class="bubble other" style="max-width: 96%;">
-        <div style="font-weight: 700; margin-bottom: 8px; font-size: 13px; color: #f9a8d4;">
-          🧸 Стикеры для Карины (нажми на любой):
-        </div>
-        <div class="sticker-pack">
-          <div class="sticker-card" onclick="sendSticker('🫂', 'Обнимаю крепко!', event)">
-            <span class="sticker-emoji">🫂</span>
-            <span class="sticker-label">Обнимаю</span>
-          </div>
-          <div class="sticker-card" onclick="sendSticker('💘', 'Ты моё сердце!', event)">
-            <span class="sticker-emoji">💘</span>
-            <span class="sticker-label">Моё сердце</span>
-          </div>
-          <div class="sticker-card" onclick="sendSticker('🌌', 'Ты мой космос!', event)">
-            <span class="sticker-emoji">🌌</span>
-            <span class="sticker-label">Мой космос</span>
-          </div>
-          <div class="sticker-card" onclick="sendSticker('🐻‍❄️', 'Самый родной человек!', event)">
-            <span class="sticker-emoji">🐻‍❄️</span>
-            <span class="sticker-label">Роднуля</span>
-          </div>
-          <div class="sticker-card" onclick="sendSticker('💍', 'Ты навсегда со мной!', event)">
-            <span class="sticker-emoji">💍</span>
-            <span class="sticker-label">Навсегда</span>
-          </div>
-          <div class="sticker-card" onclick="sendSticker('👑', 'Самая лучшая!', event)">
-            <span class="sticker-emoji">👑</span>
-            <span class="sticker-label">Королева</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ЖИВЫЕ СУБТИТРЫ-ПРИЗНАНИЕ НА ЭКРАНЕ -->
-  <div class="lyric-stage" id="lyricStage">
-    <div class="lyric-prev" id="lyricPrev"></div>
-    <div class="lyric-current" id="lyricCurrent">Я хочу, чтоб ты была моей ❤️</div>
-  </div>
-
-  <div class="songs-panel">
-    <div class="songs-title">🎵 Тексты песен для Карины — нажми на кнопку</div>
-    <div class="songs-grid" id="songsContainer"></div>
+  <!-- Экран завершения -->
+  <div class="end-overlay" id="endOverlay">
+    <span class="pill-tag">Конец видео</span>
+    <h2 style="font-family:'Unbounded',sans-serif;font-size:24px;line-height:1.2;">
+      Карина, я хочу,<br>чтобы ты была моей ❤️
+    </h2>
+    <p style="margin-top:10px;color:rgba(255,255,255,0.78);font-size:13.5px;">
+      Пересмотреть ещё раз?
+    </p>
+    <button class="replay-btn" onclick="replayVideo()">🔁 Смотреть снова</button>
   </div>
 </div>
 
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal-card">
-    <div class="modal-top">
-      <div class="modal-title" id="modalTitle"></div>
-      <button class="modal-close" onclick="closeModal()">✕</button>
-    </div>
-    <div class="modal-lyrics" id="modalLyrics"></div>
-  </div>
-</div>
+<audio id="audio" src="kak-delishki.mp3" preload="auto"></audio>
 
 <script>
   // ============================================================
-  // 🎵 ПЕСНИ И СТАРТ С ПРИЗНАНИЯ
+  // НАСТРОЙКА СТАРТА (с какой секунды начинается признание)
   // ============================================================
-  let startAtSeconds = Number(localStorage.getItem('karina_start_sec'));
-  if (!startAtSeconds || isNaN(startAtSeconds)) startAtSeconds = 45; // 0:45 по умолчанию
+  let startSec = Number(localStorage.getItem('karina_video_start'));
+  if (!startSec || isNaN(startSec)) startSec = 45;
 
-  // Строки, которые появляются на экране начиная с признания
-  const liveLines = [
-    { t: 0.0,  text: "Детка, детка, детка, уоу-эй..." },
-    { t: 3.0,  text: "Я хочу, чтоб ты была моей ❤️", special: true },
-    { t: 6.5,  text: "Пока летает, тает ночи тень" },
-    { t: 9.5,  text: "Она — удача, я бегу за ней" },
-    { t: 13.0, text: "Как делишки, детка, где твоя улыбка?" },
-    { t: 16.5, text: "Ты мой джекпот, я кричу: «Бинго!»" },
-    { t: 20.0, text: "Заполонила меня моя половинка" },
-    { t: 24.0, text: "Мы крошим love, и кружим в ритме" },
-    { t: 28.0, text: "Как делишки у моей малышки, алло?" },
-    { t: 32.0, text: "Карина, я хочу, чтоб ты была моей 💘", special: true },
-    { t: 36.0, text: "Ты — моё сердце, мой космос и навсегда 💖", special: true }
-  ];
+  const TOTAL_SCENES = 8;
+  const sceneDuration = 4.8; // примерно по 4.8 сек на сцену
+  const totalVideoDuration = TOTAL_SCENES * sceneDuration;
 
-  const songs = [
+  const scenes = [
     {
-      title: "🎵 КАК ДЕЛИШКИ — GONE.Fludd",
-      audio: "kak-delishki.mp3",
-      startAt: startAtSeconds,
-      lyrics: `Ну, как делишки?
-Е-е-е, е-е-е
-Ну, как делишки, эй?
-
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, я, я!
-
-Детка, на мне висит метка, я — твоя мишень
-Ты — конфетка в упаковке среди муляжей
-Я приму твой выстрел, не могу терпеть уже
-Целься в сердце, чтобы оно перестало жечь
-
-Детка, ты карамель-карамель
-Опутало только чарами-чарами
-Душа кричит, будто флейта свирелями
-Губы твои стали алыми-алыми
-Выпью тебя я до талого, мало мне
-Медленный стал пока мы с бокалами
-Ловим те капли, что самыми-самыми
-Станут для нас и залечат все раны нам
-
-Детка, детка, детка, уоу-эй
-Я хочу, чтоб ты была моей
-Пока летает, тает ночи тень
-Она — удача, я бегу за ней
-
-Как делишки, детка, где твоя улыбка?
-Ты мой джекпот, я кричу: Бинго!
-Детка, нахер Тиндер
-Заполонила меня моя половинка
-Мы крошим love, и кружим в ритме, нам не нужен гриндер
-
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, я, я!
-
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, я, я!
-
-Так часто снишься, о тебе все мои мысли (оу-е)
-Где мы на радуге зависли, солнца брызги на ней
-В тебе сок есть, налей, в унисон акварель
-Мы пишем наши чувства кляксами из ягод, бэй
-
-Распахни мне сердце будто раскладушка сотик
-И я нажму на твои кнопки, если ты не против
-Я кручу против часовой, детка, ты мой наркотик
-Я называю это love, звучит неплохо вроде
-
-Я не катаюсь с тобой в метро, ведь ты бомба
-Мы выше всех, моя малышка — вышка
-По вечерам провожать ее прямо до дома
-Так клево, так клево
-О нас поют во дворе кошки, малышка
-Луной свечу тебе в окошко, пока спишь ты
-В тебе есть чуитс, ты красива, даже слишком
-Ну, как делишки, детка-детка, как делишки? (е-е)
-
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, я, я!
-
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, алло?
-Как делишки у моей малышки, я, я!`
+      caption: "Карина, у меня есть кое-что важное сказать тебе…",
+      flash: false
+    },
+    {
+      caption: "«Детка, детка, детка, уоу-эй...»",
+      flash: false
+    },
+    {
+      caption: "«Я хочу, чтоб ты была моей ❤️»",
+      flash: true,
+      hearts: 28
+    },
+    {
+      caption: "«Пока летает, тает ночи тень — она удача, я бегу за ней»",
+      flash: false
+    },
+    {
+      caption: "«Ты мой джекпот, я кричу: Бинго!»",
+      flash: false,
+      hearts: 12
+    },
+    {
+      caption: "«Заполонила меня моя половинка»",
+      flash: false
+    },
+    {
+      caption: "«Как делишки у моей малышки, алло?»",
+      flash: false
+    },
+    {
+      caption: "Карина, будь моей навсегда ❤️",
+      flash: true,
+      hearts: 40
     }
   ];
 
-  // ============================================================
-  // UI И ПЛЕЕР
-  // ============================================================
-  const songsContainer = document.getElementById('songsContainer');
-  songs.forEach((song, idx) => {
-    const btn = document.createElement('button');
-    btn.className = 'song-btn' + (songs.length === 1 ? ' full' : '');
-    btn.textContent = song.title;
-    btn.onclick = () => openSong(idx);
-    songsContainer.appendChild(btn);
-  });
+  const audio = document.getElementById('audio');
+  const cover = document.getElementById('cover');
+  const endOverlay = document.getElementById('endOverlay');
+  const flash = document.getElementById('flash');
+  const captionPill = document.getElementById('captionPill');
+  const videoTimer = document.getElementById('videoTimer');
+  const discBox = document.getElementById('discBox');
+  const startLabel = document.getElementById('startLabel');
+  const storyBars = document.getElementById('storyBars');
 
-  const modalOverlay = document.getElementById('modalOverlay');
-  const modalTitle = document.getElementById('modalTitle');
-  const modalLyrics = document.getElementById('modalLyrics');
+  let currentScene = -1;
+  let lastCaption = "";
+  let playing = false;
+  let rafId = null;
 
-  const mainAudio = document.getElementById('mainAudio');
-  const mainPlayBtn = document.getElementById('mainPlayBtn');
-  const discIcon = document.getElementById('discIcon');
-  const progressFill = document.getElementById('progressFill');
-  const currentTimeEl = document.getElementById('currentTime');
-  const durationTimeEl = document.getElementById('durationTime');
-  const progressWrap = document.getElementById('progressWrap');
-  const syncLabel = document.getElementById('syncLabel');
-
-  const lyricStage = document.getElementById('lyricStage');
-  const lyricCurrent = document.getElementById('lyricCurrent');
-  const lyricPrev = document.getElementById('lyricPrev');
-
-  let currentLineIndex = -1;
-
-  function updateSyncLabel() {
-    const m = Math.floor(startAtSeconds / 60);
-    const s = Math.floor(startAtSeconds % 60);
-    syncLabel.textContent = 'старт с ' + m + ':' + String(s).padStart(2, '0');
-  }
-  updateSyncLabel();
-
-  function fmtTime(sec) {
-    if (!isFinite(sec) || isNaN(sec)) return '0:00';
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) return '0:00';
     const m = Math.floor(sec / 60);
     const s = Math.floor(sec % 60);
     return m + ':' + String(s).padStart(2, '0');
   }
 
-  function jumpToConfession() {
-    if (mainAudio.readyState >= 1) {
-      mainAudio.currentTime = startAtSeconds;
-    } else {
-      mainAudio.addEventListener('loadedmetadata', () => {
-        mainAudio.currentTime = startAtSeconds;
-      }, { once: true });
-    }
-    resetLyricStage();
+  function updateStartLabel() {
+    startLabel.textContent = fmt(startSec);
+  }
+  updateStartLabel();
+
+  function adjustStart(delta) {
+    startSec = Math.max(0, startSec + delta);
+    localStorage.setItem('karina_video_start', startSec);
+    updateStartLabel();
   }
 
-  function nudgeStart(delta) {
-    startAtSeconds = Math.max(0, startAtSeconds + delta);
-    localStorage.setItem('karina_start_sec', startAtSeconds);
-    updateSyncLabel();
-    if (!mainAudio.paused) {
-      mainAudio.currentTime = startAtSeconds;
-      resetLyricStage();
-    }
+  // Полоски прогресса
+  for (let i = 0; i < TOTAL_SCENES; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'story-seg';
+    seg.innerHTML = `<div class="story-seg-fill" id="segFill-${i}"></div>`;
+    storyBars.appendChild(seg);
   }
 
-  function toggleMainAudio() {
-    if (mainAudio.paused) {
-      // Если песня в самом начале (или закончилась) — прыгаем сразу на признание
-      if (mainAudio.currentTime < 1 || mainAudio.ended) {
-        if (mainAudio.readyState >= 1) {
-          mainAudio.currentTime = startAtSeconds;
-        } else {
-          mainAudio.addEventListener('loadedmetadata', () => {
-            mainAudio.currentTime = startAtSeconds;
-          }, { once: true });
+  function triggerFlash() {
+    flash.classList.remove('go');
+    void flash.offsetWidth;
+    flash.classList.add('go');
+  }
+
+  function showScene(idx) {
+    if (idx === currentScene) return;
+    currentScene = idx;
+
+    document.querySelectorAll('.scene').forEach((el, i) => {
+      el.classList.toggle('active', i === idx);
+    });
+
+    const sc = scenes[idx];
+    if (sc) {
+      if (sc.caption !== lastCaption) {
+        lastCaption = sc.caption;
+        captionPill.textContent = sc.caption;
+        captionPill.classList.remove('pop');
+        void captionPill.offsetWidth;
+        captionPill.classList.add('pop');
+      }
+      if (sc.flash) triggerFlash();
+      if (sc.hearts) {
+        const cx = window.innerWidth / 2;
+        const cy = window.innerHeight / 2;
+        for (let i = 0; i < sc.hearts; i++) {
+          setTimeout(() => spawnHeart(cx, cy, ['❤️','💖','💘','✨','💌'][i % 5]), i * 35);
         }
       }
-      mainAudio.play().catch(() => {});
+    }
+  }
+
+  function updateUI(rel) {
+    // Обновляем сегменты
+    const sceneIdx = Math.min(TOTAL_SCENES - 1, Math.floor(rel / sceneDuration));
+    const localProgress = (rel % sceneDuration) / sceneDuration;
+
+    for (let i = 0; i < TOTAL_SCENES; i++) {
+      const fill = document.getElementById('segFill-' + i);
+      if (!fill) continue;
+      if (i < sceneIdx) fill.style.width = '100%';
+      else if (i === sceneIdx) fill.style.width = (localProgress * 100) + '%';
+      else fill.style.width = '0%';
+    }
+
+    showScene(sceneIdx);
+    videoTimer.textContent = fmt(Math.max(0, rel));
+
+    if (rel >= totalVideoDuration) {
+      finishVideo();
+    }
+  }
+
+  function loop() {
+    if (!playing) return;
+    const rel = audio.currentTime - startSec;
+    if (rel >= 0) {
+      updateUI(rel);
+    }
+    rafId = requestAnimationFrame(loop);
+  }
+
+  function startVideo() {
+    cover.classList.add('hidden');
+    endOverlay.classList.remove('show');
+
+    const beginPlayback = () => {
+      try {
+        audio.currentTime = startSec;
+      } catch (e) {}
+      audio.play().then(() => {
+        playing = true;
+        discBox.classList.add('spinning');
+        currentScene = -1;
+        lastCaption = "";
+        cancelAnimationFrame(rafId);
+        loop();
+      }).catch(() => {
+        // Повторная попытка по клику
+        cover.classList.remove('hidden');
+      });
+    };
+
+    if (audio.readyState >= 1) {
+      beginPlayback();
     } else {
-      mainAudio.pause();
+      audio.addEventListener('loadedmetadata', beginPlayback, { once: true });
+      setTimeout(beginPlayback, 600);
     }
   }
 
-  function resetLyricStage() {
-    currentLineIndex = -1;
-    lyricCurrent.textContent = "Я хочу, чтоб ты была моей ❤️";
-    lyricCurrent.classList.add('special');
-    lyricPrev.textContent = "";
-    lyricStage.classList.add('show');
+  function finishVideo() {
+    playing = false;
+    cancelAnimationFrame(rafId);
+    discBox.classList.remove('spinning');
+    audio.pause();
+    endOverlay.classList.add('show');
   }
 
-  function updateLiveLyrics(time) {
-    const rel = time - startAtSeconds;
-    if (rel < 0) {
-      lyricStage.classList.remove('show');
-      return;
-    }
-    lyricStage.classList.add('show');
-
-    let idx = -1;
-    for (let i = 0; i < liveLines.length; i++) {
-      if (rel >= liveLines[i].t) idx = i;
-    }
-    if (idx === -1) return;
-
-    if (idx !== currentLineIndex) {
-      currentLineIndex = idx;
-      const line = liveLines[idx];
-      lyricPrev.textContent = idx > 0 ? liveLines[idx - 1].text : '';
-      lyricCurrent.textContent = line.text;
-      lyricCurrent.classList.toggle('special', !!line.special);
-      lyricCurrent.style.animation = 'none';
-      void lyricCurrent.offsetWidth;
-      lyricCurrent.style.animation = 'lyricPop 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
-      if (line.special) {
-        burst('❤️', { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
-      }
-    }
+  function replayVideo() {
+    endOverlay.classList.remove('show');
+    currentScene = -1;
+    lastCaption = "";
+    startVideo();
   }
 
-  mainAudio.addEventListener('play', () => {
-    mainPlayBtn.textContent = '❚❚';
-    discIcon.classList.add('spinning');
-    lyricStage.classList.add('show');
-  });
+  // Клик по центральной части — пауза/продолжить
+  document.getElementById('videoShell').addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    if (!cover.classList.contains('hidden')) return;
+    if (endOverlay.classList.contains('show')) return;
 
-  mainAudio.addEventListener('pause', () => {
-    mainPlayBtn.textContent = '▶';
-    discIcon.classList.remove('spinning');
-  });
-
-  mainAudio.addEventListener('loadedmetadata', () => {
-    durationTimeEl.textContent = fmtTime(mainAudio.duration);
-  });
-
-  mainAudio.addEventListener('timeupdate', () => {
-    if (mainAudio.duration) {
-      const pct = (mainAudio.currentTime / mainAudio.duration) * 100;
-      progressFill.style.width = pct + '%';
-      currentTimeEl.textContent = fmtTime(mainAudio.currentTime);
-      durationTimeEl.textContent = fmtTime(mainAudio.duration);
-      updateLiveLyrics(mainAudio.currentTime);
-    }
-  });
-
-  mainAudio.addEventListener('ended', () => {
-    mainPlayBtn.textContent = '▶';
-    discIcon.classList.remove('spinning');
-    progressFill.style.width = '0%';
-    currentTimeEl.textContent = '0:00';
-    lyricStage.classList.remove('show');
-  });
-
-  function seekAudio(e) {
-    const rect = progressWrap.getBoundingClientRect();
-    const ratio = (e.clientX - rect.left) / rect.width;
-    if (mainAudio.duration) {
-      mainAudio.currentTime = ratio * mainAudio.duration;
-    }
-  }
-
-  function openSong(index) {
-    const song = songs[index];
-    modalTitle.textContent = song.title;
-    modalLyrics.textContent = song.lyrics;
-    modalOverlay.classList.add('active');
-    if (song.audio) {
-      if (!mainAudio.src.endsWith(song.audio)) {
-        mainAudio.src = song.audio;
-      }
-      if (mainAudio.readyState >= 1) {
-        mainAudio.currentTime = startAtSeconds;
-      } else {
-        mainAudio.addEventListener('loadedmetadata', () => {
-          mainAudio.currentTime = startAtSeconds;
-        }, { once: true });
-      }
-      resetLyricStage();
-      mainAudio.play().catch(() => {});
-    }
-  }
-
-  function closeModal() {
-    modalOverlay.classList.remove('active');
-  }
-  modalOverlay.addEventListener('click', (e) => {
-    if (e.target === modalOverlay) closeModal();
-  });
-
-  // Голосовое, стикеры, реакции
-  const wave = document.getElementById('voiceWave');
-  for (let i = 0; i < 18; i++) {
-    const bar = document.createElement('span');
-    bar.style.height = (8 + Math.random() * 16) + 'px';
-    wave.appendChild(bar);
-  }
-
-  let voiceOpened = false;
-  function revealVoice(ev) {
-    const row = document.getElementById('voiceTextRow');
-    const icon = document.getElementById('voiceIcon');
-    if (!voiceOpened) {
-      row.style.display = 'flex';
-      icon.textContent = '❚❚';
-      voiceOpened = true;
-      burst('🎙', ev);
+    if (audio.paused) {
+      audio.play();
+      playing = true;
+      discBox.classList.add('spinning');
+      loop();
     } else {
-      row.style.display = 'none';
-      icon.textContent = '▶';
-      voiceOpened = false;
+      audio.pause();
+      playing = false;
+      discBox.classList.remove('spinning');
+      cancelAnimationFrame(rafId);
+    }
+  });
+
+  audio.addEventListener('ended', finishVideo);
+
+  // Лайки и стикеры
+  let likes = 1;
+  const likeCount = document.getElementById('likeCount');
+  function likeBurst(ev) {
+    likes++;
+    likeCount.textContent = likes;
+    const x = ev ? ev.clientX : window.innerWidth - 40;
+    const y = ev ? ev.clientY : window.innerHeight - 140;
+    for (let i = 0; i < 12; i++) {
+      spawnHeart(x, y, ['❤️','💖','💘','🔥','✨'][i % 5]);
     }
   }
-
-  const chat = document.getElementById('chat');
-  function sendSticker(emoji, text, ev) {
-    const row = document.createElement('div');
-    row.className = 'msg-row me';
-    row.innerHTML = `
-      <div class="bubble me">
-        <div style="font-size: 26px;">${emoji}</div>
-        <div>${text}</div>
-        <div class="meta">сейчас <span class="ticks">✓✓</span></div>
-      </div>
-    `;
-    chat.appendChild(row);
-    chat.scrollTop = chat.scrollHeight;
-    burst(emoji, ev);
+  function stickerBurst(emoji, ev) {
+    const x = ev ? ev.clientX : window.innerWidth - 40;
+    const y = ev ? ev.clientY : window.innerHeight - 140;
+    for (let i = 0; i < 8; i++) spawnHeart(x, y, emoji);
   }
 
-  function burst(emoji, ev) {
-    const x = ev ? ev.clientX : window.innerWidth / 2;
-    const y = ev ? ev.clientY : window.innerHeight / 2;
-    for (let i = 0; i < 8; i++) {
-      const el = document.createElement('div');
-      el.className = 'floating-emoji';
-      el.textContent = emoji;
-      el.style.left = (x + (Math.random() * 80 - 40)) + 'px';
-      el.style.top = (y + (Math.random() * 40 - 20)) + 'px';
-      el.style.fontSize = (18 + Math.random() * 16) + 'px';
-      document.body.appendChild(el);
-      setTimeout(() => el.remove(), 1500);
-    }
+  function spawnHeart(x, y, emoji) {
+    const el = document.createElement('div');
+    el.className = 'floating-emoji';
+    el.textContent = emoji;
+    el.style.left = (x + (Math.random() * 110 - 55)) + 'px';
+    el.style.top = (y + (Math.random() * 50 - 25)) + 'px';
+    el.style.fontSize = (18 + Math.random() * 18) + 'px';
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1600);
   }
 </script>
 </body>
