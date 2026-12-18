@@ -1,27 +1,40 @@
 <!DOCTYPE html>
-<html lang="ru"><head>
+<html lang="ru">
+<head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Карина ❤️ Видео-признание</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&amp;family=Unbounded:wght@600;800;900&amp;display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#04020a">
+<title>Карина ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #07050f;
     --pink: #ff3d8b;
     --purple: #8b5cf6;
     --cyan: #22d3ee;
     --white: #ffffff;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    user-select: none;
+  }
 
   html, body {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     background: #04020a;
-    font-family: 'Inter', sans-serif;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--white);
     overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -32,66 +45,98 @@
     inset: 0;
     z-index: 0;
     background:
-      radial-gradient(circle at 20% 20%, rgba(139, 92, 246, 0.25), transparent 45%),
-      radial-gradient(circle at 80% 80%, rgba(255, 61, 139, 0.25), transparent 45%),
+      radial-gradient(ellipse at 20% 15%, rgba(139, 92, 246, 0.28), transparent 50%),
+      radial-gradient(ellipse at 85% 85%, rgba(255, 61, 139, 0.28), transparent 50%),
       #04020a;
-    filter: blur(40px);
+    pointer-events: none;
   }
 
   .video-shell {
     position: relative;
     z-index: 2;
-    width: min(100vw, 440px);
-    height: min(100vh, 860px);
-    aspect-ratio: 9 / 16;
+    width: min(100vw, 430px);
+    height: 100dvh;
+    max-height: 860px;
     background: #0a0616;
-    border-radius: 32px;
+    border-radius: 34px;
     overflow: hidden;
-    box-shadow: 0 30px 100px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.12) inset;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.85), 0 0 0 1px rgba(255,255,255,0.1) inset;
+    transform: translateZ(0);
   }
 
   @media (max-width: 480px) {
-    .video-shell { width: 100vw; height: 100vh; border-radius: 0; }
+    .video-shell {
+      width: 100vw;
+      height: 100dvh;
+      max-height: none;
+      border-radius: 0;
+    }
   }
 
+  /* Лёгкий фон без тяжёлого blur */
   .bg-layer {
     position: absolute;
     inset: 0;
     z-index: 1;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 20%, #3b0764 0%, #11051f 45%, #05020c 100%);
+    background:
+      radial-gradient(circle at 50% 18%, rgba(88, 28, 135, 0.85) 0%, rgba(17, 5, 31, 0.95) 48%, #05020c 100%);
   }
 
   .orb {
     position: absolute;
     border-radius: 50%;
-    filter: blur(70px);
-    opacity: 0.7;
-    animation: orbFloat 10s ease-in-out infinite alternate;
+    will-change: transform;
+    opacity: 0.55;
   }
-  .orb-1 { width: 280px; height: 280px; background: #ec4899; top: -60px; left: -70px; }
-  .orb-2 { width: 260px; height: 260px; background: #8b5cf6; bottom: -50px; right: -60px; animation-delay: -3s; }
-  .orb-3 { width: 200px; height: 200px; background: #06b6d4; top: 40%; left: 45%; animation-delay: -6s; opacity: 0.45; }
+  .orb-1 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(236,72,153,0.55), transparent 70%);
+    top: -90px; left: -90px;
+    animation: orb1 9s ease-in-out infinite alternate;
+  }
+  .orb-2 {
+    width: 280px; height: 280px;
+    background: radial-gradient(circle, rgba(139,92,246,0.55), transparent 70%);
+    bottom: -80px; right: -80px;
+    animation: orb2 11s ease-in-out infinite alternate;
+  }
+  .orb-3 {
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(6,182,212,0.35), transparent 70%);
+    top: 42%; left: 48%;
+    animation: orb3 13s ease-in-out infinite alternate;
+  }
 
-  @keyframes orbFloat {
-    0% { transform: translate(0,0) scale(1); }
-    100% { transform: translate(35px,-30px) scale(1.18); }
+  @keyframes orb1 {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to   { transform: translate3d(30px,-24px,0) scale(1.12); }
+  }
+  @keyframes orb2 {
+    from { transform: translate3d(0,0,0) scale(1); }
+    to   { transform: translate3d(-28px,-20px,0) scale(1.15); }
+  }
+  @keyframes orb3 {
+    from { transform: translate3d(0,0,0) scale(1); opacity: 0.3; }
+    to   { transform: translate3d(-20px,25px,0) scale(1.1); opacity: 0.48; }
   }
 
   .grid-overlay {
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-    background-size: 34px 34px;
-    mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 36px 36px;
+    -webkit-mask-image: radial-gradient(circle at center, black 25%, transparent 85%);
+    mask-image: radial-gradient(circle at center, black 25%, transparent 85%);
     pointer-events: none;
   }
 
   .vignette {
     position: absolute;
     inset: 0;
-    box-shadow: 0 0 120px rgba(0,0,0,0.85) inset;
+    box-shadow: 0 0 100px rgba(0,0,0,0.85) inset;
     pointer-events: none;
     z-index: 3;
   }
@@ -102,20 +147,22 @@
     background: #fff;
     opacity: 0;
     pointer-events: none;
-    z-index: 40;
+    z-index: 45;
   }
-  .flash.go { animation: flashAnim 0.35s ease-out forwards; }
+  .flash.go { animation: flashAnim 0.36s ease-out forwards; }
   @keyframes flashAnim {
-    0% { opacity: 0.85; }
+    0% { opacity: 0.8; }
     100% { opacity: 0; }
   }
 
+  /* Верхняя панель Stories */
   .top-ui {
     position: absolute;
     top: 0; left: 0; right: 0;
-    padding: 14px 14px 8px;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
     z-index: 30;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
+    background: linear-gradient(to bottom, rgba(0,0,0,0.6), transparent);
+    pointer-events: none;
   }
   .story-bars {
     display: flex;
@@ -125,16 +172,19 @@
   .story-seg {
     flex: 1;
     height: 3px;
-    background: rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.24);
     border-radius: 99px;
     overflow: hidden;
   }
   .story-seg-fill {
     height: 100%;
-    width: 0%;
+    width: 100%;
     background: #fff;
     border-radius: 99px;
-    box-shadow: 0 0 8px #fff;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
+    box-shadow: 0 0 8px rgba(255,255,255,0.9);
   }
   .top-row {
     display: flex;
@@ -148,21 +198,23 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 9px;
+    padding: 4px 10px;
     border-radius: 999px;
     background: rgba(255, 61, 139, 0.25);
-    border: 1px solid rgba(255, 61, 139, 0.6);
-    color: #ff9ec2;
+    border: 1px solid rgba(255, 61, 139, 0.55);
+    color: #ffd1e3;
     font-size: 10px;
+    font-weight: 800;
   }
   .live-dot {
     width: 6px; height: 6px; border-radius: 50%;
     background: #ff3d8b;
     box-shadow: 0 0 8px #ff3d8b;
-    animation: pulseDot 1s infinite;
+    animation: pulseDot 1.1s infinite;
   }
   @keyframes pulseDot { 50% { opacity: 0.35; } }
 
+  /* Сцены */
   .scenes-wrap {
     position: absolute;
     inset: 0;
@@ -170,26 +222,27 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 70px 22px 120px;
+    padding: 68px 22px 118px;
   }
 
   .scene {
     position: absolute;
     inset: 0;
-    padding: 68px 22px 115px;
+    padding: 68px 22px 118px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
     opacity: 0;
-    transform: scale(0.92) translateY(14px);
-    transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22,1,0.36,1);
+    transform: translate3d(0, 18px, 0) scale(0.93);
+    transition: opacity 0.24s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     pointer-events: none;
+    will-change: transform, opacity;
   }
   .scene.active {
     opacity: 1;
-    transform: scale(1) translateY(0);
+    transform: translate3d(0, 0, 0) scale(1);
     pointer-events: auto;
   }
 
@@ -198,8 +251,7 @@
     padding: 5px 12px;
     border-radius: 999px;
     background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.25);
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.24);
     font-size: 10.5px;
     font-weight: 800;
     letter-spacing: 1px;
@@ -209,54 +261,58 @@
   }
 
   .scene-title {
-    font-family: 'Unbounded', sans-serif;
-    font-size: clamp(20px, 5.2vw, 29px);
+    font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: clamp(20px, 5.4vw, 29px);
     font-weight: 900;
     line-height: 1.16;
     text-transform: uppercase;
-    background: linear-gradient(135deg, #fff 0%, #ff9ec2 50%, #c084fc 100%);
+    background: linear-gradient(135deg, #ffffff 0%, #ffb3d1 50%, #c084fc 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 6px 24px rgba(255, 61, 139, 0.45));
+    filter: drop-shadow(0 6px 20px rgba(255, 61, 139, 0.45));
     margin-bottom: 10px;
   }
 
   .scene-title.huge {
-    font-size: clamp(28px, 7.2vw, 42px);
-    background: linear-gradient(135deg, #ffffff, #ff3d8b, #ffd166);
+    font-size: clamp(28px, 7.4vw, 42px);
+    background: linear-gradient(135deg, #ffffff 0%, #ff3d8b 48%, #ffd166 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
-    filter: drop-shadow(0 0 22px rgba(255, 61, 139, 0.9));
-    animation: beatZoom 1.2s ease-in-out infinite;
+    filter: drop-shadow(0 0 22px rgba(255, 61, 139, 0.85));
+    animation: beatZoom 1.25s ease-in-out infinite;
   }
 
   @keyframes beatZoom {
     0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.04); }
+    50% { transform: scale(1.045); }
   }
 
   .scene-sub {
     font-size: 13.5px;
     line-height: 1.45;
-    color: rgba(255,255,255,0.88);
+    color: rgba(255,255,255,0.9);
     max-width: 290px;
     font-weight: 600;
   }
 
   .name-glow {
-    font-family: 'Unbounded', sans-serif;
+    font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
     font-size: clamp(40px, 10.5vw, 60px);
     font-weight: 900;
     background: linear-gradient(90deg, #ff3d8b, #c084fc, #22d3ee, #ff3d8b);
-    background-size: 300% 100%;
+    background-size: 250% 100%;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
-    animation: gradMove 2.5s linear infinite;
-    margin: 6px 0;
+    animation: gradMove 3s linear infinite;
+    margin: 4px 0 6px;
+    filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.55));
   }
   @keyframes gradMove {
     0% { background-position: 0% 50%; }
-    100% { background-position: 300% 50%; }
+    100% { background-position: 250% 50%; }
   }
 
   .sticker-row {
@@ -272,47 +328,54 @@
     border-radius: 18px;
     background: rgba(255,255,255,0.1);
     border: 1px solid rgba(255,255,255,0.22);
-    backdrop-filter: blur(12px);
+    animation: stickerBounce 2.2s ease-in-out infinite;
+  }
+  .big-sticker:nth-child(2) { animation-delay: 0.35s; }
+  .big-sticker:nth-child(3) { animation-delay: 0.7s; }
+  @keyframes stickerBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
   }
 
+  /* Субтитры внизу */
   .caption-bar {
     position: absolute;
     left: 14px;
-    right: 70px;
-    bottom: 76px;
+    right: 72px;
+    bottom: calc(74px + env(safe-area-inset-bottom));
     z-index: 25;
     pointer-events: none;
   }
   .caption-pill {
     display: inline-block;
-    background: rgba(0,0,0,0.58);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(255,255,255,0.18);
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.16);
     padding: 9px 13px;
     border-radius: 14px;
     font-size: 13px;
     font-weight: 800;
-    line-height: 1.35;
+    line-height: 1.34;
     color: #fff;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.45);
+    transition: opacity 0.2s ease, transform 0.2s ease;
   }
 
+  /* Нижняя панель */
   .bottom-ui {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    padding: 12px 16px 18px;
+    padding: 12px 16px calc(16px + env(safe-area-inset-bottom));
     z-index: 28;
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
+    background: linear-gradient(to top, rgba(0,0,0,0.82), transparent);
     pointer-events: none;
   }
-  .bottom-ui button, .bottom-ui * { pointer-events: auto; }
   .author-block { font-size: 13px; font-weight: 800; }
   .author-sub { font-size: 11.5px; color: rgba(255,255,255,0.78); margin-top: 3px; font-weight: 500; }
   .music-marquee {
-    margin-top: 8px;
+    margin-top: 7px;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -320,7 +383,7 @@
     font-weight: 700;
     color: #ffb3d1;
     background: rgba(255, 61, 139, 0.16);
-    border: 1px solid rgba(255, 61, 139, 0.38);
+    border: 1px solid rgba(255, 61, 139, 0.35);
     padding: 4px 10px;
     border-radius: 999px;
   }
@@ -328,18 +391,20 @@
   .disc-box {
     width: 44px; height: 44px; border-radius: 50%;
     background: radial-gradient(circle, #fff 0%, #fff 18%, #111 19%, #333 60%, #111 100%);
-    border: 2px solid rgba(255,255,255,0.6);
-    box-shadow: 0 0 18px rgba(255, 61, 139, 0.7);
+    border: 2px solid rgba(255,255,255,0.55);
+    box-shadow: 0 0 18px rgba(255, 61, 139, 0.65);
     display: flex; align-items: center; justify-content: center;
     font-size: 18px;
+    will-change: transform;
   }
   .disc-box.spinning { animation: spinDisc 4s linear infinite; }
   @keyframes spinDisc { to { transform: rotate(360deg); } }
 
+  /* Правая панель кнопок */
   .side-rail {
     position: absolute;
     right: 12px;
-    bottom: 115px;
+    bottom: calc(112px + env(safe-area-inset-bottom));
     z-index: 29;
     display: flex;
     flex-direction: column;
@@ -348,26 +413,30 @@
   }
   .rail-btn {
     width: 44px; height: 44px; border-radius: 50%;
-    border: 1px solid rgba(255,255,255,0.2);
-    background: rgba(18, 12, 32, 0.65);
-    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.22);
+    background: rgba(18, 12, 32, 0.72);
     color: white;
     font-size: 20px;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer;
     position: relative;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .rail-btn:active {
+    transform: scale(0.88);
+    background: rgba(255, 61, 139, 0.4);
   }
   .rail-count {
     position: absolute; bottom: -15px;
     font-size: 10px; font-weight: 800; color: #fff;
   }
 
+  /* Обложка */
   .cover {
     position: absolute; inset: 0; z-index: 60;
-    background: rgba(6, 3, 14, 0.88);
-    backdrop-filter: blur(18px);
+    background: rgba(6, 3, 14, 0.92);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 22px; text-align: center;
+    padding: 24px; text-align: center;
     transition: opacity 0.4s ease, visibility 0.4s;
   }
   .cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -376,286 +445,178 @@
     color: #ff9ec2; padding: 5px 12px; border-radius: 999px;
     border: 1px solid rgba(255, 61, 139, 0.45);
     background: rgba(255, 61, 139, 0.14);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
   }
   .cover h1 {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 28px; font-weight: 900; line-height: 1.15;
+    font-family: 'Unbounded', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-size: 30px; font-weight: 900; line-height: 1.15;
     background: linear-gradient(135deg, #fff, #ff8bb8, #c084fc);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    margin-bottom: 8px;
-  }
-  .cover p {
-    font-size: 13px; color: rgba(255,255,255,0.78);
-    max-width: 280px; line-height: 1.45; margin-bottom: 18px;
-  }
-  .play-cover-btn {
-    width: 84px; height: 84px; border-radius: 50%; border: none;
-    background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
-    color: #fff; font-size: 30px; cursor: pointer;
-    box-shadow: 0 0 45px rgba(255, 61, 139, 0.75);
-    display: flex; align-items: center; justify-content: center;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
     margin-bottom: 10px;
   }
-  .cover-hint { font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: 12px; }
-
-  .cover-btns {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    max-width: 260px;
+  .cover p {
+    font-size: 13.5px; color: rgba(255,255,255,0.8);
+    max-width: 280px; line-height: 1.5; margin-bottom: 24px;
   }
-  .settings-toggle {
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.25);
-    color: #fff;
-    padding: 10px 14px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
+  .play-cover-btn {
+    width: 92px; height: 92px; border-radius: 50%; border: none;
+    background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
+    color: #fff; font-size: 32px; cursor: pointer;
+    box-shadow: 0 0 50px rgba(255, 61, 139, 0.75);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 12px;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    animation: pulseCover 2.2s ease-in-out infinite;
   }
-  .settings-toggle:hover { background: rgba(255,255,255,0.2); }
+  .play-cover-btn:active { transform: scale(0.92); }
+  @keyframes pulseCover {
+    0%, 100% { box-shadow: 0 0 42px rgba(255,61,139,0.65); }
+    50% { box-shadow: 0 0 68px rgba(255,61,139,0.95); }
+  }
+  .cover-hint {
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.55);
+  }
 
-  /* ===== РЕДАКТОР КАДРОВ ===== */
-  .editor-panel {
+  /* ФИНАЛЬНЫЙ ЭКРАН */
+  .finale-screen {
     position: absolute;
     inset: 0;
-    z-index: 85;
-    background: rgba(6, 4, 14, 0.98);
-    backdrop-filter: blur(18px);
-    display: none;
-    flex-direction: column;
-  }
-  .editor-panel.open { display: flex; }
-
-  .editor-header {
-    padding: 12px 14px 10px;
-    background: rgba(15, 12, 28, 0.95);
-    border-bottom: 1px solid rgba(255,255,255,0.12);
-    flex-shrink: 0;
-  }
-  .editor-top-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-  }
-  .editor-title {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 14px;
-    color: #ff9ec2;
-  }
-  .editor-close-btn {
-    background: rgba(255,255,255,0.12);
-    border: none;
-    color: #fff;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 11.5px;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .editor-time-big {
-    font-family: 'Unbounded', sans-serif;
-    font-size: 26px;
-    font-weight: 900;
-    text-align: center;
-    color: #fff;
-    margin-bottom: 6px;
-  }
-  .editor-scrubber {
-    width: 100%;
-    accent-color: #ff3d8b;
-    margin-bottom: 8px;
-  }
-  .editor-audio-controls {
-    display: flex;
-    gap: 5px;
-    flex-wrap: nowrap;
-  }
-  .editor-audio-controls button {
-    flex: 1;
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.18);
-    color: #fff;
-    padding: 8px 4px;
-    border-radius: 10px;
-    font-size: 11px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-  .editor-audio-controls button.play-main {
-    background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
-    border: none;
-    flex: 1.5;
-  }
-
-  .editor-list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 12px 12px 100px;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-  .editor-list::-webkit-scrollbar { width: 5px; }
-  .editor-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 6px; }
-
-  .frame-card {
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.14);
-    border-radius: 18px;
-    padding: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .frame-card-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .frame-num {
-    font-weight: 800;
-    font-size: 12px;
-    color: #c084fc;
-  }
-  .frame-time-input {
-    width: 78px;
-    background: rgba(0,0,0,0.35);
-    border: 1px solid rgba(255,255,255,0.25);
-    color: #67e8f9;
-    font-weight: 800;
-    font-size: 12px;
-    padding: 5px 6px;
-    border-radius: 8px;
-    text-align: center;
-  }
-  .frame-btn {
-    background: #ff3d8b;
-    border: none;
-    color: #fff;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 6px 9px;
-    border-radius: 8px;
-    cursor: pointer;
-  }
-  .frame-btn.ghost {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.2);
-  }
-  .frame-btn.danger {
-    background: rgba(239, 68, 68, 0.75);
-  }
-
-  .frame-field {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .frame-field label {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    color: rgba(255,255,255,0.6);
-    font-weight: 700;
-  }
-  .frame-field input, .frame-field textarea {
-    width: 100%;
-    background: rgba(0,0,0,0.32);
-    border: 1px solid rgba(255,255,255,0.16);
-    color: #fff;
-    border-radius: 10px;
-    padding: 8px 10px;
-    font-family: inherit;
-    font-size: 12.5px;
-  }
-  .frame-field textarea { resize: vertical; min-height: 44px; }
-
-  .frame-flags {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    font-size: 11.5px;
-    color: #e2e8f0;
-  }
-  .frame-flags label {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    cursor: pointer;
-  }
-
-  .editor-footer {
-    position: absolute;
-    left: 0; right: 0; bottom: 0;
-    padding: 10px 12px 14px;
-    background: rgba(12, 9, 24, 0.96);
-    border-top: 1px solid rgba(255,255,255,0.12);
-    display: flex;
-    gap: 6px;
-    flex-wrap: wrap;
-  }
-  .editor-footer button {
-    flex: 1;
-    min-width: 90px;
-    padding: 10px 6px;
-    border-radius: 12px;
-    border: none;
-    font-size: 11.5px;
-    font-weight: 800;
-    cursor: pointer;
-    color: #fff;
-  }
-  .btn-add { background: rgba(255,255,255,0.15); }
-  .btn-save { background: #22c55e; }
-  .btn-download { background: linear-gradient(135deg, #ff3d8b, #8b5cf6); }
-  .btn-watch { background: #3b82f6; }
-
-  .back-to-editor-pill {
-    position: absolute;
-    top: 54px;
-    left: 14px;
     z-index: 70;
-    background: rgba(15, 10, 28, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: radial-gradient(circle at 50% 35%, #3b0764 0%, #11051f 55%, #04020a 100%);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 28px 24px calc(28px + env(safe-area-inset-bottom));
+    text-align: center;
+  }
+  .finale-screen.show {
+    display: flex;
+    animation: fadeInFinale 0.6s ease both;
+  }
+  @keyframes fadeInFinale {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  .finale-badge {
+    font-size: 11px; font-weight: 800; letter-spacing: 1.5px;
+    color: #ff9ec2; padding: 5px 13px; border-radius: 999px;
+    border: 1px solid rgba(255, 61, 139, 0.5);
+    background: rgba(255, 61, 139, 0.16);
+    margin-bottom: 18px;
+  }
+  .finale-name {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(44px, 13vw, 64px);
+    font-weight: 900;
+    background: linear-gradient(90deg, #ff3d8b, #c084fc, #22d3ee, #ff3d8b);
+    background-size: 250% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradMove 2.6s linear infinite;
+    line-height: 1.05;
+  }
+  .finale-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: clamp(20px, 5.5vw, 28px);
+    font-weight: 900;
+    line-height: 1.2;
     color: #fff;
-    padding: 7px 13px;
+    margin: 8px 0 22px;
+    text-shadow: 0 0 26px rgba(255, 61, 139, 0.75);
+  }
+
+  .heart-tap-btn {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    border: none;
+    background: radial-gradient(circle at 35% 30%, #ff7eb3, #ff3d8b 55%, #9d174d 100%);
+    box-shadow: 0 0 55px rgba(255, 61, 139, 0.85), 0 0 0 8px rgba(255, 61, 139, 0.16);
+    font-size: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    margin-bottom: 20px;
+    animation: heartBeat 1.4s ease-in-out infinite;
+    transition: transform 0.15s ease;
+  }
+  .heart-tap-btn:active { transform: scale(0.9); }
+  @keyframes heartBeat {
+    0%, 100% { transform: scale(1); }
+    14% { transform: scale(1.09); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.07); }
+  }
+
+  .finale-prompt {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 16px;
+  }
+
+  .finale-message {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: popIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .finale-message.show { display: flex; }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.94); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  .finale-love-text {
+    font-size: 15px;
+    line-height: 1.55;
+    color: #fff;
+    font-weight: 700;
+    max-width: 290px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 14px 16px;
+    border-radius: 18px;
+  }
+
+  .replay-btn {
+    margin-top: 8px;
+    padding: 13px 26px;
     border-radius: 999px;
-    font-size: 12px;
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(255,255,255,0.1);
+    color: #fff;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12.5px;
     font-weight: 800;
     cursor: pointer;
-    display: none;
   }
-  .back-to-editor-pill.show { display: block; }
+  .replay-btn:active { transform: scale(0.95); }
 
-  .end-overlay {
-    position: absolute; inset: 0; z-index: 55;
-    background: rgba(5, 2, 12, 0.78);
-    backdrop-filter: blur(10px);
-    display: none; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px; text-align: center;
-  }
-  .end-overlay.show { display: flex; }
-  .replay-btn {
-    margin-top: 18px; padding: 13px 24px; border-radius: 999px; border: none;
-    background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
-    color: #fff; font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 800;
-    cursor: pointer;
-  }
-
+  /* Летящие сердечки — лёгкие, только transform/opacity */
   .floating-emoji {
-    position: fixed; pointer-events: none; z-index: 100; font-size: 24px;
-    animation: floatUp 1.4s ease-out forwards;
+    position: fixed;
+    pointer-events: none;
+    z-index: 100;
+    font-size: 22px;
+    will-change: transform, opacity;
+    animation: floatUp 1.35s ease-out forwards;
   }
   @keyframes floatUp {
-    0% { opacity: 1; transform: translateY(0) scale(0.6) rotate(0); }
-    100% { opacity: 0; transform: translateY(-150px) scale(1.6) rotate(25deg); }
+    0% {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(0.55) rotate(0deg);
+    }
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--dx, 0px), -150px, 0) scale(1.6) rotate(var(--rot, 20deg));
+    }
   }
 </style>
 </head>
@@ -676,22 +637,22 @@
   <div class="top-ui">
     <div class="story-bars" id="storyBars"></div>
     <div class="top-row">
-      <span class="live-badge"><span class="live-dot"></span> ВИДЕО ДЛЯ КАРИНЫ</span>
-      <span id="videoTimer">0:43</span>
+      <span class="live-badge"><span class="live-dot"></span> ДЛЯ КАРИНЫ</span>
+      <span id="videoTimer">0:44</span>
     </div>
   </div>
 
   <div class="scenes-wrap" id="scenesWrap"></div>
 
   <div class="caption-bar">
-    <div class="caption-pill" id="captionPill">Карина, нажми ▶ чтобы начать видео…</div>
+    <div class="caption-pill" id="captionPill">Карина, нажми ▶ чтобы начать…</div>
   </div>
 
   <div class="side-rail">
-    <button class="rail-btn" onclick="likeBurst(event)">❤️<span class="rail-count" id="likeCount">1</span></button>
-    <button class="rail-btn" onclick="stickerBurst('🥹', event)">🥹</button>
-    <button class="rail-btn" onclick="stickerBurst('🔥', event)">🔥</button>
-    <button class="rail-btn" onclick="stickerBurst('✨', event)">✨</button>
+    <button class="rail-btn" onclick="likeBurst(event)" aria-label="Лайк">❤️<span class="rail-count" id="likeCount">1</span></button>
+    <button class="rail-btn" onclick="stickerBurst('🥹', event)" aria-label="Растрогана">🥹</button>
+    <button class="rail-btn" onclick="stickerBurst('🔥', event)" aria-label="Огонь">🔥</button>
+    <button class="rail-btn" onclick="stickerBurst('✨', event)" aria-label="Искры">✨</button>
   </div>
 
   <div class="bottom-ui">
@@ -703,336 +664,279 @@
     <div class="disc-box" id="discBox">💿</div>
   </div>
 
-  <button class="back-to-editor-pill" id="backToEditorPill" onclick="openEditor()">✎ Вернуться в редактор</button>
-
-  <!-- Обложка -->
+  <!-- Стартовая обложка -->
   <div class="cover" id="cover">
     <span class="cover-badge">Видео-признание • 2026</span>
     <h1>Для Карины ❤️</h1>
-    <p>Нажми ▶, чтобы включить видео. Или открой редактор, чтобы настроить каждый кадр под песню.</p>
-    <button class="play-cover-btn" onclick="startVideo()">▶</button>
-    <div class="cover-hint" id="coverHint">Кадров: 18 • Первый с 0:44.3</div>
-
-    <div class="cover-btns">
-      <button class="settings-toggle" onclick="openEditor()">🎬 Настроить кадры (редактор)</button>
-    </div>
+    <p>Нажми на кнопку, чтобы включить звук и запустить видео-признание.</p>
+    <button class="play-cover-btn" onclick="startVideo()" aria-label="Включить видео">▶</button>
+    <div class="cover-hint">Звук включится автоматически</div>
   </div>
 
-  <!-- Редактор кадров -->
-  <div class="editor-panel" id="editorPanel">
-    <div class="editor-header">
-      <div class="editor-top-row">
-        <div class="editor-title">🎬 Редактор кадров</div>
-        <button class="editor-close-btn" onclick="closeEditor()">✕ Закрыть</button>
+  <!-- Финальный экран -->
+  <div class="finale-screen" id="finaleScreen">
+    <span class="finale-badge">💍 ФИНАЛ • 2026</span>
+    <div class="finale-name">КАРИНА</div>
+    <div class="finale-title">БУДЬ МОЕЙ<br>НАВСЕГДА ❤️</div>
+
+    <button class="heart-tap-btn" id="finaleHeartBtn" onclick="tapFinaleHeart(event)" aria-label="Нажми на сердце">❤️</button>
+    <div class="finale-prompt" id="finalePrompt">Нажми на сердце ❤️</div>
+
+    <div class="finale-message" id="finaleMessage">
+      <div class="finale-love-text">
+        Я тебя очень сильно люблю.<br>
+        Спасибо, что ты у меня есть 💌
       </div>
-      <div class="editor-time-big" id="editorTimeBig">0:00.0</div>
-      <input type="range" class="editor-scrubber" id="editorScrubber" min="0" max="203.13" step="0.05" value="0" oninput="onScrubberInput(this.value)">
-      <div class="editor-audio-controls">
-        <button class="play-main" id="editorPlayBtn" onclick="editorTogglePlay()">▶ Играть</button>
-        <button onclick="editorNudge(-1)">-1с</button>
-        <button onclick="editorNudge(-0.2)">-0.2с</button>
-        <button onclick="editorNudge(0.2)">+0.2с</button>
-        <button onclick="editorNudge(1)">+1с</button>
-      </div>
+      <button class="replay-btn" onclick="replayVideo()">🔁 Смотреть ещё раз</button>
     </div>
-
-    <div class="editor-list" id="editorList"></div>
-
-    <div class="editor-footer">
-      <button class="btn-add" onclick="addFrameAtCurrent()">+ Кадр</button>
-      <button class="btn-save" onclick="saveFrames()">💾 Сохранить</button>
-      <button class="btn-download" onclick="downloadHtml()">⬇️ Скачать index.html</button>
-      <button class="btn-watch" onclick="closeEditorAndPreview()">▶ Смотреть</button>
-    </div>
-  </div>
-
-  <div class="end-overlay" id="endOverlay">
-    <span class="pill-tag">Конец видео</span>
-    <h2 style="font-family:'Unbounded',sans-serif;font-size:24px;line-height:1.2;">
-      Карина, я хочу,<br>чтобы ты была моей ❤️
-    </h2>
-    <p style="margin-top:10px;color:rgba(255,255,255,0.78);font-size:13.5px;">
-      Пересмотреть ещё раз?
-    </p>
-    <button class="replay-btn" onclick="replayVideo()">🔁 Смотреть снова</button>
   </div>
 </div>
 
-<audio id="audio" src="kak-delishki.mp3?v=5" preload="auto"></audio>
-
-<!-- Встроенные начальные кадры (можно менять в редакторе) -->
-<script id="initial-frames" type="application/json">[
-  {
-    "time": 44.4,
-    "tag": "🎯 ТВОЙ ВЫСТРЕЛ",
-    "text": "Я приму твой выстрел,<br>не могу терпеть уже",
-    "sub": "Целься в сердце, чтобы оно перестало жечь…",
-    "caption": "«Я приму твой выстрел, не могу терпеть уже (Эй)»",
-    "stickers": "🎯🔥💘",
-    "huge": false,
-    "flash": false,
-    "hearts": 6
-  },
-  {
-    "time": 47.2,
-    "tag": "💔 В СЕРДЦЕ",
-    "text": "Целься в сердце, чтобы<br>оно перестало жечь",
-    "sub": "",
-    "caption": "«Целься в сердце, чтобы оно перестало жечь (Жечь)»",
-    "stickers": "",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 50.6,
-    "tag": "🍬 КАРАМЕЛЬ",
-    "text": "Детка, ты<br>карамель-карамель",
-    "sub": "",
-    "caption": "«Детка, ты карамель-карамель»",
-    "stickers": "🍬✨💜",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 52,
-    "tag": "✨ ЧАРАМИ",
-    "text": "Опутало только<br>чарами-чарами",
-    "sub": "",
-    "caption": "«Опутало только чарами-чарами»",
-    "stickers": "",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 53.5,
-    "tag": "🎶 ДУША КРИЧИТ",
-    "text": "Душа кричит, будто<br>флейта свирелями",
-    "sub": "",
-    "caption": "«Душа кричит, будто флейта свирелями»",
-    "stickers": "🎶🌹",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 54.9,
-    "tag": "💋 АЛЫМИ",
-    "text": "Губы твои стали<br>алыми-алыми",
-    "sub": "",
-    "caption": "«Губы твои стали алыми-алыми»",
-    "stickers": "",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 56.7,
-    "tag": "🥂 ДО ТАЛОГО",
-    "text": "Выпью тебя я<br>до талого, мало мне",
-    "sub": "",
-    "caption": "«Выпью тебя я до талого, мало мне»",
-    "stickers": "🥂🔥",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 58,
-    "tag": "🥂 БОКАЛЫ",
-    "text": "Медленный стал пока<br>мы с бокалами",
-    "sub": "",
-    "caption": "«Медленный стал пока мы с бокалами»",
-    "stickers": "",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 59.1,
-    "tag": "💧 КАПЛИ",
-    "text": "Ловим те капли, что<br>самыми-самыми",
-    "sub": "",
-    "caption": "«Ловим те капли, что самыми-самыми»",
-    "stickers": "💧💖",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 61,
-    "tag": "💖 ЗАЛЕЧАТ",
-    "text": "Станут для нас и<br>залечат все раны нам",
-    "sub": "",
-    "caption": "«Станут для нас и залечат все раны нам»",
-    "stickers": "",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 63.1,
-    "tag": "🔥 ДЕТКА, ДЕТКА, ДЕТКА",
-    "text": "«Детка, детка, детка,<br>уоу-эй...»",
-    "sub": "Сейчас будет самое главное…",
-    "caption": "«Детка, детка, детка, уоу-эй...»",
-    "stickers": "🔥💫💘",
-    "huge": false,
-    "flash": true,
-    "hearts": 14
-  },
-  {
-    "time": 67.1,
-    "tag": "❤️ ПРИЗНАНИЕ",
-    "text": "Я ХОЧУ, ЧТОБ<br>ТЫ БЫЛА МОЕЙ ❤️",
-    "sub": "Карина, это только для тебя.",
-    "caption": "«Я хочу, чтоб ты была моей ❤️»",
-    "stickers": "💘🌹💍",
-    "huge": true,
-    "flash": true,
-    "hearts": 36
-  },
-  {
-    "time": 69.7,
-    "tag": "🌙 НОЧИ ТЕНЬ",
-    "text": "Пока летает,<br>тает ночи тень",
-    "sub": "",
-    "caption": "«Пока летает, тает ночи тень»",
-    "stickers": "🌙✨",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 73.6,
-    "tag": "🏃 БЕГУ ЗА НЕЙ",
-    "text": "Она — удача,<br>я бегу за ней",
-    "sub": "",
-    "caption": "«Она — удача, я бегу за ней»",
-    "stickers": "✨💫",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 75.8,
-    "tag": "😊 УЛЫБКА",
-    "text": "Как делишки, детка,<br>где твоя улыбка?",
-    "sub": "",
-    "caption": "«Как делишки, детка, где твоя улыбка?»",
-    "stickers": "",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 78.8,
-    "tag": "🎰 JACKPOT",
-    "text": "Ты мой джекпот,<br>я кричу: БИНГО!",
-    "sub": "",
-    "caption": "«Ты мой джекпот, я кричу: Бинго!»",
-    "stickers": "🎰💘🔥",
-    "huge": false,
-    "flash": false,
-    "hearts": 14
-  },
-  {
-    "time": 81,
-    "tag": "🫀 ПОЛОВИНКА",
-    "text": "Заполонила меня<br>моя половинка",
-    "sub": "",
-    "caption": "«Заполонила меня моя половинка»",
-    "stickers": "",
-    "huge": false,
-    "flash": false,
-    "hearts": 0
-  },
-  {
-    "time": 84,
-    "tag": "💍 ФИНАЛ",
-    "text": "БУДЬ МОЕЙ<br>НАВСЕГДА ❤️",
-    "sub": "Карина, я тебя очень сильно люблю.",
-    "caption": "Карина, будь моей навсегда ❤️",
-    "stickers": "❤️💍✨💌",
-    "huge": true,
-    "flash": true,
-    "hearts": 44,
-    "name": "КАРИНА"
-  }
-]</script>
+<audio id="audio" src="kak-delishki.mp3?v=6" preload="auto" playsinline webkit-playsinline></audio>
 
 <script>
   // ============================================================
-  // ЗАГРУЗКА КАДРОВ
+  // ТВОИ КАДРЫ (настроены в редакторе)
   // ============================================================
-  const STORAGE_KEY = 'karina_frames_editor_v5';
-
-  function loadInitialFrames() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const arr = JSON.parse(raw);
-        if (Array.isArray(arr) && arr.length) return arr;
-      }
-    } catch (e) {}
-    try {
-      const emb = document.getElementById('initial-frames').textContent;
-      const arr = JSON.parse(emb);
-      if (Array.isArray(arr)) return arr;
-    } catch (e) {}
-    return [];
-  }
-
-  let frames = loadInitialFrames();
-  let sortedFrames = [];
-  let scenes = [];
+  const FRAMES = [
+    {
+      "time": 44.4,
+      "tag": "🎯 ТВОЙ ВЫСТРЕЛ",
+      "text": "Я приму твой выстрел,<br>не могу терпеть уже",
+      "sub": "Целься в сердце, чтобы оно перестало жечь…",
+      "caption": "«Я приму твой выстрел, не могу терпеть уже (Эй)»",
+      "stickers": "🎯🔥💘",
+      "huge": false,
+      "flash": false,
+      "hearts": 6
+    },
+    {
+      "time": 47.2,
+      "tag": "💔 В СЕРДЦЕ",
+      "text": "Целься в сердце, чтобы<br>оно перестало жечь",
+      "sub": "",
+      "caption": "«Целься в сердце, чтобы оно перестало жечь (Жечь)»",
+      "stickers": "",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 50.6,
+      "tag": "🍬 КАРАМЕЛЬ",
+      "text": "Детка, ты<br>карамель-карамель",
+      "sub": "",
+      "caption": "«Детка, ты карамель-карамель»",
+      "stickers": "🍬✨💜",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 52,
+      "tag": "✨ ЧАРАМИ",
+      "text": "Опутало только<br>чарами-чарами",
+      "sub": "",
+      "caption": "«Опутало только чарами-чарами»",
+      "stickers": "",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 53.5,
+      "tag": "🎶 ДУША КРИЧИТ",
+      "text": "Душа кричит, будто<br>флейта свирелями",
+      "sub": "",
+      "caption": "«Душа кричит, будто флейта свирелями»",
+      "stickers": "🎶🌹",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 54.9,
+      "tag": "💋 АЛЫМИ",
+      "text": "Губы твои стали<br>алыми-алыми",
+      "sub": "",
+      "caption": "«Губы твои стали алыми-алыми»",
+      "stickers": "",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 56.7,
+      "tag": "🥂 ДО ТАЛОГО",
+      "text": "Выпью тебя я<br>до талого, мало мне",
+      "sub": "",
+      "caption": "«Выпью тебя я до талого, мало мне»",
+      "stickers": "🥂🔥",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 58,
+      "tag": "🥂 БОКАЛЫ",
+      "text": "Медленный стал пока<br>мы с бокалами",
+      "sub": "",
+      "caption": "«Медленный стал пока мы с бокалами»",
+      "stickers": "",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 59.1,
+      "tag": "💧 КАПЛИ",
+      "text": "Ловим те капли, что<br>самыми-самыми",
+      "sub": "",
+      "caption": "«Ловим те капли, что самыми-самыми»",
+      "stickers": "💧💖",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 61,
+      "tag": "💖 ЗАЛЕЧАТ",
+      "text": "Станут для нас и<br>залечат все раны нам",
+      "sub": "",
+      "caption": "«Станут для нас и залечат все раны нам»",
+      "stickers": "",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 63.1,
+      "tag": "🔥 ДЕТКА, ДЕТКА, ДЕТКА",
+      "text": "«Детка, детка, детка,<br>уоу-эй...»",
+      "sub": "Сейчас будет самое главное…",
+      "caption": "«Детка, детка, детка, уоу-эй...»",
+      "stickers": "🔥💫💘",
+      "huge": false,
+      "flash": true,
+      "hearts": 14
+    },
+    {
+      "time": 67.1,
+      "tag": "❤️ ПРИЗНАНИЕ",
+      "text": "Я ХОЧУ, ЧТОБ<br>ТЫ БЫЛА МОЕЙ ❤️",
+      "sub": "Карина, это только для тебя.",
+      "caption": "«Я хочу, чтоб ты была моей ❤️»",
+      "stickers": "💘🌹💍",
+      "huge": true,
+      "flash": true,
+      "hearts": 36
+    },
+    {
+      "time": 69.7,
+      "tag": "🌙 НОЧИ ТЕНЬ",
+      "text": "Пока летает,<br>тает ночи тень",
+      "sub": "",
+      "caption": "«Пока летает, тает ночи тень»",
+      "stickers": "🌙✨",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 73.6,
+      "tag": "🏃 БЕГУ ЗА НЕЙ",
+      "text": "Она — удача,<br>я бегу за ней",
+      "sub": "",
+      "caption": "«Она — удача, я бегу за ней»",
+      "stickers": "✨💫",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 75.8,
+      "tag": "😊 УЛЫБКА",
+      "text": "Как делишки, детка,<br>где твоя улыбка?",
+      "sub": "",
+      "caption": "«Как делишки, детка, где твоя улыбка?»",
+      "stickers": "",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 78.8,
+      "tag": "🎰 JACKPOT",
+      "text": "Ты мой джекпот,<br>я кричу: БИНГО!",
+      "sub": "",
+      "caption": "«Ты мой джекпот, я кричу: Бинго!»",
+      "stickers": "🎰💘🔥",
+      "huge": false,
+      "flash": false,
+      "hearts": 14
+    },
+    {
+      "time": 81,
+      "tag": "🫀 ПОЛОВИНКА",
+      "text": "Заполонила меня<br>моя половинка",
+      "sub": "",
+      "caption": "«Заполонила меня моя половинка»",
+      "stickers": "",
+      "huge": false,
+      "flash": false,
+      "hearts": 0
+    },
+    {
+      "time": 84,
+      "tag": "💍 ФИНАЛ",
+      "text": "БУДЬ МОЕЙ<br>НАВСЕГДА ❤️",
+      "sub": "Карина, я тебя очень сильно люблю.",
+      "caption": "Карина, будь моей навсегда ❤️",
+      "stickers": "❤️💍✨💌",
+      "huge": true,
+      "flash": true,
+      "hearts": 44,
+      "name": "КАРИНА"
+    }
+  ];
 
   const audio = document.getElementById('audio');
   const cover = document.getElementById('cover');
-  const endOverlay = document.getElementById('endOverlay');
+  const finaleScreen = document.getElementById('finaleScreen');
   const flash = document.getElementById('flash');
   const captionPill = document.getElementById('captionPill');
   const videoTimer = document.getElementById('videoTimer');
   const discBox = document.getElementById('discBox');
   const storyBars = document.getElementById('storyBars');
   const scenesWrap = document.getElementById('scenesWrap');
-  const coverHint = document.getElementById('coverHint');
+  const likeCount = document.getElementById('likeCount');
+  const finalePrompt = document.getElementById('finalePrompt');
+  const finaleMessage = document.getElementById('finaleMessage');
+  const finaleHeartBtn = document.getElementById('finaleHeartBtn');
 
-  const editorPanel = document.getElementById('editorPanel');
-  const editorList = document.getElementById('editorList');
-  const editorTimeBig = document.getElementById('editorTimeBig');
-  const editorScrubber = document.getElementById('editorScrubber');
-  const editorPlayBtn = document.getElementById('editorPlayBtn');
-  const backToEditorPill = document.getElementById('backToEditorPill');
+  const START_TIME = FRAMES[0].time;
+  const FINALE_TRIGGER_TIME = 91.6; // после финального кадра
 
+  let scenes = [];
   let currentScene = -1;
   let lastCaption = "";
   let playing = false;
+  let finished = false;
   let rafId = null;
-  let editorOpen = false;
-  let previewModeFromEditor = false;
+  let likes = 1;
 
-  function fmt(sec, withTenths = false) {
+  function fmt(sec) {
     if (!isFinite(sec) || sec < 0) sec = 0;
     const m = Math.floor(sec / 60);
     const s = Math.floor(sec % 60);
-    const t = Math.floor((sec % 1) * 10);
-    return withTenths
-      ? `${m}:${String(s).padStart(2, '0')}.${t}`
-      : `${m}:${String(s).padStart(2, '0')}`;
+    return `${m}:${String(s).padStart(2, '0')}`;
   }
 
-  // ============================================================
-  // ПОСТРОЕНИЕ ВИДЕО-СЦЕН ИЗ КАДРОВ
-  // ============================================================
+  // Подготовка сцен
   function buildScenes() {
-    sortedFrames = [...frames].sort((a, b) => a.time - b.time);
-
-    scenes = sortedFrames.map((f, idx) => {
-      const next = sortedFrames[idx + 1];
-      const end = next ? next.time : f.time + 6.0;
+    scenes = FRAMES.map((f, idx) => {
+      const next = FRAMES[idx + 1];
+      const end = next ? next.time : FINALE_TRIGGER_TIME;
       const stickersArr = (f.stickers || '').trim()
         ? f.stickers.trim().split(/\s+/).filter(Boolean)
         : null;
@@ -1052,14 +956,6 @@
       };
     });
 
-    renderScenesDOM();
-
-    if (scenes.length) {
-      coverHint.textContent = `Кадров: ${scenes.length} • Первый с ${fmt(scenes[0].time, true)}`;
-    }
-  }
-
-  function renderScenesDOM() {
     scenesWrap.innerHTML = '';
     storyBars.innerHTML = '';
 
@@ -1071,9 +967,7 @@
       let inner = '';
       if (sc.tag) inner += `<span class="pill-tag">${sc.tag}</span>`;
       if (sc.name) inner += `<div class="name-glow">${sc.name}</div>`;
-      if (sc.title) {
-        inner += `<div class="scene-title ${sc.huge ? 'huge' : ''}">${sc.title}</div>`;
-      }
+      if (sc.title) inner += `<div class="scene-title ${sc.huge ? 'huge' : ''}">${sc.title}</div>`;
       if (sc.sub) inner += `<div class="scene-sub">${sc.sub}</div>`;
       if (sc.stickers && sc.stickers.length) {
         inner += `<div class="sticker-row">${sc.stickers.map(s => `<div class="big-sticker">${s}</div>`).join('')}</div>`;
@@ -1100,51 +994,58 @@
     if (idx === currentScene) return;
     currentScene = idx;
 
-    document.querySelectorAll('.scene').forEach((el, i) => {
-      el.classList.toggle('active', i === idx);
-    });
+    const nodes = scenesWrap.children;
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].classList.toggle('active', i === idx);
+    }
 
     const sc = scenes[idx];
-    if (sc) {
-      if (sc.caption !== lastCaption) {
-        lastCaption = sc.caption;
-        captionPill.textContent = sc.caption;
-      }
-      if (sc.flash) triggerFlash();
-      if (sc.hearts) {
-        const cx = window.innerWidth / 2;
-        const cy = window.innerHeight / 2;
-        for (let i = 0; i < sc.hearts; i++) {
-          setTimeout(() => spawnHeart(cx, cy, ['❤️','💖','💘','✨','💌'][i % 5]), i * 28);
-        }
+    if (!sc) return;
+
+    if (sc.caption !== lastCaption) {
+      lastCaption = sc.caption;
+      captionPill.textContent = sc.caption;
+    }
+
+    if (sc.flash) triggerFlash();
+
+    if (sc.hearts > 0) {
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight * 0.45;
+      for (let i = 0; i < sc.hearts; i++) {
+        setTimeout(() => {
+          spawnHeart(cx, cy, ['❤️','💖','💘','✨','💌'][i % 5]);
+        }, i * 26);
       }
     }
   }
 
   function updateUI(songTime) {
     if (!scenes.length) return;
+
     let sceneIdx = 0;
     for (let i = 0; i < scenes.length; i++) {
       if (songTime >= scenes[i].time) sceneIdx = i;
     }
 
-    scenes.forEach((sc, i) => {
+    // Обновляем полоски через scaleX
+    for (let i = 0; i < scenes.length; i++) {
       const fill = document.getElementById('segFill-' + i);
-      if (!fill) return;
-      if (songTime >= sc.end) fill.style.width = '100%';
+      if (!fill) continue;
+      const sc = scenes[i];
+      let p = 0;
+      if (songTime >= sc.end) p = 1;
       else if (songTime >= sc.time) {
-        const p = (songTime - sc.time) / Math.max(0.01, sc.end - sc.time);
-        fill.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
-      } else {
-        fill.style.width = '0%';
+        p = (songTime - sc.time) / Math.max(0.01, sc.end - sc.time);
+        p = Math.min(1, Math.max(0, p));
       }
-    });
+      fill.style.transform = `scaleX(${p.toFixed(4)})`;
+    }
 
     showScene(sceneIdx);
     videoTimer.textContent = fmt(songTime);
 
-    const lastEnd = scenes[scenes.length - 1].end;
-    if (songTime >= lastEnd && !editorOpen) {
+    if (songTime >= FINALE_TRIGGER_TIME && !finished) {
       finishVideo();
     }
   }
@@ -1152,61 +1053,117 @@
   function loop() {
     if (!playing) return;
     const t = audio.currentTime;
-    if (scenes.length && t >= scenes[0].time - 0.5) {
+    if (t >= START_TIME - 0.5) {
       updateUI(t);
     }
     rafId = requestAnimationFrame(loop);
   }
 
+  // Запуск видео по клику (с разблокировкой звука на iOS)
   function startVideo() {
     cover.classList.add('hidden');
-    endOverlay.classList.remove('show');
-    backToEditorPill.classList.remove('show');
-    previewModeFromEditor = false;
+    finaleScreen.classList.remove('show');
+    finished = false;
 
-    if (!scenes.length) return;
-    const startTime = scenes[0].time;
-
-    const go = () => {
-      try { audio.currentTime = startTime; } catch (e) {}
-      audio.play().then(() => {
-        playing = true;
-        discBox.classList.add('spinning');
-        currentScene = -1;
-        lastCaption = "";
-        cancelAnimationFrame(rafId);
-        updateUI(startTime);
-        loop();
-      }).catch(() => {
-        cover.classList.remove('hidden');
-      });
+    const begin = () => {
+      try { audio.currentTime = START_TIME; } catch (e) {}
+      const p = audio.play();
+      if (p && p.then) {
+        p.then(() => {
+          playing = true;
+          discBox.classList.add('spinning');
+          currentScene = -1;
+          lastCaption = "";
+          cancelAnimationFrame(rafId);
+          updateUI(START_TIME);
+          loop();
+        }).catch(() => {
+          cover.classList.remove('hidden');
+        });
+      }
     };
 
-    if (audio.readyState >= 1) go();
-    else audio.addEventListener('loadedmetadata', go, { once: true });
+    if (audio.readyState >= 1) {
+      begin();
+    } else {
+      // На iOS сначала вызываем play внутри жеста, потом ставим время
+      const p = audio.play();
+      try { audio.currentTime = START_TIME; } catch (e) {}
+      if (p && p.then) {
+        p.then(() => {
+          try { audio.currentTime = START_TIME; } catch (e) {}
+          playing = true;
+          discBox.classList.add('spinning');
+          currentScene = -1;
+          lastCaption = "";
+          cancelAnimationFrame(rafId);
+          updateUI(START_TIME);
+          loop();
+        }).catch(() => {
+          cover.classList.remove('hidden');
+        });
+      }
+      audio.addEventListener('loadedmetadata', () => {
+        try { audio.currentTime = START_TIME; } catch (e) {}
+      }, { once: true });
+    }
   }
 
   function finishVideo() {
+    if (finished) return;
+    finished = true;
     playing = false;
     cancelAnimationFrame(rafId);
     discBox.classList.remove('spinning');
     audio.pause();
-    endOverlay.classList.add('show');
+
+    // Показываем финальный экран
+    finaleScreen.classList.add('show');
+    finaleMessage.classList.remove('show');
+    finaleHeartBtn.style.display = 'flex';
+    finalePrompt.style.display = 'block';
+
+    // Финальный салют из сердечек
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight * 0.42;
+    for (let i = 0; i < 24; i++) {
+      setTimeout(() => spawnHeart(cx, cy, ['❤️','💖','💘','✨','💍'][i % 5]), i * 30);
+    }
   }
 
   function replayVideo() {
-    endOverlay.classList.remove('show');
+    finaleScreen.classList.remove('show');
+    finaleMessage.classList.remove('show');
+    finaleHeartBtn.style.display = 'flex';
+    finalePrompt.style.display = 'block';
+    finished = false;
     currentScene = -1;
     lastCaption = "";
     startVideo();
   }
 
+  function tapFinaleHeart(ev) {
+    finaleHeartBtn.style.display = 'none';
+    finalePrompt.style.display = 'none';
+    finaleMessage.classList.add('show');
+
+    const rect = finaleHeartBtn.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+
+    for (let i = 0; i < 36; i++) {
+      setTimeout(() => {
+        spawnHeart(x, y, ['❤️','💖','💘','✨','💌','💍'][i % 6]);
+      }, i * 22);
+    }
+  }
+
+  // Пауза/продолжить по тапу на экран (кроме кнопок)
   document.getElementById('videoShell').addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
-    if (e.target.closest('.editor-panel')) return;
     if (!cover.classList.contains('hidden')) return;
-    if (endOverlay.classList.contains('show')) return;
-    if (editorOpen) return;
+    if (finaleScreen.classList.contains('show')) return;
+    if (finished) return;
 
     if (audio.paused) {
       audio.play();
@@ -1221,302 +1178,36 @@
     }
   });
 
-  audio.addEventListener('ended', () => {
-    if (!editorOpen && !previewModeFromEditor) finishVideo();
-  });
+  audio.addEventListener('ended', finishVideo);
 
-  // ============================================================
-  // РЕДАКТОР КАДРОВ
-  // ============================================================
-  function openEditor() {
-    editorOpen = true;
-    previewModeFromEditor = false;
-    backToEditorPill.classList.remove('show');
-    cover.classList.add('hidden');
-    endOverlay.classList.remove('show');
-    editorPanel.classList.add('open');
-    playing = false;
-    cancelAnimationFrame(rafId);
-    audio.pause();
-    editorPlayBtn.textContent = '▶ Играть';
-
-    if (audio.duration) {
-      editorScrubber.max = audio.duration.toFixed(2);
-    }
-    editorScrubber.value = audio.currentTime.toFixed(2);
-    editorTimeBig.textContent = fmt(audio.currentTime, true);
-
-    renderEditorList();
-  }
-
-  function closeEditor() {
-    editorOpen = false;
-    editorPanel.classList.remove('open');
-    audio.pause();
-    editorPlayBtn.textContent = '▶ Играть';
-    buildScenes();
-    cover.classList.remove('hidden');
-  }
-
-  function closeEditorAndPreview() {
-    saveFrames(true);
-    editorOpen = false;
-    editorPanel.classList.remove('open');
-    previewModeFromEditor = true;
-    audio.pause();
-    buildScenes();
-    cover.classList.add('hidden');
-    backToEditorPill.classList.add('show');
-    startVideo();
-  }
-
-  function renderEditorList() {
-    editorList.innerHTML = '';
-
-    // Сортируем для удобства отображения по времени
-    frames.sort((a, b) => a.time - b.time);
-
-    frames.forEach((f, idx) => {
-      const card = document.createElement('div');
-      card.className = 'frame-card';
-      card.innerHTML = `
-        <div class="frame-card-top">
-          <span class="frame-num">Кадр #${idx + 1}</span>
-          <input class="frame-time-input" type="number" step="0.05" value="${Number(f.time).toFixed(2)}"
-                 onchange="changeFrameTime(${idx}, this.value)">
-          <button class="frame-btn" onclick="setFrameTimeNow(${idx})">📍 Взять время</button>
-          <button class="frame-btn ghost" onclick="previewSingleFrame(${idx})">👁 Превью</button>
-          <button class="frame-btn ghost" onclick="playFromFrame(${idx})">▶ С кадра</button>
-          <button class="frame-btn danger" onclick="deleteFrame(${idx})">🗑</button>
-        </div>
-        <div class="frame-field">
-          <label>Тег / плашка</label>
-          <input type="text" value="${escapeAttr(f.tag || '')}" oninput="updateFrameField(${idx}, 'tag', this.value)">
-        </div>
-        <div class="frame-field">
-          <label>Главный текст / строка песни (можно &lt;br&gt;)</label>
-          <textarea oninput="updateFrameField(${idx}, 'text', this.value)">${escapeHtml(f.text || '')}</textarea>
-        </div>
-        <div class="frame-field">
-          <label>Субтитр внизу</label>
-          <input type="text" value="${escapeAttr(f.caption || '')}" oninput="updateFrameField(${idx}, 'caption', this.value)">
-        </div>
-        <div class="frame-field">
-          <label>Подпись под заголовком (sub)</label>
-          <input type="text" value="${escapeAttr(f.sub || '')}" oninput="updateFrameField(${idx}, 'sub', this.value)">
-        </div>
-        <div class="frame-field">
-          <label>Стикеры через пробел (например: 💘 🌹 💍)</label>
-          <input type="text" value="${escapeAttr(f.stickers || '')}" oninput="updateFrameField(${idx}, 'stickers', this.value)">
-        </div>
-        <div class="frame-flags">
-          <label><input type="checkbox" ${f.huge ? 'checked' : ''} onchange="updateFrameField(${idx}, 'huge', this.checked)"> Huge</label>
-          <label><input type="checkbox" ${f.flash ? 'checked' : ''} onchange="updateFrameField(${idx}, 'flash', this.checked)"> ⚡ Вспышка</label>
-          <label>❤️ Сердечки:
-            <input type="number" style="width:52px;padding:2px 4px;border-radius:6px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.2);color:#fff;"
-                   value="${Number(f.hearts) || 0}" onchange="updateFrameField(${idx}, 'hearts', Number(this.value))">
-          </label>
-        </div>
-      `;
-      editorList.appendChild(card);
-    });
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-  function escapeAttr(str) {
-    return String(str).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  }
-
-  function updateFrameField(idx, field, value) {
-    if (!frames[idx]) return;
-    frames[idx][field] = value;
-  }
-
-  function changeFrameTime(idx, value) {
-    if (!frames[idx]) return;
-    frames[idx].time = Math.max(0, Number(value) || 0);
-  }
-
-  function setFrameTimeNow(idx) {
-    if (!frames[idx]) return;
-    frames[idx].time = Number(audio.currentTime.toFixed(2));
-    renderEditorList();
-  }
-
-  function deleteFrame(idx) {
-    frames.splice(idx, 1);
-    renderEditorList();
-  }
-
-  function addFrameAtCurrent() {
-    const t = Number(audio.currentTime.toFixed(2));
-    frames.push({
-      time: t,
-      tag: "✨ НОВЫЙ КАДР",
-      text: "Текст нового кадра",
-      sub: "",
-      caption: "Подпись",
-      stickers: "💖",
-      huge: false,
-      flash: false,
-      hearts: 0
-    });
-    renderEditorList();
-    editorList.scrollTop = editorList.scrollHeight;
-  }
-
-  function editorTogglePlay() {
-    if (audio.paused) {
-      audio.play();
-      editorPlayBtn.textContent = '❚❚ Пауза';
-    } else {
-      audio.pause();
-      editorPlayBtn.textContent = '▶ Играть';
-    }
-  }
-
-  function editorNudge(delta) {
-    audio.pause();
-    editorPlayBtn.textContent = '▶ Играть';
-    audio.currentTime = Math.max(0, Math.min(audio.duration || 9999, audio.currentTime + delta));
-    editorTimeBig.textContent = fmt(audio.currentTime, true);
-    editorScrubber.value = audio.currentTime.toFixed(2);
-  }
-
-  function onScrubberInput(val) {
-    audio.currentTime = Number(val);
-    editorTimeBig.textContent = fmt(audio.currentTime, true);
-  }
-
-  audio.addEventListener('timeupdate', () => {
-    if (editorOpen) {
-      editorTimeBig.textContent = fmt(audio.currentTime, true);
-      editorScrubber.value = audio.currentTime.toFixed(2);
-    }
-  });
-
-  audio.addEventListener('loadedmetadata', () => {
-    if (isFinite(audio.duration)) {
-      editorScrubber.max = audio.duration.toFixed(2);
-    }
-  });
-
-  function saveFrames(silent = false) {
-    frames.sort((a, b) => a.time - b.time);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(frames));
-    buildScenes();
-    if (!silent) {
-      alert('Кадры сохранены в браузере! Не забудь нажать «⬇️ Скачать index.html», чтобы загрузить обновлённый файл на GitHub.');
-    }
-  }
-
-  // Скачивание готового index.html с актуальными кадрами
-  function downloadHtml() {
-    saveFrames(true);
-    const clone = document.documentElement.cloneNode(true);
-    const cfg = clone.querySelector('#initial-frames');
-    if (cfg) {
-      cfg.textContent = JSON.stringify(frames, null, 2);
-    }
-    // Очищаем динамические состояния в клоне
-    const cloneEditor = clone.querySelector('#editorPanel');
-    if (cloneEditor) cloneEditor.classList.remove('open');
-    const cloneCover = clone.querySelector('#cover');
-    if (cloneCover) cloneCover.classList.remove('hidden');
-    const cloneEnd = clone.querySelector('#endOverlay');
-    if (cloneEnd) cloneEnd.classList.remove('show');
-    const clonePill = clone.querySelector('#backToEditorPill');
-    if (clonePill) clonePill.classList.remove('show');
-    const cloneList = clone.querySelector('#editorList');
-    if (cloneList) cloneList.innerHTML = '';
-    const cloneScenes = clone.querySelector('#scenesWrap');
-    if (cloneScenes) cloneScenes.innerHTML = '';
-    const cloneBars = clone.querySelector('#storyBars');
-    if (cloneBars) cloneBars.innerHTML = '';
-
-    const html = '<!DOCTYPE html>\n' + clone.outerHTML;
-    const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = 'index.html';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-  }
-
-  function previewSingleFrame(idx) {
-    buildScenes();
-    const target = frames[idx];
-    if (!target) return;
-    editorOpen = false;
-    editorPanel.classList.remove('open');
-    previewModeFromEditor = true;
-    cover.classList.add('hidden');
-    endOverlay.classList.remove('show');
-    backToEditorPill.classList.add('show');
-    audio.pause();
-    playing = false;
-    cancelAnimationFrame(rafId);
-
-    try { audio.currentTime = target.time; } catch (e) {}
-    updateUI(target.time);
-    videoTimer.textContent = fmt(target.time);
-  }
-
-  function playFromFrame(idx) {
-    const target = frames[idx];
-    if (!target) return;
-    try { audio.currentTime = target.time; } catch (e) {}
-    audio.play();
-    editorPlayBtn.textContent = '❚❚ Пауза';
-    editorOpen = false;
-    editorPanel.classList.remove('open');
-    previewModeFromEditor = true;
-    cover.classList.add('hidden');
-    backToEditorPill.classList.add('show');
-    playing = true;
-    discBox.classList.add('spinning');
-    currentScene = -1;
-    lastCaption = "";
-    updateUI(target.time);
-    cancelAnimationFrame(rafId);
-    loop();
-  }
-
-  backToEditorPill.addEventListener('click', () => {
-    audio.pause();
-    playing = false;
-    discBox.classList.remove('spinning');
-    cancelAnimationFrame(rafId);
-    openEditor();
-  });
-
-  // Лайки и стикеры
-  let likes = 1;
-  const likeCount = document.getElementById('likeCount');
+  // Реакции
   function likeBurst(ev) {
     likes++;
     likeCount.textContent = likes;
     const x = ev ? ev.clientX : window.innerWidth - 40;
     const y = ev ? ev.clientY : window.innerHeight - 140;
-    for (let i = 0; i < 12; i++) spawnHeart(x, y, ['❤️','💖','💘','🔥','✨'][i % 5]);
+    for (let i = 0; i < 12; i++) {
+      spawnHeart(x, y, ['❤️','💖','💘','🔥','✨'][i % 5]);
+    }
   }
+
   function stickerBurst(emoji, ev) {
     const x = ev ? ev.clientX : window.innerWidth - 40;
     const y = ev ? ev.clientY : window.innerHeight - 140;
     for (let i = 0; i < 8; i++) spawnHeart(x, y, emoji);
   }
+
   function spawnHeart(x, y, emoji) {
     const el = document.createElement('div');
     el.className = 'floating-emoji';
     el.textContent = emoji;
-    el.style.left = (x + (Math.random() * 110 - 55)) + 'px';
-    el.style.top = (y + (Math.random() * 50 - 25)) + 'px';
-    el.style.fontSize = (18 + Math.random() * 18) + 'px';
+    const dx = (Math.random() * 120 - 60).toFixed(0) + 'px';
+    const rot = (Math.random() * 40 - 20).toFixed(0) + 'deg';
+    el.style.left = (x + (Math.random() * 80 - 40)) + 'px';
+    el.style.top = (y + (Math.random() * 40 - 20)) + 'px';
+    el.style.fontSize = (18 + Math.random() * 16) + 'px';
+    el.style.setProperty('--dx', dx);
+    el.style.setProperty('--rot', rot);
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 1400);
   }
@@ -1524,6 +1215,5 @@
   // Инициализация
   buildScenes();
 </script>
-
-
-</body></html>
+</body>
+</html>
