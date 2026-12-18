@@ -63,7 +63,7 @@
     z-index: 2;
     width: 100%;
     max-width: 460px;
-    height: min(90vh, 820px);
+    height: min(92vh, 840px);
     background: var(--tg-panel);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
@@ -116,15 +116,8 @@
     align-items: center;
     gap: 6px;
   }
-  .verified {
-    font-size: 13px;
-    color: #38bdf8;
-  }
-  .tg-status {
-    font-size: 12px;
-    color: #4ade80;
-    margin-top: 2px;
-  }
+  .verified { font-size: 13px; color: #38bdf8; }
+  .tg-status { font-size: 12px; color: #4ade80; margin-top: 2px; }
   .tg-badge {
     font-size: 11px;
     font-weight: 700;
@@ -178,11 +171,10 @@
     from { opacity: 0; transform: translateY(12px) scale(0.96); }
     to { opacity: 1; transform: translateY(0) scale(1); }
   }
-
   .msg-row.me { justify-content: flex-end; }
 
   .bubble {
-    max-width: 82%;
+    max-width: 84%;
     padding: 11px 14px;
     border-radius: 20px;
     font-size: 14.5px;
@@ -200,13 +192,44 @@
     border-bottom-right-radius: 6px;
     box-shadow: 0 8px 24px rgba(236, 72, 153, 0.32);
   }
+
+  /* Специальное сообщение со строками песни */
+  .bubble.love-quote {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(236, 72, 153, 0.92));
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    box-shadow: 0 0 28px rgba(236, 72, 153, 0.55);
+    font-weight: 500;
+  }
+  .quote-tag {
+    display: inline-block;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.2);
+    margin-bottom: 7px;
+  }
+  .quote-lines {
+    font-style: italic;
+    margin: 6px 0 8px;
+    padding-left: 10px;
+    border-left: 2px solid rgba(255,255,255,0.65);
+  }
+  .quote-final {
+    font-weight: 800;
+    font-size: 15px;
+    margin-top: 6px;
+  }
+
   .meta {
     display: flex;
     justify-content: flex-end;
     align-items: center;
     gap: 4px;
     font-size: 10.5px;
-    opacity: 0.78;
+    opacity: 0.8;
     margin-top: 4px;
   }
   .ticks { color: #67e8f9; font-weight: 700; }
@@ -305,7 +328,7 @@
   }
   .react-pill:active { transform: scale(0.92); }
 
-  /* Кнопки песен (Inline Telegram keyboard) */
+  /* Кнопки песен */
   .songs-panel {
     padding: 10px 14px 12px;
     background: rgba(15, 18, 29, 0.85);
@@ -332,7 +355,7 @@
     padding: 11px 12px;
     border-radius: 16px;
     font-family: 'Inter', sans-serif;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     cursor: pointer;
     transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -349,8 +372,9 @@
     box-shadow: 0 8px 20px rgba(236, 72, 153, 0.4);
   }
   .song-btn:active { transform: scale(0.96); }
+  .song-btn.full { grid-column: 1 / -1; }
 
-  /* Модалка песни в стиле Telegram */
+  /* Модалка */
   .modal-overlay {
     position: fixed;
     inset: 0;
@@ -363,7 +387,6 @@
     padding: 16px;
   }
   .modal-overlay.active { display: flex; }
-
   .modal-card {
     width: 100%;
     max-width: 420px;
@@ -382,10 +405,11 @@
     justify-content: space-between;
     align-items: center;
     margin-bottom: 12px;
+    gap: 10px;
   }
   .modal-title {
     font-family: 'Unbounded', sans-serif;
-    font-size: 16px;
+    font-size: 15px;
     background: linear-gradient(90deg, #ff8bb8, #c084fc);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -399,6 +423,7 @@
     color: #fff;
     font-size: 16px;
     cursor: pointer;
+    flex-shrink: 0;
   }
   .modal-close:hover { background: #ec4899; }
   .modal-lyrics {
@@ -412,7 +437,7 @@
   .modal-lyrics::-webkit-scrollbar { width: 4px; }
   .modal-lyrics::-webkit-scrollbar-thumb { background: #ec4899; border-radius: 4px; }
 
-  /* Летящие сердечки/эмодзи */
+  /* Летящие эмодзи */
   .floating-emoji {
     position: fixed;
     pointer-events: none;
@@ -456,7 +481,6 @@
 
   <!-- Чат -->
   <div class="chat" id="chat">
-    <!-- Стикер от Карины/системы -->
     <div class="msg-row">
       <div class="bubble other">
         <div style="font-size: 28px; margin-bottom: 4px;">🧸💌</div>
@@ -479,9 +503,26 @@
       </div>
     </div>
 
+    <!-- 🔥 ОТДЕЛЬНОЕ СООБЩЕНИЕ СО СТРОКАМИ ИЗ ПЕСНИ GONE.Fludd -->
+    <div class="msg-row me">
+      <div class="bubble me love-quote">
+        <span class="quote-tag">🎵 GONE.Fludd — Как делишки</span>
+        <div class="quote-lines">
+          «Детка, детка, детка, уоу-эй,<br>
+          Я хочу, чтоб ты была моей.<br>
+          Пока летает, тает ночи тень —<br>
+          Она — удача, я бегу за ней.<br><br>
+          Ты мой джекпот, я кричу: „Бинго!“<br>
+          Заполонила меня моя половинка.»
+        </div>
+        <div class="quote-final">Карина, я хочу, чтобы ты была моей ❤️</div>
+        <div class="meta">20:27 <span class="ticks">✓✓</span></div>
+      </div>
+    </div>
+
     <!-- Голосовое -->
     <div class="msg-row me">
-      <div class="bubble me voice-bubble" onclick="revealVoice()">
+      <div class="bubble me voice-bubble" onclick="revealVoice(event)">
         <div class="play-btn" id="voiceIcon">▶</div>
         <div class="wave" id="voiceWave"></div>
         <div style="font-size: 12px; font-weight: 700;">0:14</div>
@@ -515,27 +556,27 @@
           🧸 Стикеры для Карины (нажми на любой):
         </div>
         <div class="sticker-pack">
-          <div class="sticker-card" onclick="sendSticker('🫂', 'Обнимаю крепко!')">
+          <div class="sticker-card" onclick="sendSticker('🫂', 'Обнимаю крепко!', event)">
             <span class="sticker-emoji">🫂</span>
             <span class="sticker-label">Обнимаю</span>
           </div>
-          <div class="sticker-card" onclick="sendSticker('💘', 'Ты моё сердце!')">
+          <div class="sticker-card" onclick="sendSticker('💘', 'Ты моё сердце!', event)">
             <span class="sticker-emoji">💘</span>
             <span class="sticker-label">Моё сердце</span>
           </div>
-          <div class="sticker-card" onclick="sendSticker('🌌', 'Ты мой космос!')">
+          <div class="sticker-card" onclick="sendSticker('🌌', 'Ты мой космос!', event)">
             <span class="sticker-emoji">🌌</span>
             <span class="sticker-label">Мой космос</span>
           </div>
-          <div class="sticker-card" onclick="sendSticker('🐻‍❄️', 'Самый родной человек!')">
+          <div class="sticker-card" onclick="sendSticker('🐻‍❄️', 'Самый родной человек!', event)">
             <span class="sticker-emoji">🐻‍❄️</span>
             <span class="sticker-label">Роднуля</span>
           </div>
-          <div class="sticker-card" onclick="sendSticker('💍', 'Ты навсегда со мной!')">
+          <div class="sticker-card" onclick="sendSticker('💍', 'Ты навсегда со мной!', event)">
             <span class="sticker-emoji">💍</span>
             <span class="sticker-label">Навсегда</span>
           </div>
-          <div class="sticker-card" onclick="sendSticker('👑', 'Самая лучшая!')">
+          <div class="sticker-card" onclick="sendSticker('👑', 'Самая лучшая!', event)">
             <span class="sticker-emoji">👑</span>
             <span class="sticker-label">Королева</span>
           </div>
@@ -564,25 +605,83 @@
 
 <script>
   // ============================================================
-  // 🎵 ВСТАВЬ СЮДА ТЕКСТЫ ПЕСЕН (когда пришлёшь — заменю)
+  // 🎵 ПЕСНИ (сюда добавляем новые)
   // ============================================================
   const songs = [
     {
-      title: "🎵 Песня 1",
-      lyrics: `Здесь будет текст первой песни для Карины.
-Пришли текст — и я сразу вставлю его сюда.`
-    },
-    {
-      title: "🎵 Песня 2",
-      lyrics: `Здесь будет текст второй песни.`
-    },
-    {
-      title: "🎵 Песня 3",
-      lyrics: `Здесь будет текст третьей песни.`
-    },
-    {
-      title: "🎵 Песня 4",
-      lyrics: `И сюда добавим ещё песню.`
+      title: "🎵 КАК ДЕЛИШКИ — GONE.Fludd",
+      lyrics: `Ну, как делишки?
+Е-е-е, е-е-е
+Ну, как делишки, эй?
+
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, я, я!
+
+Детка, на мне висит метка, я — твоя мишень
+Ты — конфетка в упаковке среди муляжей
+Я приму твой выстрел, не могу терпеть уже
+Целься в сердце, чтобы оно перестало жечь
+
+Детка, ты карамель-карамель
+Опутало только чарами-чарами
+Душа кричит, будто флейта свирелями
+Губы твои стали алыми-алыми
+Выпью тебя я до талого, мало мне
+Медленный стал пока мы с бокалами
+Ловим те капли, что самыми-самыми
+Станут для нас и залечат все раны нам
+
+Детка, детка, детка, уоу-эй
+Я хочу, чтоб ты была моей
+Пока летает, тает ночи тень
+Она — удача, я бегу за ней
+
+Как делишки, детка, где твоя улыбка?
+Ты мой джекпот, я кричу: Бинго!
+Детка, нахер Тиндер
+Заполонила меня моя половинка
+Мы крошим love, и кружим в ритме, нам не нужен гриндер
+
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, я, я!
+
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, я, я!
+
+Так часто снишься, о тебе все мои мысли (оу-е)
+Где мы на радуге зависли, солнца брызги на ней
+В тебе сок есть, налей, в унисон акварель
+Мы пишем наши чувства кляксами из ягод, бэй
+
+Распахни мне сердце будто раскладушка сотик
+И я нажму на твои кнопки, если ты не против
+Я кручу против часовой, детка, ты мой наркотик
+Я называю это love, звучит неплохо вроде
+
+Я не катаюсь с тобой в метро, ведь ты бомба
+Мы выше всех, моя малышка — вышка
+По вечерам провожать ее прямо до дома
+Так клево, так клево
+О нас поют во дворе кошки, малышка
+Луной свечу тебе в окошко, пока спишь ты
+В тебе есть чуитс, ты красива, даже слишком
+Ну, как делишки, детка-детка, как делишки? (е-е)
+
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, я, я!
+
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, алло?
+Как делишки у моей малышки, я, я!`
     }
   ];
 
@@ -590,7 +689,7 @@
   const songsContainer = document.getElementById('songsContainer');
   songs.forEach((song, idx) => {
     const btn = document.createElement('button');
-    btn.className = 'song-btn';
+    btn.className = 'song-btn' + (songs.length === 1 ? ' full' : '');
     btn.textContent = song.title;
     btn.onclick = () => openSong(idx);
     songsContainer.appendChild(btn);
@@ -625,14 +724,14 @@
   }
 
   let voiceOpened = false;
-  function revealVoice() {
+  function revealVoice(ev) {
     const row = document.getElementById('voiceTextRow');
     const icon = document.getElementById('voiceIcon');
     if (!voiceOpened) {
       row.style.display = 'flex';
       icon.textContent = '❚❚';
       voiceOpened = true;
-      burst('🎙', event);
+      burst('🎙', ev);
     } else {
       row.style.display = 'none';
       icon.textContent = '▶';
@@ -640,9 +739,9 @@
     }
   }
 
-  // Отправка стикера в чат
+  // Отправка стикера
   const chat = document.getElementById('chat');
-  function sendSticker(emoji, text) {
+  function sendSticker(emoji, text, ev) {
     const row = document.createElement('div');
     row.className = 'msg-row me';
     row.innerHTML = `
@@ -654,7 +753,7 @@
     `;
     chat.appendChild(row);
     chat.scrollTop = chat.scrollHeight;
-    burst(emoji, event);
+    burst(emoji, ev);
   }
 
   // Всплеск эмодзи
