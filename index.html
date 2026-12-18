@@ -147,11 +147,12 @@
   .chat {
     flex: 1;
     overflow-y: auto;
-    padding: 16px 14px 10px;
+    padding: 16px 14px 90px;
     display: flex;
     flex-direction: column;
     gap: 12px;
     scroll-behavior: smooth;
+    position: relative;
   }
   .chat::-webkit-scrollbar { width: 5px; }
   .chat::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 10px; }
@@ -189,9 +190,9 @@
   }
 
   .bubble.love-quote {
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(236, 72, 153, 0.92));
-    border: 1px solid rgba(255, 255, 255, 0.35);
-    box-shadow: 0 0 28px rgba(236, 72, 153, 0.55);
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.95), rgba(236, 72, 153, 0.95));
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    box-shadow: 0 0 32px rgba(236, 72, 153, 0.65);
     font-weight: 500;
   }
   .quote-tag {
@@ -202,19 +203,20 @@
     text-transform: uppercase;
     padding: 3px 8px;
     border-radius: 999px;
-    background: rgba(255,255,255,0.2);
+    background: rgba(255,255,255,0.22);
     margin-bottom: 7px;
   }
   .quote-lines {
     font-style: italic;
     margin: 6px 0 8px;
     padding-left: 10px;
-    border-left: 2px solid rgba(255,255,255,0.65);
+    border-left: 2px solid rgba(255,255,255,0.7);
   }
   .quote-final {
     font-weight: 800;
-    font-size: 15px;
+    font-size: 16px;
     margin-top: 6px;
+    text-shadow: 0 0 12px rgba(255,255,255,0.6);
   }
 
   .meta {
@@ -228,13 +230,18 @@
   }
   .ticks { color: #67e8f9; font-weight: 700; }
 
-  /* ===== TELEGRAM MUSIC PLAYER BUBBLE ===== */
+  /* ===== TELEGRAM MUSIC PLAYER ===== */
   .music-player {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 4px 2px;
+    min-width: 260px;
+  }
+  .player-top {
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 6px 4px;
-    min-width: 260px;
   }
   .disc-wrap {
     position: relative;
@@ -307,6 +314,82 @@
     opacity: 0.85;
   }
 
+  .sync-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    background: rgba(0,0,0,0.22);
+    padding: 6px 8px;
+    border-radius: 12px;
+  }
+  .sync-btn {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 5px 8px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  .sync-btn:hover { background: rgba(255,255,255,0.28); }
+  .sync-label { font-size: 10px; opacity: 0.9; text-align: center; }
+
+  /* ===== LIVE KARAOKE CONFESSION STAGE ===== */
+  .lyric-stage {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+    z-index: 20;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .lyric-stage.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .lyric-prev {
+    font-size: 12px;
+    color: rgba(255,255,255,0.65);
+    text-align: center;
+  }
+  .lyric-current {
+    width: 100%;
+    text-align: center;
+    padding: 12px 16px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.92), rgba(236, 72, 153, 0.92));
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 10px 35px rgba(236, 72, 153, 0.65);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.35;
+    color: #fff;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.35);
+    animation: lyricPop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .lyric-current.special {
+    background: linear-gradient(135deg, #ff4d94, #a855f7, #38bdf8);
+    box-shadow: 0 0 40px rgba(255, 77, 148, 0.95);
+    transform: scale(1.03);
+  }
+  @keyframes lyricPop {
+    from { opacity: 0; transform: translateY(10px) scale(0.92); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Стикеры */
   .sticker-pack {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -400,7 +483,7 @@
 
   .songs-panel {
     padding: 10px 14px 12px;
-    background: rgba(15, 18, 29, 0.85);
+    background: rgba(15, 18, 29, 0.88);
     border-top: 1px solid var(--tg-border);
     flex-shrink: 0;
   }
@@ -560,23 +643,32 @@
       </div>
     </div>
 
-    <!-- 🎵 МУЗЫКАЛЬНЫЙ ПЛЕЕР TELEGRAM -->
+    <!-- 🎵 МУЗЫКАЛЬНЫЙ ПЛЕЕР С ЗАПУСКОМ С ПРИЗНАНИЯ -->
     <div class="msg-row me">
-      <div class="bubble me" style="width: 88%;">
+      <div class="bubble me" style="width: 90%;">
         <div class="music-player">
-          <div class="disc-wrap">
-            <div class="disc" id="discIcon">🎵</div>
-            <button class="play-btn-circle" id="mainPlayBtn" onclick="toggleMainAudio()">▶</button>
+          <div class="player-top">
+            <div class="disc-wrap">
+              <div class="disc" id="discIcon">🎵</div>
+              <button class="play-btn-circle" id="mainPlayBtn" onclick="toggleMainAudio()">▶</button>
+            </div>
+            <div class="player-info">
+              <div class="track-title">GONE.Fludd — КАК ДЕЛИШКИ (с признания)</div>
+              <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="time-row">
+                <span id="currentTime">0:00</span>
+                <span id="durationTime">0:00</span>
+              </div>
+            </div>
           </div>
-          <div class="player-info">
-            <div class="track-title">GONE.Fludd — КАК ДЕЛИШКИ</div>
-            <div class="progress-wrap" id="progressWrap" onclick="seekAudio(event)">
-              <div class="progress-fill" id="progressFill"></div>
-            </div>
-            <div class="time-row">
-              <span id="currentTime">0:00</span>
-              <span id="durationTime">0:00</span>
-            </div>
+
+          <div class="sync-controls">
+            <button class="sync-btn" onclick="jumpToConfession()">⏮ Признание</button>
+            <span class="sync-label" id="syncLabel">старт с 0:45</span>
+            <button class="sync-btn" onclick="nudgeStart(-3)">-3с</button>
+            <button class="sync-btn" onclick="nudgeStart(3)">+3с</button>
           </div>
         </div>
         <div class="meta">♪ нажми ▶ <span class="ticks">✓✓</span></div>
@@ -585,7 +677,7 @@
 
     <audio id="mainAudio" src="kak-delishki.mp3" preload="metadata"></audio>
 
-    <!-- Строки из песни -->
+    <!-- Строки из песни (признание) -->
     <div class="msg-row me">
       <div class="bubble me love-quote">
         <span class="quote-tag">🎵 GONE.Fludd — Как делишки</span>
@@ -665,6 +757,12 @@
     </div>
   </div>
 
+  <!-- ЖИВЫЕ СУБТИТРЫ-ПРИЗНАНИЕ НА ЭКРАНЕ -->
+  <div class="lyric-stage" id="lyricStage">
+    <div class="lyric-prev" id="lyricPrev"></div>
+    <div class="lyric-current" id="lyricCurrent">Я хочу, чтоб ты была моей ❤️</div>
+  </div>
+
   <div class="songs-panel">
     <div class="songs-title">🎵 Тексты песен для Карины — нажми на кнопку</div>
     <div class="songs-grid" id="songsContainer"></div>
@@ -682,10 +780,32 @@
 </div>
 
 <script>
+  // ============================================================
+  // 🎵 ПЕСНИ И СТАРТ С ПРИЗНАНИЯ
+  // ============================================================
+  let startAtSeconds = Number(localStorage.getItem('karina_start_sec'));
+  if (!startAtSeconds || isNaN(startAtSeconds)) startAtSeconds = 45; // 0:45 по умолчанию
+
+  // Строки, которые появляются на экране начиная с признания
+  const liveLines = [
+    { t: 0.0,  text: "Детка, детка, детка, уоу-эй..." },
+    { t: 3.0,  text: "Я хочу, чтоб ты была моей ❤️", special: true },
+    { t: 6.5,  text: "Пока летает, тает ночи тень" },
+    { t: 9.5,  text: "Она — удача, я бегу за ней" },
+    { t: 13.0, text: "Как делишки, детка, где твоя улыбка?" },
+    { t: 16.5, text: "Ты мой джекпот, я кричу: «Бинго!»" },
+    { t: 20.0, text: "Заполонила меня моя половинка" },
+    { t: 24.0, text: "Мы крошим love, и кружим в ритме" },
+    { t: 28.0, text: "Как делишки у моей малышки, алло?" },
+    { t: 32.0, text: "Карина, я хочу, чтоб ты была моей 💘", special: true },
+    { t: 36.0, text: "Ты — моё сердце, мой космос и навсегда 💖", special: true }
+  ];
+
   const songs = [
     {
       title: "🎵 КАК ДЕЛИШКИ — GONE.Fludd",
       audio: "kak-delishki.mp3",
+      startAt: startAtSeconds,
       lyrics: `Ну, как делишки?
 Е-е-е, е-е-е
 Ну, как делишки, эй?
@@ -761,6 +881,9 @@
     }
   ];
 
+  // ============================================================
+  // UI И ПЛЕЕР
+  // ============================================================
   const songsContainer = document.getElementById('songsContainer');
   songs.forEach((song, idx) => {
     const btn = document.createElement('button');
@@ -774,27 +897,6 @@
   const modalTitle = document.getElementById('modalTitle');
   const modalLyrics = document.getElementById('modalLyrics');
 
-  function openSong(index) {
-    const song = songs[index];
-    modalTitle.textContent = song.title;
-    modalLyrics.textContent = song.lyrics;
-    modalOverlay.classList.add('active');
-    if (song.audio) {
-      const audio = document.getElementById('mainAudio');
-      if (!audio.src.endsWith(song.audio)) {
-        audio.src = song.audio;
-      }
-      audio.play().catch(() => {});
-    }
-  }
-
-  function closeModal() {
-    modalOverlay.classList.remove('active');
-  }
-  modalOverlay.addEventListener('click', (e) => {
-    if (e.target === modalOverlay) closeModal();
-  });
-
   const mainAudio = document.getElementById('mainAudio');
   const mainPlayBtn = document.getElementById('mainPlayBtn');
   const discIcon = document.getElementById('discIcon');
@@ -802,6 +904,20 @@
   const currentTimeEl = document.getElementById('currentTime');
   const durationTimeEl = document.getElementById('durationTime');
   const progressWrap = document.getElementById('progressWrap');
+  const syncLabel = document.getElementById('syncLabel');
+
+  const lyricStage = document.getElementById('lyricStage');
+  const lyricCurrent = document.getElementById('lyricCurrent');
+  const lyricPrev = document.getElementById('lyricPrev');
+
+  let currentLineIndex = -1;
+
+  function updateSyncLabel() {
+    const m = Math.floor(startAtSeconds / 60);
+    const s = Math.floor(startAtSeconds % 60);
+    syncLabel.textContent = 'старт с ' + m + ':' + String(s).padStart(2, '0');
+  }
+  updateSyncLabel();
 
   function fmtTime(sec) {
     if (!isFinite(sec) || isNaN(sec)) return '0:00';
@@ -810,17 +926,86 @@
     return m + ':' + String(s).padStart(2, '0');
   }
 
+  function jumpToConfession() {
+    if (mainAudio.readyState >= 1) {
+      mainAudio.currentTime = startAtSeconds;
+    } else {
+      mainAudio.addEventListener('loadedmetadata', () => {
+        mainAudio.currentTime = startAtSeconds;
+      }, { once: true });
+    }
+    resetLyricStage();
+  }
+
+  function nudgeStart(delta) {
+    startAtSeconds = Math.max(0, startAtSeconds + delta);
+    localStorage.setItem('karina_start_sec', startAtSeconds);
+    updateSyncLabel();
+    if (!mainAudio.paused) {
+      mainAudio.currentTime = startAtSeconds;
+      resetLyricStage();
+    }
+  }
+
   function toggleMainAudio() {
     if (mainAudio.paused) {
+      // Если песня в самом начале (или закончилась) — прыгаем сразу на признание
+      if (mainAudio.currentTime < 1 || mainAudio.ended) {
+        if (mainAudio.readyState >= 1) {
+          mainAudio.currentTime = startAtSeconds;
+        } else {
+          mainAudio.addEventListener('loadedmetadata', () => {
+            mainAudio.currentTime = startAtSeconds;
+          }, { once: true });
+        }
+      }
       mainAudio.play().catch(() => {});
     } else {
       mainAudio.pause();
     }
   }
 
+  function resetLyricStage() {
+    currentLineIndex = -1;
+    lyricCurrent.textContent = "Я хочу, чтоб ты была моей ❤️";
+    lyricCurrent.classList.add('special');
+    lyricPrev.textContent = "";
+    lyricStage.classList.add('show');
+  }
+
+  function updateLiveLyrics(time) {
+    const rel = time - startAtSeconds;
+    if (rel < 0) {
+      lyricStage.classList.remove('show');
+      return;
+    }
+    lyricStage.classList.add('show');
+
+    let idx = -1;
+    for (let i = 0; i < liveLines.length; i++) {
+      if (rel >= liveLines[i].t) idx = i;
+    }
+    if (idx === -1) return;
+
+    if (idx !== currentLineIndex) {
+      currentLineIndex = idx;
+      const line = liveLines[idx];
+      lyricPrev.textContent = idx > 0 ? liveLines[idx - 1].text : '';
+      lyricCurrent.textContent = line.text;
+      lyricCurrent.classList.toggle('special', !!line.special);
+      lyricCurrent.style.animation = 'none';
+      void lyricCurrent.offsetWidth;
+      lyricCurrent.style.animation = 'lyricPop 0.35s cubic-bezier(0.22, 1, 0.36, 1)';
+      if (line.special) {
+        burst('❤️', { clientX: window.innerWidth / 2, clientY: window.innerHeight / 2 });
+      }
+    }
+  }
+
   mainAudio.addEventListener('play', () => {
     mainPlayBtn.textContent = '❚❚';
     discIcon.classList.add('spinning');
+    lyricStage.classList.add('show');
   });
 
   mainAudio.addEventListener('pause', () => {
@@ -838,6 +1023,7 @@
       progressFill.style.width = pct + '%';
       currentTimeEl.textContent = fmtTime(mainAudio.currentTime);
       durationTimeEl.textContent = fmtTime(mainAudio.duration);
+      updateLiveLyrics(mainAudio.currentTime);
     }
   });
 
@@ -846,6 +1032,7 @@
     discIcon.classList.remove('spinning');
     progressFill.style.width = '0%';
     currentTimeEl.textContent = '0:00';
+    lyricStage.classList.remove('show');
   });
 
   function seekAudio(e) {
@@ -856,6 +1043,35 @@
     }
   }
 
+  function openSong(index) {
+    const song = songs[index];
+    modalTitle.textContent = song.title;
+    modalLyrics.textContent = song.lyrics;
+    modalOverlay.classList.add('active');
+    if (song.audio) {
+      if (!mainAudio.src.endsWith(song.audio)) {
+        mainAudio.src = song.audio;
+      }
+      if (mainAudio.readyState >= 1) {
+        mainAudio.currentTime = startAtSeconds;
+      } else {
+        mainAudio.addEventListener('loadedmetadata', () => {
+          mainAudio.currentTime = startAtSeconds;
+        }, { once: true });
+      }
+      resetLyricStage();
+      mainAudio.play().catch(() => {});
+    }
+  }
+
+  function closeModal() {
+    modalOverlay.classList.remove('active');
+  }
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) closeModal();
+  });
+
+  // Голосовое, стикеры, реакции
   const wave = document.getElementById('voiceWave');
   for (let i = 0; i < 18; i++) {
     const bar = document.createElement('span');
