@@ -388,10 +388,10 @@
 
   .cover {
     position: absolute; inset: 0; z-index: 60;
-    background: rgba(6, 3, 14, 0.86);
+    background: rgba(6, 3, 14, 0.88);
     backdrop-filter: blur(18px);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    padding: 24px; text-align: center;
+    padding: 22px; text-align: center;
     transition: opacity 0.45s ease, visibility 0.45s;
   }
   .cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
@@ -400,43 +400,158 @@
     color: #ff9ec2; padding: 5px 12px; border-radius: 999px;
     border: 1px solid rgba(255, 61, 139, 0.45);
     background: rgba(255, 61, 139, 0.14);
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
   .cover h1 {
     font-family: 'Unbounded', sans-serif;
-    font-size: 30px; font-weight: 900; line-height: 1.15;
+    font-size: 28px; font-weight: 900; line-height: 1.15;
     background: linear-gradient(135deg, #fff, #ff8bb8, #c084fc);
     -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-    margin-bottom: 10px;
+    margin-bottom: 8px;
   }
   .cover p {
-    font-size: 13.5px; color: rgba(255,255,255,0.78);
-    max-width: 280px; line-height: 1.5; margin-bottom: 22px;
+    font-size: 13px; color: rgba(255,255,255,0.78);
+    max-width: 280px; line-height: 1.45; margin-bottom: 18px;
   }
   .play-cover-btn {
-    width: 92px; height: 92px; border-radius: 50%; border: none;
+    width: 84px; height: 84px; border-radius: 50%; border: none;
     background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
-    color: #fff; font-size: 32px; cursor: pointer;
+    color: #fff; font-size: 30px; cursor: pointer;
     box-shadow: 0 0 45px rgba(255, 61, 139, 0.75);
     display: flex; align-items: center; justify-content: center;
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .play-cover-btn:hover { transform: scale(1.08); }
   .play-cover-btn:active { transform: scale(0.94); }
-  .cover-hint { font-size: 11.5px; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
+  .cover-hint { font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: 14px; }
 
-  .sync-box {
-    display: flex; align-items: center; gap: 8px;
-    background: rgba(255,255,255,0.07);
+  .settings-toggle {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: #fff;
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .settings-toggle:hover { background: rgba(255,255,255,0.2); }
+
+  /* ===== ПАНЕЛЬ НАСТРОЙКИ ТАЙМИНГОВ ===== */
+  .sync-panel {
+    position: absolute;
+    inset: 0;
+    z-index: 80;
+    background: rgba(5, 3, 12, 0.96);
+    backdrop-filter: blur(16px);
+    display: none;
+    flex-direction: column;
+    padding: 18px 16px;
+    overflow-y: auto;
+  }
+  .sync-panel.open { display: flex; }
+  .sync-panel h3 {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    margin-bottom: 6px;
+    color: #ff9ec2;
+  }
+  .sync-panel .desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.45;
+    margin-bottom: 12px;
+  }
+  .time-display {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 34px;
+    font-weight: 900;
+    text-align: center;
+    color: #fff;
+    background: rgba(255,255,255,0.06);
     border: 1px solid rgba(255,255,255,0.14);
-    padding: 7px 10px; border-radius: 14px; font-size: 11px;
+    border-radius: 16px;
+    padding: 10px;
+    margin-bottom: 10px;
   }
-  .sync-box button {
-    background: rgba(255,255,255,0.14); border: none; color: #fff;
-    padding: 5px 9px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 11px;
+  .sync-audio-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
   }
-  .sync-box button:hover { background: #ff3d8b; }
+  .sync-audio-row button {
+    flex: 1;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 10px;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .sync-audio-row button.primary {
+    background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
+    border: none;
+  }
+  .cue-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+  .cue-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .cue-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .cue-controls button {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    padding: 7px 10px;
+    border-radius: 10px;
+    font-size: 11.5px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .cue-controls button.set-btn {
+    background: #ff3d8b;
+  }
+  .cue-val {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    color: #67e8f9;
+    min-width: 56px;
+    text-align: center;
+  }
+  .sync-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+    padding-top: 12px;
+  }
+  .sync-actions button {
+    flex: 1;
+    padding: 13px;
+    border-radius: 14px;
+    border: none;
+    font-weight: 800;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .sync-actions .cancel { background: rgba(255,255,255,0.14); color: #fff; }
+  .sync-actions .apply { background: linear-gradient(135deg, #22c55e, #16a34a); color: #fff; }
 
   .end-overlay {
     position: absolute; inset: 0; z-index: 55;
@@ -482,11 +597,10 @@
     <div class="story-bars" id="storyBars"></div>
     <div class="top-row">
       <span class="live-badge"><span class="live-dot"></span> ВИДЕО ДЛЯ КАРИНЫ</span>
-      <span id="videoTimer">0:38</span>
+      <span id="videoTimer">0:00</span>
     </div>
   </div>
 
-  <!-- Сцены генерируются из JS -->
   <div class="scenes-wrap" id="scenesWrap"></div>
 
   <div class="caption-bar">
@@ -515,15 +629,56 @@
   <div class="cover" id="cover">
     <span class="cover-badge">Видео-признание • 2026</span>
     <h1>Для Карины ❤️</h1>
-    <p>Нажми на кнопку, чтобы включить звук и запустить видео с нужного момента песни.</p>
+    <p>Нажми ▶, чтобы включить видео. Если текст чуть не попадает в музыку — нажми «Настроить тайминги».</p>
     <button class="play-cover-btn" id="startVideoBtn" onclick="startVideo()">▶</button>
-    <div class="cover-hint">Старт с «твой выстрел…» • на 0:58 — главное признание</div>
+    <div class="cover-hint" id="coverHint">Старт с 0:38</div>
+    <button class="settings-toggle" onclick="openSyncPanel()">⚙️ Настроить тайминги под мой MP3</button>
+  </div>
 
-    <div class="sync-box">
-      <span>Старт звука:</span>
-      <button onclick="adjustStart(-1)">-1с</button>
-      <strong id="startLabel">0:38</strong>
-      <button onclick="adjustStart(1)">+1с</button>
+  <!-- Панель настройки таймингов -->
+  <div class="sync-panel" id="syncPanel">
+    <h3>⚙️ Настройка таймингов</h3>
+    <div class="desc">
+      Включи песню, дождись нужных фраз и нажми «📍 Поставить» на нужной фразе. Видео само подстроится.
+    </div>
+
+    <div class="time-display" id="syncTimeDisplay">0:00.0</div>
+
+    <div class="sync-audio-row">
+      <button id="syncPlayBtn" class="primary" onclick="syncTogglePlay()">▶ Играть песню</button>
+      <button onclick="syncNudge(-1)">-1с</button>
+      <button onclick="syncNudge(-0.2)">-0.2с</button>
+      <button onclick="syncNudge(0.2)">+0.2с</button>
+      <button onclick="syncNudge(1)">+1с</button>
+    </div>
+
+    <div class="cue-card">
+      <div class="cue-title">1. Старт видео («твой выстрел / карамель»)</div>
+      <div class="cue-controls">
+        <button class="set-btn" onclick="setCue('start')">📍 Поставить сейчас</button>
+        <span class="cue-val" id="cueStartVal">0:38.0</span>
+      </div>
+    </div>
+
+    <div class="cue-card">
+      <div class="cue-title">2. Фраза «Детка, детка, детка, уоу-эй»</div>
+      <div class="cue-controls">
+        <button class="set-btn" onclick="setCue('dedka')">📍 Поставить сейчас</button>
+        <span class="cue-val" id="cueDedkaVal">0:58.0</span>
+      </div>
+    </div>
+
+    <div class="cue-card">
+      <div class="cue-title">3. Фраза «Я хочу, чтоб ты была моей ❤️»</div>
+      <div class="cue-controls">
+        <button class="set-btn" onclick="setCue('moyey')">📍 Поставить сейчас</button>
+        <span class="cue-val" id="cueMoyeyVal">1:02.0</span>
+      </div>
+    </div>
+
+    <div class="sync-actions">
+      <button class="cancel" onclick="closeSyncPanel()">Отмена</button>
+      <button class="apply" onclick="applySync()">✅ Сохранить и запустить</button>
     </div>
   </div>
 
@@ -539,136 +694,30 @@
   </div>
 </div>
 
-<audio id="audio" src="kak-delishki.mp3" preload="auto"></audio>
+<audio id="audio" src="kak-delishki.mp3?v=3" preload="auto"></audio>
 
 <script>
   // ============================================================
-  // СТАРТ ЗВУКА: 0:38 — с «твой выстрел... Детка, ты карамель»
-  // На 0:58 — «Детка, детка, детка, уоу-эй»
-  // На 1:02 — «Я хочу, чтоб ты была моей ❤️»
+  // СОХРАНЁННЫЕ МЕТКИ (настраиваются под конкретный MP3)
   // ============================================================
-  let startSec = Number(localStorage.getItem('karina_start_38'));
-  if (!startSec || isNaN(startSec)) startSec = 38;
+  const DEFAULT_CUES = { start: 38.0, dedka: 58.0, moyey: 62.0 };
 
-  // Сцены синхронизированы по АБСОЛЮТНОМУ времени песни (в секундах)
-  const scenes = [
-    {
-      time: 38.0,
-      end: 43.2,
-      tag: "🎯 ТВОЙ ВЫСТРЕЛ",
-      title: "«Я приму твой выстрел,<br>не могу терпеть уже»",
-      sub: "Целься в сердце, чтобы оно перестало жечь…",
-      stickers: ["🎯", "🔥", "💘"],
-      caption: "«Я приму твой выстрел, не могу терпеть уже (Эй) / Целься в сердце, чтобы оно перестало жечь»"
-    },
-    {
-      time: 43.2,
-      end: 47.5,
-      tag: "🍬 КАРАМЕЛЬ",
-      title: "«Детка, ты<br>карамель-карамель»",
-      sub: "Опутало только чарами-чарами…",
-      stickers: ["🍬", "✨", "💜"],
-      caption: "«Детка, ты карамель-карамель / Опутало только чарами-чарами»"
-    },
-    {
-      time: 47.5,
-      end: 51.5,
-      tag: "🎶 ДУША КРИЧИТ",
-      title: "«Душа кричит, будто<br>флейта свирелями»",
-      sub: "Губы твои стали алыми-алыми…",
-      stickers: ["🎶", "🌹", "💋"],
-      caption: "«Душа кричит, будто флейта свирелями / Губы твои стали алыми-алыми»"
-    },
-    {
-      time: 51.5,
-      end: 55.2,
-      tag: "🥂 ДО ТАЛОГО",
-      title: "«Выпью тебя я<br>до талого, мало мне»",
-      sub: "Медленный стал, пока мы с бокалами…",
-      stickers: ["🥂", "🔥", "💫"],
-      caption: "«Выпью тебя я до талого, мало мне / Медленный стал пока мы с бокалами»"
-    },
-    {
-      time: 55.2,
-      end: 58.0,
-      tag: "💧 САМЫЕ-САМЫЕ",
-      title: "«Ловим те капли,<br>что самыми-самыми»",
-      sub: "Станут для нас и залечат все раны нам…",
-      stickers: ["💧", "💖", "✨"],
-      caption: "«Ловим те капли, что самыми-самыми / Станут для нас и залечат все раны нам»"
-    },
-    {
-      time: 58.0,
-      end: 61.2,
-      tag: "🔥 0:58 • ГЛАВНЫЙ МОМЕНТ",
-      quote: "«Детка, детка, детка,<br>уоу-эй...»",
-      sub: "Сейчас будет самое важное…",
-      stickers: ["🔥", "💫", "💘"],
-      caption: "«Детка, детка, детка, уоу-эй...»",
-      flash: true,
-      hearts: 18
-    },
-    {
-      time: 61.2,
-      end: 65.5,
-      tag: "❤️ ПРИЗНАНИЕ",
-      huge: "Я ХОЧУ, ЧТОБ<br>ТЫ БЫЛА МОЕЙ ❤️",
-      sub: "Карина, это только для тебя.",
-      stickers: ["💘", "🌹", "💍"],
-      caption: "«Я хочу, чтоб ты была моей ❤️»",
-      flash: true,
-      hearts: 36
-    },
-    {
-      time: 65.5,
-      end: 69.5,
-      tag: "✨ О НАС",
-      title: "«Пока летает,<br>тает ночи тень»",
-      sub: "Она — удача, я бегу за ней…",
-      stickers: ["🌙", "✨", "💫"],
-      caption: "«Пока летает, тает ночи тень / Она — удача, я бегу за ней»"
-    },
-    {
-      time: 69.5,
-      end: 74.0,
-      tag: "🎰 JACKPOT",
-      title: "«Ты мой джекпот,<br>я кричу: БИНГО!»",
-      sub: "Как делишки, детка, где твоя улыбка?",
-      stickers: ["🎰", "💘", "🔥"],
-      caption: "«Как делишки, детка, где твоя улыбка? Ты мой джекпот, я кричу: Бинго!»",
-      hearts: 12
-    },
-    {
-      time: 74.0,
-      end: 78.0,
-      tag: "🫀 ПОЛОВИНКА",
-      title: "«Заполонила меня<br>моя половинка»",
-      sub: "Ты — моя половинка, Карина 💖",
-      stickers: ["🫀", "💖", "💫"],
-      caption: "«Заполонила меня моя половинка»"
-    },
-    {
-      time: 78.0,
-      end: 83.0,
-      tag: "📞 АЛЛО?",
-      quote: "«Как делишки у моей<br>малышки, алло?»",
-      sub: "У моей малышки — у тебя — всё будет отлично, потому что я рядом ❤️",
-      stickers: ["📞", "💖", "✨"],
-      caption: "«Как делишки у моей малышки, алло?»"
-    },
-    {
-      time: 83.0,
-      end: 92.0,
-      tag: "💍 ФИНАЛ",
-      name: "КАРИНА",
-      huge: "БУДЬ МОЕЙ<br>НАВСЕГДА ❤️",
-      sub: "Я тебя очень сильно люблю.",
-      stickers: ["❤️", "💍", "✨", "💌"],
-      caption: "Карина, будь моей навсегда ❤️",
-      flash: true,
-      hearts: 42
-    }
-  ];
+  function loadCues() {
+    try {
+      const raw = localStorage.getItem('karina_cues_v3');
+      if (raw) {
+        const obj = JSON.parse(raw);
+        if (typeof obj.start === 'number' && typeof obj.dedka === 'number' && typeof obj.moyey === 'number') {
+          return obj;
+        }
+      }
+    } catch (e) {}
+    return { ...DEFAULT_CUES };
+  }
+
+  let cues = loadCues();
+  let draftCues = { ...cues };
+  let scenes = [];
 
   const audio = document.getElementById('audio');
   const cover = document.getElementById('cover');
@@ -677,58 +726,200 @@
   const captionPill = document.getElementById('captionPill');
   const videoTimer = document.getElementById('videoTimer');
   const discBox = document.getElementById('discBox');
-  const startLabel = document.getElementById('startLabel');
   const storyBars = document.getElementById('storyBars');
   const scenesWrap = document.getElementById('scenesWrap');
+  const coverHint = document.getElementById('coverHint');
+
+  const syncPanel = document.getElementById('syncPanel');
+  const syncTimeDisplay = document.getElementById('syncTimeDisplay');
+  const syncPlayBtn = document.getElementById('syncPlayBtn');
+  const cueStartVal = document.getElementById('cueStartVal');
+  const cueDedkaVal = document.getElementById('cueDedkaVal');
+  const cueMoyeyVal = document.getElementById('cueMoyeyVal');
 
   let currentScene = -1;
   let lastCaption = "";
   let playing = false;
   let rafId = null;
+  let syncRafId = null;
+  let syncMode = false;
 
-  function fmt(sec) {
-    if (!isFinite(sec) || sec < 0) return '0:00';
+  function fmt(sec, withTenths = false) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
     const m = Math.floor(sec / 60);
     const s = Math.floor(sec % 60);
-    return m + ':' + String(s).padStart(2, '0');
+    const t = Math.floor((sec % 1) * 10);
+    return withTenths
+      ? `${m}:${String(s).padStart(2, '0')}.${t}`
+      : `${m}:${String(s).padStart(2, '0')}`;
   }
 
-  function updateStartLabel() {
-    startLabel.textContent = fmt(startSec);
+  // Пересчёт сцен по меткам A (start), B (dedka), C (moyey)
+  function buildScenes() {
+    const A = cues.start;
+    const B = Math.max(A + 4, cues.dedka);
+    const C = Math.max(B + 1.5, cues.moyey);
+
+    // 5 сцен между A и B ("твой выстрел" ... "капли")
+    const spanAB = B - A;
+    const stepAB = spanAB / 5;
+
+    const s0 = A;
+    const s1 = A + stepAB;
+    const s2 = A + stepAB * 2;
+    const s3 = A + stepAB * 3;
+    const s4 = A + stepAB * 4;
+    const s5 = B; // Детка, детка, детка
+    const s6 = C; // Я хочу, чтоб ты была моей
+    const s7 = C + 4.2;
+    const s8 = C + 8.2;
+    const s9 = C + 12.2;
+    const s10 = C + 16.2;
+    const s11 = C + 22.0; // Финал
+
+    const finalEnd = s11 + 9.0;
+
+    scenes = [
+      {
+        time: s0, end: s1,
+        tag: "🎯 ТВОЙ ВЫСТРЕЛ",
+        title: "«Я приму твой выстрел,<br>не могу терпеть уже»",
+        sub: "Целься в сердце, чтобы оно перестало жечь…",
+        stickers: ["🎯", "🔥", "💘"],
+        caption: "«Я приму твой выстрел, не могу терпеть уже (Эй) / Целься в сердце, чтобы оно перестало жечь»"
+      },
+      {
+        time: s1, end: s2,
+        tag: "🍬 КАРАМЕЛЬ",
+        title: "«Детка, ты<br>карамель-карамель»",
+        sub: "Опутало только чарами-чарами…",
+        stickers: ["🍬", "✨", "💜"],
+        caption: "«Детка, ты карамель-карамель / Опутало только чарами-чарами»"
+      },
+      {
+        time: s2, end: s3,
+        tag: "🎶 ДУША КРИЧИТ",
+        title: "«Душа кричит, будто<br>флейта свирелями»",
+        sub: "Губы твои стали алыми-алыми…",
+        stickers: ["🎶", "🌹", "💋"],
+        caption: "«Душа кричит, будто флейта свирелями / Губы твои стали алыми-алыми»"
+      },
+      {
+        time: s3, end: s4,
+        tag: "🥂 ДО ТАЛОГО",
+        title: "«Выпью тебя я<br>до талого, мало мне»",
+        sub: "Медленный стал, пока мы с бокалами…",
+        stickers: ["🥂", "🔥", "💫"],
+        caption: "«Выпью тебя я до талого, мало мне / Медленный стал пока мы с бокалами»"
+      },
+      {
+        time: s4, end: s5,
+        tag: "💧 САМЫЕ-САМЫЕ",
+        title: "«Ловим те капли,<br>что самыми-самыми»",
+        sub: "Станут для нас и залечат все раны нам…",
+        stickers: ["💧", "💖", "✨"],
+        caption: "«Ловим те капли, что самыми-самыми / Станут для нас и залечат все раны нам»"
+      },
+      {
+        time: s5, end: s6,
+        tag: "🔥 ДЕТКА, ДЕТКА, ДЕТКА",
+        quote: "«Детка, детка, детка,<br>уоу-эй...»",
+        sub: "Сейчас будет самое важное…",
+        stickers: ["🔥", "💫", "💘"],
+        caption: "«Детка, детка, детка, уоу-эй...»",
+        flash: true,
+        hearts: 18
+      },
+      {
+        time: s6, end: s7,
+        tag: "❤️ ПРИЗНАНИЕ",
+        huge: "Я ХОЧУ, ЧТОБ<br>ТЫ БЫЛА МОЕЙ ❤️",
+        sub: "Карина, это только для тебя.",
+        stickers: ["💘", "🌹", "💍"],
+        caption: "«Я хочу, чтоб ты была моей ❤️»",
+        flash: true,
+        hearts: 36
+      },
+      {
+        time: s7, end: s8,
+        tag: "✨ О НАС",
+        title: "«Пока летает,<br>тает ночи тень»",
+        sub: "Она — удача, я бегу за ней…",
+        stickers: ["🌙", "✨", "💫"],
+        caption: "«Пока летает, тает ночи тень / Она — удача, я бегу за ней»"
+      },
+      {
+        time: s8, end: s9,
+        tag: "🎰 JACKPOT",
+        title: "«Ты мой джекпот,<br>я кричу: БИНГО!»",
+        sub: "Как делишки, детка, где твоя улыбка?",
+        stickers: ["🎰", "💘", "🔥"],
+        caption: "«Как делишки, детка, где твоя улыбка? Ты мой джекпот, я кричу: Бинго!»",
+        hearts: 12
+      },
+      {
+        time: s9, end: s10,
+        tag: "🫀 ПОЛОВИНКА",
+        title: "«Заполонила меня<br>моя половинка»",
+        sub: "Ты — моя половинка, Карина 💖",
+        stickers: ["🫀", "💖", "💫"],
+        caption: "«Заполонила меня моя половинка»"
+      },
+      {
+        time: s10, end: s11,
+        tag: "📞 АЛЛО?",
+        quote: "«Как делишки у моей<br>малышки, алло?»",
+        sub: "У моей малышки — у тебя — всё будет отлично, потому что я рядом ❤️",
+        stickers: ["📞", "💖", "✨"],
+        caption: "«Как делишки у моей малышки, алло?»"
+      },
+      {
+        time: s11, end: finalEnd,
+        tag: "💍 ФИНАЛ",
+        name: "КАРИНА",
+        huge: "БУДЬ МОЕЙ<br>НАВСЕГДА ❤️",
+        sub: "Я тебя очень сильно люблю.",
+        stickers: ["❤️", "💍", "✨", "💌"],
+        caption: "Карина, будь моей навсегда ❤️",
+        flash: true,
+        hearts: 42
+      }
+    ];
+
+    renderScenesDOM();
+    coverHint.textContent = 'Старт с ' + fmt(cues.start, true);
   }
-  updateStartLabel();
 
-  function adjustStart(delta) {
-    startSec = Math.max(0, startSec + delta);
-    localStorage.setItem('karina_start_38', startSec);
-    updateStartLabel();
+  function renderScenesDOM() {
+    scenesWrap.innerHTML = '';
+    storyBars.innerHTML = '';
+
+    scenes.forEach((sc, idx) => {
+      const el = document.createElement('div');
+      el.className = 'scene';
+      el.dataset.scene = idx;
+
+      let inner = '';
+      if (sc.tag) inner += `<span class="pill-tag">${sc.tag}</span>`;
+      if (sc.name) inner += `<div class="name-glow">${sc.name}</div>`;
+      if (sc.quote) inner += `<div class="scene-quote">${sc.quote}</div>`;
+      if (sc.title) inner += `<div class="scene-title">${sc.title}</div>`;
+      if (sc.huge) inner += `<div class="scene-title huge">${sc.huge}</div>`;
+      if (sc.sub) inner += `<div class="scene-sub">${sc.sub}</div>`;
+      if (sc.stickers) {
+        inner += `<div class="sticker-row">${sc.stickers.map(s => `<div class="big-sticker">${s}</div>`).join('')}</div>`;
+      }
+      el.innerHTML = inner;
+      scenesWrap.appendChild(el);
+
+      const seg = document.createElement('div');
+      seg.className = 'story-seg';
+      seg.innerHTML = `<div class="story-seg-fill" id="segFill-${idx}"></div>`;
+      storyBars.appendChild(seg);
+    });
+
+    currentScene = -1;
   }
-
-  // Генерируем сцены в DOM
-  scenes.forEach((sc, idx) => {
-    const el = document.createElement('div');
-    el.className = 'scene';
-    el.dataset.scene = idx;
-
-    let inner = '';
-    if (sc.tag) inner += `<span class="pill-tag">${sc.tag}</span>`;
-    if (sc.name) inner += `<div class="name-glow">${sc.name}</div>`;
-    if (sc.quote) inner += `<div class="scene-quote">${sc.quote}</div>`;
-    if (sc.title) inner += `<div class="scene-title">${sc.title}</div>`;
-    if (sc.huge) inner += `<div class="scene-title huge">${sc.huge}</div>`;
-    if (sc.sub) inner += `<div class="scene-sub">${sc.sub}</div>`;
-    if (sc.stickers) {
-      inner += `<div class="sticker-row">${sc.stickers.map(s => `<div class="big-sticker">${s}</div>`).join('')}</div>`;
-    }
-    el.innerHTML = inner;
-    scenesWrap.appendChild(el);
-
-    // Полоска прогресса
-    const seg = document.createElement('div');
-    seg.className = 'story-seg';
-    seg.innerHTML = `<div class="story-seg-fill" id="segFill-${idx}"></div>`;
-    storyBars.appendChild(seg);
-  });
 
   function triggerFlash() {
     flash.classList.remove('go');
@@ -765,19 +956,17 @@
   }
 
   function updateUI(songTime) {
-    let sceneIdx = -1;
+    let sceneIdx = 0;
     for (let i = 0; i < scenes.length; i++) {
       if (songTime >= scenes[i].time) sceneIdx = i;
     }
-    if (sceneIdx < 0) sceneIdx = 0;
 
-    // Прогресс полосок
     scenes.forEach((sc, i) => {
       const fill = document.getElementById('segFill-' + i);
       if (!fill) return;
       if (songTime >= sc.end) fill.style.width = '100%';
       else if (songTime >= sc.time) {
-        const p = (songTime - sc.time) / (sc.end - sc.time);
+        const p = (songTime - sc.time) / Math.max(0.01, sc.end - sc.time);
         fill.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
       } else {
         fill.style.width = '0%';
@@ -796,7 +985,7 @@
   function loop() {
     if (!playing) return;
     const t = audio.currentTime;
-    if (t >= startSec) updateUI(t);
+    if (t >= cues.start) updateUI(t);
     rafId = requestAnimationFrame(loop);
   }
 
@@ -804,15 +993,17 @@
     cover.classList.add('hidden');
     endOverlay.classList.remove('show');
 
-    const beginPlayback = () => {
-      try { audio.currentTime = startSec; } catch (e) {}
+    const go = () => {
+      try {
+        audio.currentTime = cues.start;
+      } catch (e) {}
       audio.play().then(() => {
         playing = true;
         discBox.classList.add('spinning');
         currentScene = -1;
         lastCaption = "";
         cancelAnimationFrame(rafId);
-        updateUI(startSec);
+        updateUI(cues.start);
         loop();
       }).catch(() => {
         cover.classList.remove('hidden');
@@ -820,10 +1011,9 @@
     };
 
     if (audio.readyState >= 1) {
-      beginPlayback();
+      go();
     } else {
-      audio.addEventListener('loadedmetadata', beginPlayback, { once: true });
-      setTimeout(beginPlayback, 600);
+      audio.addEventListener('loadedmetadata', go, { once: true });
     }
   }
 
@@ -846,6 +1036,7 @@
     if (e.target.closest('button')) return;
     if (!cover.classList.contains('hidden')) return;
     if (endOverlay.classList.contains('show')) return;
+    if (syncPanel.classList.contains('open')) return;
 
     if (audio.paused) {
       audio.play();
@@ -862,6 +1053,96 @@
 
   audio.addEventListener('ended', finishVideo);
 
+  // ============================================================
+  // ПАНЕЛЬ НАСТРОЙКИ ТАЙМИНГОВ
+  // ============================================================
+  function openSyncPanel() {
+    syncMode = true;
+    draftCues = { ...cues };
+    updateCueLabels();
+    syncPanel.classList.add('open');
+    cover.classList.remove('hidden');
+    playing = false;
+    cancelAnimationFrame(rafId);
+    audio.pause();
+    syncPlayBtn.textContent = '▶ Играть песню';
+    syncLoop();
+  }
+
+  function closeSyncPanel() {
+    syncMode = false;
+    syncPanel.classList.remove('open');
+    cancelAnimationFrame(syncRafId);
+    audio.pause();
+    syncPlayBtn.textContent = '▶ Играть песню';
+  }
+
+  function applySync() {
+    cues = { ...draftCues };
+    localStorage.setItem('karina_cues_v3', JSON.stringify(cues));
+    buildScenes();
+    syncMode = false;
+    syncPanel.classList.remove('open');
+    cancelAnimationFrame(syncRafId);
+    startVideo();
+  }
+
+  function syncTogglePlay() {
+    if (audio.paused) {
+      audio.play();
+      syncPlayBtn.textContent = '❚❚ Пауза';
+    } else {
+      audio.pause();
+      syncPlayBtn.textContent = '▶ Играть песню';
+    }
+  }
+
+  function syncNudge(delta) {
+    audio.pause();
+    syncPlayBtn.textContent = '▶ Играть песню';
+    audio.currentTime = Math.max(0, Math.min(audio.duration || 9999, audio.currentTime + delta));
+    updateSyncTime();
+  }
+
+  function setCue(key) {
+    draftCues[key] = Number(audio.currentTime.toFixed(2));
+    // Автокоррекция порядка
+    if (key === 'start' && draftCues.start >= draftCues.dedka) {
+      draftCues.dedka = draftCues.start + 10;
+      draftCues.moyey = draftCues.start + 14;
+    }
+    if (key === 'dedka') {
+      if (draftCues.dedka < draftCues.start + 4) draftCues.start = Math.max(0, draftCues.dedka - 10);
+      if (draftCues.dedka >= draftCues.moyey) draftCues.moyey = draftCues.dedka + 3;
+    }
+    if (key === 'moyey') {
+      if (draftCues.moyey < draftCues.dedka + 1.2) draftCues.dedka = Math.max(0, draftCues.moyey - 3);
+      if (draftCues.dedka < draftCues.start + 4) draftCues.start = Math.max(0, draftCues.dedka - 10);
+    }
+    updateCueLabels();
+  }
+
+  function updateCueLabels() {
+    cueStartVal.textContent = fmt(draftCues.start, true);
+    cueDedkaVal.textContent = fmt(draftCues.dedka, true);
+    cueMoyeyVal.textContent = fmt(draftCues.moyey, true);
+  }
+
+  function updateSyncTime() {
+    syncTimeDisplay.textContent = fmt(audio.currentTime, true);
+  }
+
+  function syncLoop() {
+    if (!syncMode) return;
+    updateSyncTime();
+    syncRafId = requestAnimationFrame(syncLoop);
+  }
+
+  audio.addEventListener('timeupdate', () => {
+    if (syncMode) updateSyncTime();
+  });
+
+  // Лайки и стикеры
   let likes = 1;
   const likeCount = document.getElementById('likeCount');
   function likeBurst(ev) {
@@ -889,6 +1170,9 @@
     document.body.appendChild(el);
     setTimeout(() => el.remove(), 1600);
   }
+
+  // Инициализация
+  buildScenes();
 </script>
 </body>
-  </html>
+</html>
