@@ -10,15 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --asphalt: #07090c;
-    --carbon: #11151c;
-    --carbon-2: #181e28;
-    --red: #ff2a3c;
+    --asphalt: #06080b;
+    --carbon: #10141b;
+    --carbon-2: #171d27;
+    --red: #ff2238;
     --amber: #ffb703;
     --cyan: #00e5ff;
     --white: #f4f7fb;
     --muted: #9aa7b8;
-    --border: rgba(255,255,255,0.12);
+    --border: rgba(255,255,255,0.13);
   }
 
   * {
@@ -33,7 +33,7 @@
     width: 100%;
     height: 100%;
     height: 100dvh;
-    background: #040507;
+    background: #030406;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
     color: var(--white);
     overflow: hidden;
@@ -44,17 +44,16 @@
     justify-content: center;
   }
 
-  /* Корпус экрана */
   .app-shell {
     position: relative;
     z-index: 2;
     width: min(100vw, 430px);
     height: 100dvh;
-    max-height: 880px;
-    background: #0a0d12;
+    max-height: 890px;
+    background: #090c11;
     border-radius: 30px;
     overflow: hidden;
-    box-shadow: 0 30px 90px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.08) inset;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.92), 0 0 0 1px rgba(255,255,255,0.08) inset;
     display: flex;
     flex-direction: column;
     transform: translateZ(0);
@@ -69,188 +68,187 @@
     }
   }
 
-  /* Фон: ночное небо, город, дорога */
+  /* ==== Ночной фон: небо, луна, город, девушка на фоне, дорога ==== */
   .night-scene {
     position: absolute;
     inset: 0;
     z-index: 1;
     overflow: hidden;
-    background: linear-gradient(180deg, #090d16 0%, #151026 38%, #241322 62%, #0b0c10 100%);
+    background: linear-gradient(180deg, #05070e 0%, #0f0d20 32%, #22111f 58%, #0a0c10 100%);
+  }
+
+  .moon {
+    position: absolute;
+    top: 54px;
+    right: 34px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff8dc, #ffd166 70%, rgba(255,183,3,0.2) 100%);
+    box-shadow: 0 0 34px rgba(255,183,3,0.55);
+    opacity: 0.85;
   }
 
   .stars {
     position: absolute;
-    inset: 0 0 45% 0;
+    inset: 0 0 48% 0;
     background-image:
-      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8), transparent),
-      radial-gradient(1px 1px at 70% 18%, rgba(255,255,255,0.65), transparent),
-      radial-gradient(1.5px 1.5px at 45% 50%, rgba(255,183,3,0.6), transparent),
-      radial-gradient(1px 1px at 85% 40%, rgba(255,255,255,0.7), transparent),
-      radial-gradient(1px 1px at 12% 65%, rgba(0,229,255,0.6), transparent);
-    opacity: 0.75;
+      radial-gradient(1px 1px at 12% 22%, #fff, transparent),
+      radial-gradient(1px 1px at 32% 38%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1.5px 1.5px at 54% 15%, #ffd166, transparent),
+      radial-gradient(1px 1px at 74% 30%, #fff, transparent),
+      radial-gradient(1px 1px at 88% 46%, rgba(0,229,255,0.8), transparent),
+      radial-gradient(1px 1px at 44% 54%, rgba(255,255,255,0.6), transparent);
+    opacity: 0.8;
   }
 
-  .sunset-glow {
+  .neon-sunset {
     position: absolute;
-    left: -20%;
-    right: -20%;
-    top: 26%;
-    height: 220px;
-    background: radial-gradient(ellipse at center, rgba(255,42,60,0.34) 0%, rgba(255,183,3,0.18) 42%, transparent 72%);
+    left: -15%;
+    right: -15%;
+    top: 22%;
+    height: 210px;
+    background: radial-gradient(ellipse at center, rgba(255,34,56,0.35) 0%, rgba(255,183,3,0.16) 45%, transparent 72%);
     pointer-events: none;
   }
 
-  /* Силуэт города на фоне */
-  .skyline {
+  /* Дальний город (двигается при движении) */
+  .skyline-track {
     position: absolute;
     left: 0;
-    right: 0;
-    bottom: 34%;
-    height: 120px;
+    bottom: 36%;
+    width: 200%;
+    height: 112px;
+    display: flex;
+    align-items: flex-end;
+    opacity: 0.8;
+    will-change: transform;
+    animation: skylineMove 14s linear infinite;
+  }
+  .app-shell:not(.playing) .skyline-track,
+  .app-shell:not(.playing) .road-dashes,
+  .app-shell:not(.playing) .road-lights,
+  .app-shell:not(.playing) .speed-lines {
+    animation-play-state: paused;
+  }
+
+  @keyframes skylineMove {
+    from { transform: translate3d(0,0,0); }
+    to   { transform: translate3d(-50%,0,0); }
+  }
+
+  .skyline-group {
+    width: 50%;
+    height: 100%;
     display: flex;
     align-items: flex-end;
     justify-content: space-around;
-    opacity: 0.72;
-    pointer-events: none;
   }
+
   .bldg {
-    width: 14%;
-    background: #0d1018;
+    background: #0b0e16;
     border-top: 2px solid rgba(255,183,3,0.35);
     position: relative;
   }
   .bldg::after {
     content: "";
     position: absolute;
-    inset: 8px 3px;
+    inset: 7px 3px;
     background-image: radial-gradient(rgba(255,183,3,0.75) 1px, transparent 1px);
-    background-size: 7px 9px;
-    opacity: 0.5;
+    background-size: 6px 8px;
+    opacity: 0.45;
   }
-  .bldg:nth-child(1) { height: 56px; }
-  .bldg:nth-child(2) { height: 88px; }
-  .bldg:nth-child(3) { height: 68px; }
-  .bldg:nth-child(4) { height: 104px; }
-  .bldg:nth-child(5) { height: 62px; }
-  .bldg:nth-child(6) { height: 78px; }
+  .bldg:nth-child(1) { width: 16%; height: 52px; }
+  .bldg:nth-child(2) { width: 14%; height: 86px; }
+  .bldg:nth-child(3) { width: 18%; height: 64px; }
+  .bldg:nth-child(4) { width: 15%; height: 102px; }
+  .bldg:nth-child(5) { width: 17%; height: 72px; }
 
-  /* Девушка на фоне (силуэт) */
+  /* Девушка на фоне (Карина) — неоновый силуэт */
   .bg-girl {
     position: absolute;
-    right: 14px;
-    top: 74px;
-    width: 120px;
-    height: 210px;
-    opacity: 0.42;
+    right: 10px;
+    bottom: 34%;
+    width: 138px;
+    height: 232px;
+    z-index: 3;
     pointer-events: none;
-    z-index: 2;
+    filter: drop-shadow(0 0 14px rgba(255,34,56,0.45));
   }
 
-  .karina-watermark {
+  .girl-name-neon {
     position: absolute;
-    left: 14px;
-    top: 104px;
-    z-index: 2;
-    pointer-events: none;
+    right: 18px;
+    bottom: calc(34% + 224px);
+    z-index: 4;
     font-family: 'Russo One', sans-serif;
-    font-size: 11px;
-    letter-spacing: 2px;
-    color: rgba(255,183,3,0.55);
-    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 3px;
+    color: #ffd1d6;
+    text-shadow: 0 0 10px #ff2238, 0 0 22px rgba(255,34,56,0.8), 0 0 34px rgba(0,229,255,0.5);
+    opacity: 0.92;
+    pointer-events: none;
   }
 
   /* Дорога */
   .road {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    height: 34%;
-    background: linear-gradient(180deg, #171b22 0%, #0c0e13 100%);
-    border-top: 2px solid rgba(255,255,255,0.14);
+    height: 36%;
+    background: linear-gradient(180deg, #171b23 0%, #0b0d12 100%);
+    border-top: 2px solid rgba(255,255,255,0.15);
     overflow: hidden;
   }
 
   .road-curb {
     position: absolute;
     top: 0; left: 0; right: 0;
-    height: 6px;
-    background: repeating-linear-gradient(90deg, var(--red) 0 18px, #ffffff 18px 36px);
+    height: 5px;
+    background: repeating-linear-gradient(90deg, var(--red) 0 16px, #f8fafc 16px 32px);
     opacity: 0.75;
   }
 
   .road-dashes {
     position: absolute;
-    top: 46%;
+    top: 48%;
     left: -100%;
     width: 300%;
     height: 8px;
-    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 38px, transparent 38px 80px);
-    animation: roadMove 0.55s linear infinite;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 42px, transparent 42px 88px);
+    animation: roadMove 0.5s linear infinite;
     will-change: transform;
-  }
-
-  .app-shell.playing .road-dashes {
-    animation-play-state: running;
-  }
-  .app-shell:not(.playing) .road-dashes {
-    animation-play-state: paused;
   }
 
   @keyframes roadMove {
-    from { transform: translate3d(0, 0, 0); }
-    to   { transform: translate3d(-80px, 0, 0); }
+    from { transform: translate3d(0,0,0); }
+    to   { transform: translate3d(-88px,0,0); }
   }
 
-  /* Фонари, пролетающие назад */
   .road-lights {
     position: absolute;
-    top: 10px;
-    left: 0;
-    right: 0;
-    height: 22px;
-    background: repeating-linear-gradient(90deg, rgba(255,183,3,0.55) 0 14px, transparent 14px 120px);
-    filter: blur(0.5px);
-    animation: roadMove 0.9s linear infinite;
-  }
-  .app-shell:not(.playing) .road-lights { animation-play-state: paused; }
-
-  /* ВАЗ 2110 */
-  .car-wrap {
-    position: absolute;
-    left: 50%;
-    bottom: 22.5%;
-    width: 280px;
-    height: 112px;
-    transform: translateX(-50%);
-    z-index: 8;
-    pointer-events: none;
-  }
-
-  .car-underglow {
-    position: absolute;
-    bottom: -8px;
-    left: 16px;
-    right: 16px;
-    height: 26px;
-    border-radius: 50%;
-    background: radial-gradient(ellipse at center, rgba(0,229,255,0.75) 0%, rgba(255,42,60,0.45) 52%, transparent 75%);
-    opacity: 0.75;
-    filter: blur(3px);
-  }
-
-  .car-body {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    animation: carIdle 1.9s ease-in-out infinite alternate;
+    top: 12px;
+    left: -100%;
+    width: 300%;
+    height: 18px;
+    background: repeating-linear-gradient(90deg, rgba(255,183,3,0.65) 0 12px, transparent 12px 130px);
+    animation: roadMove 0.95s linear infinite;
     will-change: transform;
   }
 
-  @keyframes carIdle {
-    0% { transform: translateY(0) rotate(-0.4deg); }
-    100% { transform: translateY(-2.5px) rotate(0.4deg); }
+  .speed-lines {
+    position: absolute;
+    inset: 38% 0 36% 0;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,0.05) 0 1px, transparent 1px 22px);
+    animation: speedShift 0.35s linear infinite;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+  @keyframes speedShift {
+    from { transform: translate3d(0,0,0); }
+    to   { transform: translate3d(-40px,0,0); }
   }
 
-  /* Стрелка спидометра/трасса */
+  /* ==== Верхняя панель ==== */
   .dash-header {
     position: relative;
     z-index: 30;
@@ -312,29 +310,24 @@
     box-shadow: 0 0 14px rgba(0,229,255,0.2);
   }
 
-  /* Основная область: текст песни поверх сцены */
+  /* ==== Зона текста песни ==== */
   .lyrics-zone {
     position: relative;
-    z-index: 20;
+    z-index: 22;
     flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    padding: 12px 16px 0;
-    margin-top: 34px;
+    padding: 10px 16px 0;
+    margin-top: 12px;
     pointer-events: none;
   }
 
   .lyric-stage {
     width: 100%;
-    max-width: 340px;
-    min-height: 170px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
+    max-width: 346px;
+    height: 158px;
     position: relative;
   }
 
@@ -343,14 +336,14 @@
     top: 0;
     left: 0;
     right: 0;
-    padding: 14px 16px;
+    padding: 13px 15px;
     border-radius: 18px;
-    background: linear-gradient(145deg, rgba(13,17,24,0.88), rgba(24,20,34,0.86));
+    background: linear-gradient(145deg, rgba(13,17,24,0.9), rgba(24,20,34,0.88));
     border: 1px solid rgba(255,255,255,0.18);
-    box-shadow: 0 14px 34px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,42,60,0.14) inset;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.68), 0 0 0 1px rgba(255,34,56,0.14) inset;
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.95);
-    transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    transform: translate3d(0, 12px, 0) scale(0.95);
+    transition: opacity 0.24s ease, transform 0.26s cubic-bezier(0.22,1,0.36,1);
     will-change: transform, opacity;
   }
 
@@ -371,52 +364,94 @@
     border: 1px solid rgba(255,183,3,0.4);
     padding: 3px 9px;
     border-radius: 999px;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
 
   .lyric-text {
     font-family: 'Russo One', 'Inter', sans-serif;
-    font-size: clamp(19px, 5.2vw, 25px);
+    font-size: clamp(17px, 4.9vw, 23px);
     font-weight: 700;
-    line-height: 1.22;
+    line-height: 1.18;
     color: #fff;
     text-transform: uppercase;
-    text-shadow: 0 3px 14px rgba(0,0,0,0.75);
+    text-shadow: 0 3px 14px rgba(0,0,0,0.78);
   }
 
   .lyric-card.huge .lyric-text {
     color: var(--amber);
-    font-size: clamp(22px, 6vw, 30px);
-    text-shadow: 0 0 20px rgba(255,42,60,0.85);
+    font-size: clamp(20px, 5.6vw, 27px);
+    text-shadow: 0 0 18px rgba(255,34,56,0.85);
   }
 
   .lyric-sub {
-    margin-top: 7px;
-    font-size: 12.5px;
+    margin-top: 5px;
+    font-size: 12px;
     font-weight: 700;
     color: #ffd1d6;
   }
 
   .lyric-caption {
-    margin-top: 8px;
-    padding-top: 7px;
+    margin-top: 7px;
+    padding-top: 6px;
     border-top: 1px dashed rgba(255,255,255,0.18);
-    font-size: 11.5px;
+    font-size: 11px;
     color: var(--muted);
     font-family: 'Share Tech Mono', monospace;
-    line-height: 1.3;
+    line-height: 1.28;
   }
 
-  /* Нижняя панель управления */
+  /* ==== ВАЗ 2110 ==== */
+  .car-stage {
+    position: absolute;
+    left: 50%;
+    bottom: 23.5%;
+    width: 356px;
+    height: 168px;
+    transform: translateX(-50%);
+    z-index: 15;
+    pointer-events: none;
+  }
+
+  .car-underglow {
+    position: absolute;
+    bottom: 12px;
+    left: 34px;
+    right: 34px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0,229,255,0.85) 0%, rgba(255,34,56,0.45) 55%, transparent 78%);
+    opacity: 0.8;
+    filter: blur(2px);
+  }
+  .app-shell:not(.playing) .car-underglow {
+    opacity: 0.35;
+  }
+
+  .car-svg-wrap {
+    width: 100%;
+    height: 100%;
+    animation: carBounce 1.8s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+  .app-shell:not(.playing) .car-svg-wrap {
+    animation-play-state: paused;
+  }
+
+  @keyframes carBounce {
+    0% { transform: translateY(0) rotate(-0.35deg); }
+    100% { transform: translateY(-2px) rotate(0.35deg); }
+  }
+
+  /* ==== Нижняя панель ==== */
   .deck-panel {
     position: relative;
     z-index: 30;
-    padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
-    background: linear-gradient(0deg, rgba(5,7,10,0.95) 30%, rgba(5,7,10,0.55) 80%, transparent);
+    padding: 8px 14px calc(12px + env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, rgba(5,7,10,0.96) 35%, rgba(5,7,10,0.55) 82%, transparent);
     flex-shrink: 0;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    gap: 8px;
   }
 
   .progress-row {
@@ -435,7 +470,6 @@
     border-radius: 999px;
     overflow: hidden;
     cursor: pointer;
-    position: relative;
   }
 
   .progress-fill {
@@ -443,7 +477,6 @@
     width: 0%;
     background: linear-gradient(90deg, var(--red), var(--amber), var(--cyan));
     border-radius: 999px;
-    will-change: width;
   }
 
   .controls-row {
@@ -460,7 +493,7 @@
     color: var(--white);
     font-family: 'Russo One', sans-serif;
     font-size: 12px;
-    padding: 0 12px;
+    padding: 0 11px;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -477,7 +510,7 @@
     border: none;
     font-size: 14px;
     letter-spacing: 0.8px;
-    box-shadow: 0 6px 22px rgba(255,42,60,0.45);
+    box-shadow: 0 6px 22px rgba(255,34,56,0.45);
     height: 48px;
   }
 
@@ -515,7 +548,7 @@
     text-align: center;
   }
 
-  /* Стартовая заглушка */
+  /* ==== Стартовый экран ==== */
   .start-gate {
     position: absolute;
     inset: 0;
@@ -580,11 +613,10 @@
     cursor: pointer;
     box-shadow: 0 0 44px rgba(255,183,3,0.5);
     margin-bottom: 12px;
-    transition: transform 0.16s ease;
   }
   .ignite-btn:active { transform: scale(0.92); }
 
-  /* Финальный экран */
+  /* ==== Финальный экран ==== */
   .final-gate {
     position: absolute;
     inset: 0;
@@ -599,11 +631,6 @@
   }
   .final-gate.show {
     display: flex;
-    animation: fadeIn 0.4s ease both;
-  }
-  @keyframes fadeIn {
-    from { opacity: 0; transform: scale(0.97); }
-    to   { opacity: 1; transform: scale(1); }
   }
 
   .final-gate h2 {
@@ -632,7 +659,7 @@
     cursor: pointer;
   }
 
-  /* Редактор */
+  /* ==== Редактор ==== */
   .editor-modal {
     position: absolute;
     inset: 0;
@@ -762,7 +789,7 @@
     color: #fff;
   }
   .cue-btn.red {
-    background: rgba(255,42,60,0.8);
+    background: rgba(255,34,56,0.8);
     color: #fff;
   }
   .cue-input, .cue-area {
@@ -800,7 +827,6 @@
   .ef-save { background: #16a34a; }
   .ef-dl { background: linear-gradient(135deg, var(--red), var(--amber)); color: #1c0d00; }
 
-  /* Вспышка/искры */
   .spark {
     position: fixed;
     pointer-events: none;
@@ -821,33 +847,50 @@
   <!-- Фон -->
   <div class="night-scene">
     <div class="stars"></div>
-    <div class="sunset-glow"></div>
-    <div class="skyline">
-      <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
-      <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
-    </div>
-    <div class="karina-watermark">KARINA • 2110</div>
+    <div class="moon"></div>
+    <div class="neon-sunset"></div>
 
-    <!-- Силуэт девушки на фоне -->
-    <svg class="bg-girl" viewBox="0 0 120 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <div class="skyline-track">
+      <div class="skyline-group">
+        <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
+      </div>
+      <div class="skyline-group">
+        <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
+      </div>
+    </div>
+
+    <!-- Девушка на фоне (Карина) -->
+    <div class="girl-name-neon">КАРИНА</div>
+    <svg class="bg-girl" viewBox="0 0 138 232" fill="none" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="girlGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#ffb703" stop-opacity="0.85"/>
-          <stop offset="55%" stop-color="#ff2a3c" stop-opacity="0.55"/>
-          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.15"/>
+        <linearGradient id="girlGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffb703" stop-opacity="0.95"/>
+          <stop offset="45%" stop-color="#ff2238" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.35"/>
+        </linearGradient>
+        <linearGradient id="hairGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#ffd166" stop-opacity="0.85"/>
+          <stop offset="60%" stop-color="#ff2238" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.2"/>
         </linearGradient>
       </defs>
-      <!-- Волосы -->
-      <path d="M58 28 C42 34 36 62 34 96 C32 126 28 156 24 184 C42 178 58 164 64 142 C70 118 72 86 68 54 Z" fill="url(#girlGrad)"/>
+      <!-- Развевающиеся длинные волосы -->
+      <path d="M78 22 C58 26 44 48 36 78 C28 108 18 138 8 168 C2 186 -2 202 -6 216 C14 204 28 180 40 150 C52 120 58 92 66 66 C70 52 76 40 84 34 Z" fill="url(#hairGrad)"/>
+      <path d="M74 24 C92 28 108 44 116 68 C124 92 128 118 132 144 C136 166 138 184 136 200 C126 184 118 160 110 132 C102 104 96 78 88 58 C84 46 80 36 74 24 Z" fill="url(#hairGrad)" opacity="0.8"/>
       <!-- Голова -->
-      <circle cx="66" cy="34" r="16" fill="url(#girlGrad)"/>
-      <!-- Шея и плечи/фигура -->
-      <path d="M58 48 C52 58 42 68 38 86 C34 104 38 126 42 150 C46 170 44 188 40 204 L86 204 C80 184 80 160 84 138 C88 112 90 86 82 68 C76 56 70 50 66 48 Z" fill="url(#girlGrad)"/>
-      <!-- Пряди ветром -->
-      <path d="M46 36 C26 52 18 88 12 124 C8 150 6 172 2 190 C12 178 18 150 24 118 C30 88 38 62 50 46 Z" fill="#ffb703" fill-opacity="0.45"/>
+      <circle cx="78" cy="28" r="17" fill="url(#girlGrad)"/>
+      <!-- Шея -->
+      <path d="M70 42 L86 42 L84 58 L72 58 Z" fill="url(#girlGrad)"/>
+      <!-- Плечи, куртка/топ, фигура -->
+      <path d="M72 54 C58 62 46 76 42 98 C38 120 44 142 48 164 C52 184 50 204 46 222 L98 222 C94 202 94 180 98 156 C102 130 106 102 98 80 C92 64 84 56 78 54 Z" fill="url(#girlGrad)"/>
+      <!-- Ветровка / рукав -->
+      <path d="M48 84 C36 94 30 112 28 132 C26 146 28 158 32 168 L46 164 C42 148 44 128 52 112 Z" fill="url(#girlGrad)" opacity="0.85"/>
+      <!-- Блик на волосах -->
+      <path d="M52 46 C42 66 34 94 26 124 C20 148 14 170 8 190" stroke="#fff8dc" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
     </svg>
 
-    <!-- Дорога -->
+    <div class="speed-lines"></div>
+
     <div class="road">
       <div class="road-curb"></div>
       <div class="road-lights"></div>
@@ -865,123 +908,210 @@
       </div>
     </div>
     <div class="speed-box">
-      <span id="speedNum">88</span>
+      <span id="speedNum">0</span>
       <span>KM/H</span>
     </div>
   </div>
 
-  <!-- Зона текста -->
+  <!-- Текст песни -->
   <div class="lyrics-zone">
     <div class="lyric-stage" id="lyricStage"></div>
   </div>
 
-  <!-- ВАЗ 2110 (SVG) -->
-  <div class="car-wrap">
+  <!-- ВАЗ 2110 (правильные пропорции седана) -->
+  <div class="car-stage">
     <div class="car-underglow"></div>
-    <div class="car-body">
-      <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+    <div class="car-svg-wrap">
+      <svg viewBox="0 0 420 180" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#dce6f2"/>
-            <stop offset="45%" stop-color="#8b9bb0"/>
-            <stop offset="100%" stop-color="#3b4757"/>
+          <!-- Металлик кузова (серебристый/графит как у 2110) -->
+          <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#e3ebf5"/>
+            <stop offset="28%" stop-color="#9fb0c4"/>
+            <stop offset="62%" stop-color="#5b6b80"/>
+            <stop offset="100%" stop-color="#2a3442"/>
           </linearGradient>
-          <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#101923"/>
-            <stop offset="50%" stop-color="#1c3347"/>
-            <stop offset="100%" stop-color="#070b10"/>
+          <!-- Тонировка стекла -->
+          <linearGradient id="tint" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0a111a"/>
+            <stop offset="48%" stop-color="#16324a"/>
+            <stop offset="100%" stop-color="#05080d"/>
           </linearGradient>
-          <radialGradient id="headLight" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0%" stop-color="#fff8d6"/>
-            <stop offset="45%" stop-color="#ffb703"/>
-            <stop offset="100%" stop-color="rgba(255,183,3,0)"/>
+          <!-- Фара -->
+          <radialGradient id="headGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="40%" stop-color="#bfefff"/>
+            <stop offset="100%" stop-color="rgba(0,229,255,0)"/>
           </radialGradient>
-          <radialGradient id="tailLight" cx="0.5" cy="0.5" r="0.5">
+          <!-- Задний фонарь -->
+          <radialGradient id="tailGlow" cx="0.5" cy="0.5" r="0.5">
             <stop offset="0%" stop-color="#ffd1d6"/>
-            <stop offset="50%" stop-color="#ff2a3c"/>
-            <stop offset="100%" stop-color="rgba(255,42,60,0)"/>
+            <stop offset="45%" stop-color="#ff2238"/>
+            <stop offset="100%" stop-color="rgba(255,34,56,0)"/>
           </radialGradient>
-          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="4" result="blur"/>
-            <feMerge>
-              <feMergeNode in="blur"/>
-              <feMergeNode in="SourceGraphic"/>
-            </feMerge>
-          </filter>
+          <!-- Диск колеса -->
+          <radialGradient id="rim" cx="0.45" cy="0.45" r="0.55">
+            <stop offset="0%" stop-color="#f8fafc"/>
+            <stop offset="65%" stop-color="#b9c6d6"/>
+            <stop offset="100%" stop-color="#64748b"/>
+          </radialGradient>
         </defs>
 
-        <!-- Луч фар -->
-        <polygon points="252,68 300,46 300,96 252,78" fill="url(#headLight)" opacity="0.65"/>
+        <!-- Луч фар вперёд -->
+        <polygon points="388,78 420,58 420,114 388,96" fill="url(#headGlow)" opacity="0.55"/>
+        <!-- Красное свечение сзади -->
+        <ellipse cx="10" cy="80" rx="22" ry="12" fill="url(#tailGlow)" opacity="0.55"/>
 
-        <!-- Кузов ВАЗ 2110 (седан) -->
-        <path d="M24 82
-                 C22 70 28 62 42 60
-                 L72 58
-                 L102 38
-                 C112 33 132 32 154 33
-                 C172 34 186 38 198 46
-                 L228 58
-                 L256 62
-                 C268 64 276 70 276 80
-                 C276 88 270 92 258 92
-                 L40 92
-                 C28 92 24 88 24 82 Z"
-              fill="url(#bodyGrad)" stroke="#1e2631" stroke-width="1.5"/>
+        <!-- Тень под машиной -->
+        <ellipse cx="205" cy="152" rx="182" ry="10" fill="#000" opacity="0.65"/>
 
-        <!-- Тёмный низ / порог -->
-        <path d="M42 90 L258 90 L254 95 L46 95 Z" fill="#11161d"/>
+        <!-- Колёсные арки (тёмные ниши) -->
+        <circle cx="98" cy="124" r="34" fill="#07090d"/>
+        <circle cx="308" cy="124" r="34" fill="#07090d"/>
 
-        <!-- Стекло боковое (тонированное) -->
-        <path d="M88 57 L112 41 C122 37 138 36 154 37 C166 38 176 41 184 48 L204 57 Z"
-              fill="url(#glassGrad)" stroke="#253242" stroke-width="1.2"/>
-        <!-- Стойка B -->
-        <rect x="136" y="37" width="5" height="20" fill="#151c24" transform="rotate(4 136 37)"/>
-        <!-- Ручка двери -->
-        <rect x="146" y="62" width="12" height="3.2" rx="1.5" fill="#11151c"/>
-        <rect x="104" y="62" width="12" height="3.2" rx="1.5" fill="#11151c"/>
+        <!-- КУЗОВ ВАЗ 2110 (седан, 420x180) -->
+        <path d="M20 122
+                 L18 98
+                 C18 90 22 86 34 83
+                 L70 76
+                 C80 72 88 66 98 56
+                 L122 37
+                 C130 32 142 31 162 31
+                 L196 31
+                 C214 31 224 34 234 42
+                 L278 72
+                 C294 72 318 73 344 76
+                 L370 80
+                 C382 82 390 88 391 96
+                 L391 110
+                 C391 118 385 122 376 122
+                 L346 122
+                 A38 38 0 0 0 270 122
+                 L136 122
+                 A38 38 0 0 0 60 122
+                 Z"
+              fill="url(#paint)" stroke="#1b222c" stroke-width="1.6"/>
 
-        <!-- Линия бампера и молдинг -->
-        <path d="M28 80 L272 80" stroke="#2a3442" stroke-width="2"/>
-        <path d="M30 72 L270 72" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+        <!-- Нижний порог / тёмный пластик -->
+        <path d="M60 122 L136 122 L136 126 L60 126 Z" fill="#10141b"/>
+        <path d="M270 122 L346 122 L346 126 L270 126 Z" fill="#10141b"/>
+        <path d="M136 122 L270 122 L270 127 L136 127 Z" fill="#141a23"/>
 
-        <!-- Задняя фара (слева) -->
-        <rect x="24" y="64" width="16" height="9" rx="2" fill="url(#tailLight)" filter="url(#glow)"/>
-        <!-- Передняя фара (справа) -->
-        <path d="M242 64 L268 66 C272 67 273 72 270 75 L242 73 Z" fill="url(#headLight)" filter="url(#glow)"/>
-        <!-- Противотуманка -->
-        <rect x="250" y="81" width="10" height="4" rx="1.5" fill="#fff2b2"/>
+        <!-- Блик по крыше и капоту -->
+        <path d="M132 36 C148 33 178 33 200 34 C216 34 224 37 232 44 L274 71 C286 72 312 73 342 76"
+              stroke="rgba(255,255,255,0.72)" stroke-width="2" fill="none"/>
 
-        <!-- Зеркало -->
-        <path d="M192 48 L202 46 L204 52 L190 53 Z" fill="#8b9bb0"/>
+        <!-- Окна (тонировка) -->
+        <!-- Заднее крыло/треугольное окошко -->
+        <path d="M76 74 L94 74 L102 56 L86 70 Z" fill="url(#tint)" stroke="#232f3d" stroke-width="1"/>
+        <!-- Задняя дверь -->
+        <path d="M96 73 L138 73 L138 40 C138 38 136 37 132 37 L122 38 C112 46 102 58 96 73 Z"
+              fill="url(#tint)" stroke="#232f3d" stroke-width="1.2"/>
+        <!-- Передняя дверь -->
+        <path d="M146 73 L256 72 L222 40 C216 36 206 35 196 35 L154 35 C150 35 146 36 146 40 Z"
+              fill="url(#tint)" stroke="#232f3d" stroke-width="1.2"/>
+        <!-- B-стойка (чёрная) -->
+        <path d="M138 36 L146 35 L146 73 L138 73 Z" fill="#0b0e14"/>
+        <!-- Блик на стекле -->
+        <path d="M160 42 L184 42 L162 69 L150 69 Z" fill="rgba(0,229,255,0.14)"/>
+        <path d="M106 48 L120 48 L108 69 L98 69 Z" fill="rgba(255,255,255,0.1)"/>
 
-        <!-- Сплиттер / губа -->
-        <path d="M238 89 L274 86 L270 92 L240 93 Z" fill="#1c222b"/>
+        <!-- Линия дверей и крышки багажника -->
+        <path d="M146 35 L146 120" stroke="#1f2833" stroke-width="1.4"/>
+        <path d="M74 74 C72 90 72 106 74 120" stroke="#1f2833" stroke-width="1.3"/>
+        <path d="M262 72 C264 88 264 104 262 120" stroke="#1f2833" stroke-width="1.3"/>
 
-        <!-- Выхлоп -->
-        <rect x="18" y="85" width="12" height="5" rx="2" fill="#7c8796"/>
+        <!-- Ручки дверей -->
+        <rect x="152" y="79" width="14" height="3.6" rx="1.8" fill="#11151c"/>
+        <rect x="108" y="79" width="14" height="3.6" rx="1.8" fill="#11151c"/>
 
-        <!-- Колёса ВАЗ 2110 -->
-        <g>
-          <!-- Заднее колесо -->
-          <circle cx="78" cy="94" r="20" fill="#0d1015" stroke="#252d38" stroke-width="2"/>
-          <g transform="translate(78 94)" class="wheel-spin">
-            <circle r="12" fill="none" stroke="#b9c6d6" stroke-width="3"/>
-            <line x1="-12" y1="0" x2="12" y2="0" stroke="#9fb0c4" stroke-width="3"/>
-            <line x1="0" y1="-12" x2="0" y2="12" stroke="#9fb0c4" stroke-width="3"/>
-            <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#7d8c9e" stroke-width="2.5"/>
-            <line x1="-8.5" y1="8.5" x2="8.5" y2="-8.5" stroke="#7d8c9e" stroke-width="2.5"/>
-            <circle r="4" fill="#e2e8f0"/>
+        <!-- Молдинг по борту (чёрный + хром) -->
+        <rect x="42" y="96" width="334" height="4.2" rx="2" fill="#151a22"/>
+        <rect x="42" y="95.4" width="334" height="1" fill="rgba(255,255,255,0.45)"/>
+
+        <!-- Шильдик 2110 на крыле -->
+        <rect x="46" y="86" width="24" height="7" rx="2" fill="rgba(15,20,28,0.7)"/>
+        <text x="58" y="91.8" text-anchor="middle" font-family="monospace" font-size="6" fill="#ffb703" font-weight="bold">2110</text>
+
+        <!-- Спойлер на багажнике (характерно для 2110) -->
+        <path d="M20 82 L26 76 L68 70 L72 74 L30 80 Z" fill="#1b222c"/>
+        <path d="M22 81 L68 73" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+
+        <!-- Антенна на крыше -->
+        <line x1="126" y1="34" x2="108" y2="14" stroke="#9fb0c4" stroke-width="1.2"/>
+
+        <!-- Задний фонарь 2110 -->
+        <path d="M18 76 C18 72 22 71 28 71 L42 73 L42 90 L20 90 C18 88 18 82 18 76 Z"
+              fill="#b91c1c" stroke="#4b0f14" stroke-width="1"/>
+        <rect x="21" y="74" width="18" height="5" rx="1" fill="url(#tailGlow)"/>
+        <rect x="21" y="81" width="16" height="3" rx="1" fill="#ffb703" opacity="0.85"/>
+        <rect x="21" y="85" width="16" height="3" rx="1" fill="#f8fafc" opacity="0.75"/>
+
+        <!-- Передняя фара 2110 + поворотник -->
+        <path d="M332 75 C352 75 370 77 384 80 C387 82 387 88 384 92 L334 89 Z"
+              fill="#dff6ff" stroke="#334155" stroke-width="1.2"/>
+        <ellipse cx="362" cy="83" rx="15" ry="5.5" fill="url(#headGlow)"/>
+        <path d="M374 80 L388 83 L388 91 L374 90 Z" fill="#ffb703" opacity="0.9"/>
+
+        <!-- Передний бампер + ПТФ -->
+        <path d="M356 104 L390 102 L391 112 L376 118 L354 116 Z" fill="#1a202a"/>
+        <rect x="364" y="107" width="10" height="4" rx="2" fill="#fff2b2"/>
+
+        <!-- Задний бампер -->
+        <path d="M18 98 L32 98 L32 118 L20 118 C17 114 17 104 18 98 Z" fill="#1a202a"/>
+
+        <!-- Зеркало боковое -->
+        <path d="M258 70 L270 67 L273 74 L256 75 Z" fill="#7c8a9c" stroke="#1b222c" stroke-width="1"/>
+
+        <!-- Выхлопная труба -->
+        <rect x="8" y="128" width="16" height="6" rx="3" fill="#94a3b8"/>
+        <circle cx="8" cy="131" r="3.2" fill="#ffb703" opacity="0.6"/>
+
+        <!-- ПЕРЕДНЕЕ КОЛЕСО (центр 308,124) -->
+        <g id="wheelFront" transform="rotate(0 308 124)">
+          <circle cx="308" cy="124" r="26" fill="#0c0f14" stroke="#252d38" stroke-width="2"/>
+          <circle cx="308" cy="124" r="19" fill="#161b22"/>
+          <circle cx="308" cy="124" r="16" fill="url(#rim)"/>
+          <!-- 5 спиц (литые диски ВАЗ) -->
+          <g stroke="#232c37" stroke-width="3" stroke-linecap="round">
+            <line x1="308" y1="124" x2="308" y2="109"/>
+            <line x1="308" y1="124" x2="322" y2="119"/>
+            <line x1="308" y1="124" x2="317" y2="136"/>
+            <line x1="308" y1="124" x2="299" y2="136"/>
+            <line x1="308" y1="124" x2="294" y2="119"/>
           </g>
-          <!-- Переднее колесо -->
-          <circle cx="218" cy="94" r="20" fill="#0d1015" stroke="#252d38" stroke-width="2"/>
-          <g transform="translate(218 94)" class="wheel-spin">
-            <circle r="12" fill="none" stroke="#b9c6d6" stroke-width="3"/>
-            <line x1="-12" y1="0" x2="12" y2="0" stroke="#9fb0c4" stroke-width="3"/>
-            <line x1="0" y1="-12" x2="0" y2="12" stroke="#9fb0c4" stroke-width="3"/>
-            <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#7d8c9e" stroke-width="2.5"/>
-            <line x1="-8.5" y1="8.5" x2="8.5" y2="-8.5" stroke="#7d8c9e" stroke-width="2.5"/>
-            <circle r="4" fill="#e2e8f0"/>
+          <g stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round">
+            <line x1="308" y1="124" x2="308" y2="110"/>
+            <line x1="308" y1="124" x2="321" y2="120"/>
+            <line x1="308" y1="124" x2="316" y2="135"/>
+            <line x1="308" y1="124" x2="300" y2="135"/>
+            <line x1="308" y1="124" x2="295" y2="120"/>
           </g>
+          <circle cx="308" cy="124" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+          <circle cx="308" cy="124" r="1.6" fill="#1e293b"/>
+        </g>
+
+        <!-- ЗАДНЕЕ КОЛЕСО (центр 98,124) -->
+        <g id="wheelRear" transform="rotate(0 98 124)">
+          <circle cx="98" cy="124" r="26" fill="#0c0f14" stroke="#252d38" stroke-width="2"/>
+          <circle cx="98" cy="124" r="19" fill="#161b22"/>
+          <circle cx="98" cy="124" r="16" fill="url(#rim)"/>
+          <g stroke="#232c37" stroke-width="3" stroke-linecap="round">
+            <line x1="98" y1="124" x2="98" y2="109"/>
+            <line x1="98" y1="124" x2="112" y2="119"/>
+            <line x1="98" y1="124" x2="107" y2="136"/>
+            <line x1="98" y1="124" x2="89" y2="136"/>
+            <line x1="98" y1="124" x2="84" y2="119"/>
+          </g>
+          <g stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round">
+            <line x1="98" y1="124" x2="98" y2="110"/>
+            <line x1="98" y1="124" x2="111" y2="120"/>
+            <line x1="98" y1="124" x2="106" y2="135"/>
+            <line x1="98" y1="124" x2="90" y2="135"/>
+            <line x1="98" y1="124" x2="85" y2="120"/>
+          </g>
+          <circle cx="98" cy="124" r="4.5" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+          <circle cx="98" cy="124" r="1.6" fill="#1e293b"/>
         </g>
       </svg>
     </div>
@@ -1055,9 +1185,8 @@
   </div>
 </div>
 
-<audio id="audio" src="radiomayak.mp3?v=3" preload="auto" playsinline webkit-playsinline></audio>
+<audio id="audio" src="radiomayak.mp3?v=4" preload="auto" playsinline webkit-playsinline></audio>
 
-<!-- Встроенные строки по умолчанию -->
 <script id="initial-frames" type="application/json">
 [
   {
@@ -1152,8 +1281,8 @@
 </script>
 
 <script>
-  const STORAGE_KEY = 'karina_vaz2110_frames_v3';
-  const MIN_SHOW_MS = 1300; // минимальное время показа строки, чтобы текст не пропускался
+  const STORAGE_KEY = 'karina_vaz2110_frames_v4';
+  const MIN_SHOW_MS = 1350;
 
   function loadFrames() {
     try {
@@ -1181,7 +1310,6 @@
   let rafId = null;
   let isBuffering = false;
   let editorOpen = false;
-  let speedVal = 88;
 
   const audio = document.getElementById('audio');
   const appShell = document.getElementById('appShell');
@@ -1202,6 +1330,9 @@
   const editorRange = document.getElementById('editorRange');
   const editorPlayBtn = document.getElementById('editorPlayBtn');
 
+  const wheelFront = document.getElementById('wheelFront');
+  const wheelRear = document.getElementById('wheelRear');
+
   function fmt(sec, tenths = false) {
     if (!isFinite(sec) || sec < 0) sec = 0;
     const m = Math.floor(sec / 60);
@@ -1212,7 +1343,6 @@
       : `${m}:${String(s).padStart(2, '0')}`;
   }
 
-  // Собираем сцены и DOM-карточки
   function buildScenes() {
     frames.sort((a, b) => a.time - b.time);
     scenes = frames.map((f, idx) => {
@@ -1260,10 +1390,7 @@
 
     lineCounter.textContent = `${idx + 1} / ${scenes.length}`;
 
-    // Искры при крупной строке
-    if (scenes[idx].huge) {
-      burstSparks(8);
-    }
+    if (scenes[idx].huge) burstSparks(8);
   }
 
   function updateProgressAndTime(t) {
@@ -1276,27 +1403,29 @@
     }
   }
 
-  function updateSpeed() {
+  function updateWheelsAndSpeed() {
     if (!playing) {
       speedNum.textContent = '0';
       return;
     }
-    speedVal = 82 + Math.floor(Math.sin(audio.currentTime * 2.3) * 9 + Math.sin(audio.currentTime * 5.7) * 4);
-    speedNum.textContent = String(Math.max(60, Math.min(128, speedVal)));
+    const angle = (audio.currentTime * 760) % 360;
+    wheelFront.setAttribute('transform', `rotate(${angle.toFixed(1)} 308 124)`);
+    wheelRear.setAttribute('transform', `rotate(${angle.toFixed(1)} 98 124)`);
+
+    const spd = 84 + Math.floor(Math.sin(audio.currentTime * 2.1) * 9 + Math.sin(audio.currentTime * 5.3) * 4);
+    speedNum.textContent = String(Math.max(60, Math.min(128, spd)));
   }
 
-  // Главный цикл: ГАРАНТИРУЕТ, что строки не пропускаются
   function tick() {
     if (!playing) return;
 
     const t = audio.currentTime;
     updateProgressAndTime(t);
-    updateSpeed();
+    updateWheelsAndSpeed();
 
     if (!isBuffering && !audio.seeking) {
       const now = performance.now();
 
-      // 1) Если есть очередь пропущенных строк — показываем по одной с задержкой MIN_SHOW_MS
       if (pendingQueue.length > 0) {
         if (now - lastVisualChange >= MIN_SHOW_MS) {
           const nextIdx = pendingQueue.shift();
@@ -1304,28 +1433,23 @@
         }
       }
 
-      // 2) Определяем, до какой сцены уже дошло время
       let targetIdx = 0;
       for (let i = 0; i < scenes.length; i++) {
         if (t >= scenes[i].time) targetIdx = i;
       }
 
       if (displayedIdx < 0) {
-        // Старт с первой строки
         showScene(0, true);
       } else if (targetIdx > displayedIdx) {
-        // Если перескочили через несколько строк (лаг/буфер/тап вперёд) — не пропускаем!
         for (let i = displayedIdx + 1; i <= targetIdx; i++) {
           if (!pendingQueue.includes(i)) pendingQueue.push(i);
         }
-        // Если очередь позволяет и прошло достаточно времени — сразу шагнём, иначе ждём в очереди
         if (now - lastVisualChange >= MIN_SHOW_MS && pendingQueue.length > 0) {
           const nextIdx = pendingQueue.shift();
           showScene(nextIdx, true);
         }
       }
 
-      // 3) Финал, когда дошли до последней строки и она уже показана
       if (pendingQueue.length === 0 && displayedIdx === scenes.length - 1 && scenes.length > 0) {
         const lastEnd = scenes[scenes.length - 1].end;
         if (t >= lastEnd && !finished) {
@@ -1345,7 +1469,6 @@
 
     const startTime = Math.max(0, scenes[0].time - 0.25);
 
-    // Разблокировка звука на iOS
     const p = audio.play();
     try { audio.currentTime = startTime; } catch (e) {}
 
@@ -1427,7 +1550,6 @@
     startPlayback();
   }
 
-  // Ручное переключение строк (без пропусков)
   function nextLine() {
     if (!scenes.length) return;
     pendingQueue = [];
@@ -1453,7 +1575,6 @@
     const rect = progressTrack.getBoundingClientRect();
     const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     audio.currentTime = ratio * audio.duration;
-    // После ручного перехода ставим ближайшую строку без очереди
     let nearest = 0;
     for (let i = 0; i < scenes.length; i++) {
       if (audio.currentTime >= scenes[i].time) nearest = i;
@@ -1462,7 +1583,6 @@
     showScene(nearest, true);
   }
 
-  // Буферизация: не двигаем текст, пока грузится звук
   audio.addEventListener('waiting', () => { isBuffering = true; });
   audio.addEventListener('stalled', () => { isBuffering = true; });
   audio.addEventListener('playing', () => { isBuffering = false; });
@@ -1476,7 +1596,6 @@
     if (isFinite(audio.duration)) editorRange.max = audio.duration.toFixed(2);
   });
 
-  // ===== РЕДАКТОР =====
   function openEditor() {
     editorOpen = true;
     audio.pause();
@@ -1622,35 +1741,6 @@
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  // Вращение колёс через CSS-переменную / Web Animations API
-  const wheelGroups = document.querySelectorAll('.wheel-spin');
-  function animateWheels() {
-    if (!playing) {
-      wheelGroups.forEach(g => g.style.transform = 'rotate(0deg)');
-      return;
-    }
-    const angle = (audio.currentTime * 720) % 360;
-    wheelGroups.forEach(g => {
-      const base = g.getAttribute('data-base') || (g.parentElement.cx ? '' : '');
-      if (g.dataset.tx) {
-        g.style.transform = `translate(${g.dataset.tx}px, ${g.dataset.ty}px) rotate(${angle}deg)`;
-      }
-    });
-    rafIdWheel = requestAnimationFrame(animateWheels);
-  }
-  // Установим базовые координаты для колёс из атрибутов cx/cy
-  wheelGroups.forEach(g => {
-    const circle = g.parentElement.querySelector('circle');
-    if (circle) {
-      const cx = circle.getAttribute('cx');
-      const cy = circle.getAttribute('cy');
-      g.dataset.tx = cx;
-      g.dataset.ty = cy;
-      g.removeAttribute('transform');
-    }
-  });
-  let rafIdWheel = null;
-
   function burstSparks(count) {
     const cx = window.innerWidth / 2;
     const cy = window.innerHeight * 0.42;
@@ -1672,18 +1762,6 @@
       }, i * 26);
     }
   }
-
-  // Запускаем анимацию колёс вместе с основным циклом
-  const origTick = tick;
-  tick = function() {
-    origTick();
-    if (playing) {
-      const angle = (audio.currentTime * 760) % 360;
-      wheelGroups.forEach(g => {
-        g.style.transform = `translate(${g.dataset.tx}px, ${g.dataset.ty}px) rotate(${angle}deg)`;
-      });
-    }
-  };
 
   buildScenes();
   durTimeEl.textContent = '0:00';
