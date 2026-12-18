@@ -5,21 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#08100d">
-<title>KARINA FM • Радиомаяк</title>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Oswald:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#07090c">
+<title>Карина • ВАЗ 2110 • Радиомаяк</title>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Inter:wght@500;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #07100c;
-    --panel: #0e1b16;
-    --panel-2: #13261e;
-    --cream: #f4efe4;
+    --asphalt: #07090c;
+    --carbon: #11151c;
+    --carbon-2: #181e28;
+    --red: #ff2a3c;
     --amber: #ffb703;
-    --amber-2: #fb8500;
-    --teal: #2ec4b6;
-    --coral: #ff595e;
-    --muted: #8fa89d;
-    --border: rgba(244, 239, 228, 0.14);
+    --cyan: #00e5ff;
+    --white: #f4f7fb;
+    --muted: #9aa7b8;
+    --border: rgba(255,255,255,0.12);
   }
 
   * {
@@ -34,9 +33,9 @@
     width: 100%;
     height: 100%;
     height: 100dvh;
-    background: var(--bg);
-    font-family: 'Oswald', -apple-system, sans-serif;
-    color: var(--cream);
+    background: #040507;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--white);
     overflow: hidden;
     overscroll-behavior: none;
     touch-action: manipulation;
@@ -45,705 +44,681 @@
     justify-content: center;
   }
 
-  /* Фон с лёгким ретро-свечением */
-  .room-bg {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    background:
-      radial-gradient(circle at 50% 0%, rgba(46, 196, 182, 0.16), transparent 55%),
-      radial-gradient(circle at 85% 90%, rgba(255, 183, 3, 0.12), transparent 50%),
-      #07100c;
-    pointer-events: none;
-  }
-
-  .room-bg::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: repeating-linear-gradient(
-      0deg,
-      rgba(255,255,255,0.015) 0px,
-      rgba(255,255,255,0.015) 1px,
-      transparent 1px,
-      transparent 4px
-    );
-    pointer-events: none;
-  }
-
-  /* Корпус радиоприёмника */
-  .radio-deck {
+  /* Корпус экрана */
+  .app-shell {
     position: relative;
     z-index: 2;
     width: min(100vw, 430px);
     height: 100dvh;
     max-height: 880px;
-    background: linear-gradient(180deg, #12221b 0%, #0b1611 100%);
-    border-radius: 32px;
-    border: 1px solid var(--border);
-    box-shadow:
-      0 30px 80px rgba(0,0,0,0.8),
-      inset 0 1px 0 rgba(255,255,255,0.08);
+    background: #0a0d12;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 30px 90px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.08) inset;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
     transform: translateZ(0);
   }
 
   @media (max-width: 480px) {
-    .radio-deck {
+    .app-shell {
       width: 100vw;
       height: 100dvh;
       max-height: none;
       border-radius: 0;
-      border: none;
     }
   }
 
-  /* Верхняя панель частоты */
-  .freq-header {
-    padding: calc(12px + env(safe-area-inset-top)) 16px 10px;
-    background: linear-gradient(180deg, rgba(0,0,0,0.45), transparent);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    flex-shrink: 0;
+  /* Фон: ночное небо, город, дорога */
+  .night-scene {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    background: linear-gradient(180deg, #090d16 0%, #151026 38%, #241322 62%, #0b0c10 100%);
   }
 
-  .station-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
+  .stars {
+    position: absolute;
+    inset: 0 0 45% 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 30%, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 70% 18%, rgba(255,255,255,0.65), transparent),
+      radial-gradient(1.5px 1.5px at 45% 50%, rgba(255,183,3,0.6), transparent),
+      radial-gradient(1px 1px at 85% 40%, rgba(255,255,255,0.7), transparent),
+      radial-gradient(1px 1px at 12% 65%, rgba(0,229,255,0.6), transparent);
+    opacity: 0.75;
   }
 
-  .station-code {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-    color: var(--teal);
-    letter-spacing: 1.5px;
+  .sunset-glow {
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    top: 26%;
+    height: 220px;
+    background: radial-gradient(ellipse at center, rgba(255,42,60,0.34) 0%, rgba(255,183,3,0.18) 42%, transparent 72%);
+    pointer-events: none;
   }
 
-  .station-name {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: var(--cream);
-  }
-
-  .freq-display {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--amber);
-    text-shadow: 0 0 14px rgba(255, 183, 3, 0.55);
-    background: rgba(0,0,0,0.45);
-    border: 1px solid rgba(255, 183, 3, 0.3);
-    border-radius: 10px;
-    padding: 5px 10px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .signal-bars {
+  /* Силуэт города на фоне */
+  .skyline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 34%;
+    height: 120px;
     display: flex;
     align-items: flex-end;
-    gap: 2px;
-    height: 14px;
+    justify-content: space-around;
+    opacity: 0.72;
+    pointer-events: none;
   }
-  .signal-bars span {
-    width: 3px;
-    background: var(--teal);
-    border-radius: 1px;
-    height: 4px;
-    opacity: 0.4;
-  }
-  .radio-deck.playing .signal-bars span {
-    animation: sigPulse 0.9s ease-in-out infinite alternate;
-    opacity: 1;
-  }
-  .signal-bars span:nth-child(2) { height: 6px; animation-delay: 0.1s; }
-  .signal-bars span:nth-child(3) { height: 9px; animation-delay: 0.2s; }
-  .signal-bars span:nth-child(4) { height: 12px; animation-delay: 0.3s; }
-  .signal-bars span:nth-child(5) { height: 14px; animation-delay: 0.4s; }
-
-  @keyframes sigPulse {
-    from { transform: scaleY(0.55); }
-    to   { transform: scaleY(1); }
-  }
-
-  /* Основная сцена: радар + винил + карточка эфира */
-  .broadcast-stage {
+  .bldg {
+    width: 14%;
+    background: #0d1018;
+    border-top: 2px solid rgba(255,183,3,0.35);
     position: relative;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 12px 18px 16px;
+  }
+  .bldg::after {
+    content: "";
+    position: absolute;
+    inset: 8px 3px;
+    background-image: radial-gradient(rgba(255,183,3,0.75) 1px, transparent 1px);
+    background-size: 7px 9px;
+    opacity: 0.5;
+  }
+  .bldg:nth-child(1) { height: 56px; }
+  .bldg:nth-child(2) { height: 88px; }
+  .bldg:nth-child(3) { height: 68px; }
+  .bldg:nth-child(4) { height: 104px; }
+  .bldg:nth-child(5) { height: 62px; }
+  .bldg:nth-child(6) { height: 78px; }
+
+  /* Девушка на фоне (силуэт) */
+  .bg-girl {
+    position: absolute;
+    right: 14px;
+    top: 74px;
+    width: 120px;
+    height: 210px;
+    opacity: 0.42;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  .karina-watermark {
+    position: absolute;
+    left: 14px;
+    top: 104px;
+    z-index: 2;
+    pointer-events: none;
+    font-family: 'Russo One', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,183,3,0.55);
+    text-transform: uppercase;
+  }
+
+  /* Дорога */
+  .road {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 34%;
+    background: linear-gradient(180deg, #171b22 0%, #0c0e13 100%);
+    border-top: 2px solid rgba(255,255,255,0.14);
     overflow: hidden;
   }
 
-  /* Радарные круги на фоне */
-  .radar-bg {
+  .road-curb {
     position: absolute;
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    border: 1px solid rgba(46, 196, 182, 0.16);
-    top: 48%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-  .radar-bg::before {
-    content: "";
-    position: absolute;
-    inset: 42px;
-    border-radius: 50%;
-    border: 1px dashed rgba(255, 183, 3, 0.18);
-  }
-  .radar-bg::after {
-    content: "";
-    position: absolute;
-    inset: 88px;
-    border-radius: 50%;
-    border: 1px solid rgba(46, 196, 182, 0.14);
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, var(--red) 0 18px, #ffffff 18px 36px);
+    opacity: 0.75;
   }
 
-  .radar-sweep {
+  .road-dashes {
     position: absolute;
-    width: 340px;
-    height: 340px;
-    border-radius: 50%;
-    top: 48%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    background: conic-gradient(from 0deg, rgba(46,196,182,0.22) 0deg, transparent 65deg, transparent 360deg);
-    opacity: 0.45;
-    pointer-events: none;
-  }
-  .radio-deck.playing .radar-sweep {
-    animation: radarSpin 7s linear infinite;
-  }
-  @keyframes radarSpin {
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
-  /* Верхний блок: кассета/винил и индикатор */
-  .vinyl-row {
-    position: relative;
-    z-index: 3;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 16px;
-    margin-bottom: 14px;
-  }
-
-  .vinyl {
-    width: 72px;
-    height: 72px;
-    border-radius: 50%;
-    background:
-      radial-gradient(circle, var(--amber) 0%, var(--amber) 16%, #111 17%, #2a2a2a 24%, #141414 42%, #282828 58%, #111 76%, #222 100%);
-    border: 2px solid rgba(244, 239, 228, 0.3);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55), 0 0 24px rgba(255, 183, 3, 0.2);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    top: 46%;
+    left: -100%;
+    width: 300%;
+    height: 8px;
+    background: repeating-linear-gradient(90deg, rgba(255,255,255,0.85) 0 38px, transparent 38px 80px);
+    animation: roadMove 0.55s linear infinite;
     will-change: transform;
   }
-  .radio-deck.playing .vinyl {
-    animation: spinVinyl 3.8s linear infinite;
+
+  .app-shell.playing .road-dashes {
+    animation-play-state: running;
   }
-  @keyframes spinVinyl {
-    to { transform: rotate(360deg); }
-  }
-  .vinyl-center {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    background: #07100c;
-    border: 2px solid var(--cream);
+  .app-shell:not(.playing) .road-dashes {
+    animation-play-state: paused;
   }
 
-  .on-air-box {
-    background: rgba(0,0,0,0.38);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 6px 11px;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-  }
-  .on-air-label {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 10px;
-    color: var(--coral);
-    letter-spacing: 1px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-  }
-  .on-air-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--coral);
-  }
-  .radio-deck.playing .on-air-dot {
-    animation: blinkDot 1s infinite;
-  }
-  @keyframes blinkDot { 50% { opacity: 0.25; } }
-  .time-code {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 13px;
-    color: var(--cream);
+  @keyframes roadMove {
+    from { transform: translate3d(0, 0, 0); }
+    to   { transform: translate3d(-80px, 0, 0); }
   }
 
-  /* Карточка-полароид с текстом эфира */
-  .polaroid-stack {
-    position: relative;
-    z-index: 4;
-    width: 100%;
-    max-width: 330px;
-    min-height: 248px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .polaroid-card {
+  /* Фонари, пролетающие назад */
+  .road-lights {
     position: absolute;
-    width: 100%;
-    background: var(--cream);
-    color: #14201b;
-    border-radius: 8px;
-    padding: 18px 16px 16px;
-    box-shadow: 0 18px 42px rgba(0,0,0,0.55);
-    border: 1px solid rgba(0,0,0,0.12);
-    transform: translateY(18px) rotate(-1.2deg) scale(0.94);
-    opacity: 0;
-    transition: opacity 0.28s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    pointer-events: none;
-    will-change: transform, opacity;
+    top: 10px;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: repeating-linear-gradient(90deg, rgba(255,183,3,0.55) 0 14px, transparent 14px 120px);
+    filter: blur(0.5px);
+    animation: roadMove 0.9s linear infinite;
   }
+  .app-shell:not(.playing) .road-lights { animation-play-state: paused; }
 
-  .polaroid-card.active {
-    opacity: 1;
-    transform: translateY(0) rotate(-0.6deg) scale(1);
-    pointer-events: auto;
-  }
-
-  /* Скотч сверху полароида */
-  .polaroid-card::before {
-    content: "";
+  /* ВАЗ 2110 */
+  .car-wrap {
     position: absolute;
-    top: -10px;
     left: 50%;
-    transform: translateX(-50%) rotate(1.5deg);
-    width: 78px;
-    height: 20px;
-    background: rgba(255, 183, 3, 0.72);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    bottom: 22.5%;
+    width: 280px;
+    height: 112px;
+    transform: translateX(-50%);
+    z-index: 8;
+    pointer-events: none;
   }
 
-  .card-tag {
-    display: inline-block;
+  .car-underglow {
+    position: absolute;
+    bottom: -8px;
+    left: 16px;
+    right: 16px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(0,229,255,0.75) 0%, rgba(255,42,60,0.45) 52%, transparent 75%);
+    opacity: 0.75;
+    filter: blur(3px);
+  }
+
+  .car-body {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    animation: carIdle 1.9s ease-in-out infinite alternate;
+    will-change: transform;
+  }
+
+  @keyframes carIdle {
+    0% { transform: translateY(0) rotate(-0.4deg); }
+    100% { transform: translateY(-2.5px) rotate(0.4deg); }
+  }
+
+  /* Стрелка спидометра/трасса */
+  .dash-header {
+    position: relative;
+    z-index: 30;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(180deg, rgba(0,0,0,0.72), transparent);
+    flex-shrink: 0;
+  }
+
+  .car-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-box {
     font-family: 'Share Tech Mono', monospace;
     font-size: 11px;
     font-weight: 700;
-    color: #0b3d36;
-    background: rgba(46, 196, 182, 0.24);
-    border: 1px solid rgba(11, 61, 54, 0.25);
-    padding: 3px 8px;
-    border-radius: 4px;
-    margin-bottom: 10px;
-    letter-spacing: 0.6px;
-  }
-
-  .card-title {
-    font-family: 'Oswald', sans-serif;
-    font-size: clamp(20px, 5.4vw, 26px);
-    font-weight: 700;
-    line-height: 1.18;
-    text-transform: uppercase;
-    color: #10231c;
-    margin-bottom: 8px;
-  }
-
-  .card-title.huge {
-    color: #b5171c;
-    font-size: clamp(23px, 6.2vw, 30px);
-  }
-
-  .card-sub {
-    font-family: 'Caveat', cursive;
-    font-size: 20px;
-    line-height: 1.2;
-    color: #2f4a40;
-    margin-top: 4px;
-  }
-
-  .card-stickers {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-top: 10px;
-  }
-  .card-sticker {
-    font-size: 24px;
-    background: rgba(16, 35, 28, 0.08);
-    border-radius: 10px;
+    color: #06131a;
+    background: linear-gradient(135deg, #d7e1ec, #9fb0c4);
     padding: 4px 8px;
-    border: 1px dashed rgba(16, 35, 28, 0.22);
-  }
-
-  /* Подпись внизу карточки (строка-субтитр) */
-  .card-caption {
-    margin-top: 12px;
-    padding-top: 9px;
-    border-top: 1px dashed rgba(16, 35, 28, 0.22);
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11.5px;
-    color: #3b554b;
-    line-height: 1.35;
-  }
-
-  /* Нижний блок: VU-метр и кнопки */
-  .controls-area {
-    padding: 8px 16px calc(14px + env(safe-area-inset-bottom));
-    background: linear-gradient(0deg, rgba(0,0,0,0.52), transparent);
-    flex-shrink: 0;
-    z-index: 6;
-  }
-
-  .vu-meter {
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 3px;
-    height: 26px;
-    margin-bottom: 12px;
-    padding: 0 4px;
-  }
-
-  .vu-bar {
-    flex: 1;
-    height: 20%;
-    border-radius: 2px;
-    background: var(--teal);
-    opacity: 0.45;
-    transform-origin: bottom center;
-    transition: transform 0.08s linear, opacity 0.15s;
-  }
-  .vu-bar:nth-child(3n) { background: var(--amber); }
-  .vu-bar:nth-child(5n) { background: var(--coral); }
-
-  .transport-row {
-    display: flex;
-    gap: 10px;
-    align-items: center;
-  }
-
-  .tune-btn {
-    flex: 1;
-    border: none;
-    border-radius: 14px;
-    padding: 14px 18px;
-    background: linear-gradient(135deg, var(--amber), var(--amber-2));
-    color: #1c1200;
-    font-family: 'Oswald', sans-serif;
-    font-size: 16px;
-    font-weight: 700;
+    border-radius: 6px;
     letter-spacing: 0.8px;
-    text-transform: uppercase;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(251, 133, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.35);
-    transition: transform 0.14s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.45);
   }
-  .tune-btn:active { transform: scale(0.96); }
 
-  .icon-btn {
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
-    border: 1px solid var(--border);
-    background: rgba(255,255,255,0.06);
-    color: var(--cream);
-    font-size: 19px;
+  .badge-title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+  }
+  .badge-title strong {
+    font-family: 'Russo One', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.8px;
+    color: var(--white);
+  }
+  .badge-title span {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9.5px;
+    color: var(--amber);
+    letter-spacing: 1px;
+  }
+
+  .speed-box {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: var(--cyan);
+    background: rgba(0,0,0,0.55);
+    border: 1px solid rgba(0,229,255,0.35);
+    padding: 5px 9px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: transform 0.14s ease, background 0.15s;
-  }
-  .icon-btn:active {
-    transform: scale(0.92);
-    background: rgba(46, 196, 182, 0.22);
+    gap: 6px;
+    box-shadow: 0 0 14px rgba(0,229,255,0.2);
   }
 
-  /* Стартовая панель (наложение) */
-  .start-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 40;
-    background: rgba(7, 16, 12, 0.92);
+  /* Основная область: текст песни поверх сцены */
+  .lyrics-zone {
+    position: relative;
+    z-index: 20;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 16px 0;
+    margin-top: 34px;
+    pointer-events: none;
+  }
+
+  .lyric-stage {
+    width: 100%;
+    max-width: 340px;
+    min-height: 170px;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 26px;
+    text-align: center;
+    position: relative;
+  }
+
+  .lyric-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(13,17,24,0.88), rgba(24,20,34,0.86));
+    border: 1px solid rgba(255,255,255,0.18);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,42,60,0.14) inset;
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.95);
+    transition: opacity 0.26s ease, transform 0.28s cubic-bezier(0.22,1,0.36,1);
+    will-change: transform, opacity;
+  }
+
+  .lyric-card.active {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+
+  .lyric-tag {
+    display: inline-block;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: rgba(255,183,3,0.14);
+    border: 1px solid rgba(255,183,3,0.4);
+    padding: 3px 9px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .lyric-text {
+    font-family: 'Russo One', 'Inter', sans-serif;
+    font-size: clamp(19px, 5.2vw, 25px);
+    font-weight: 700;
+    line-height: 1.22;
+    color: #fff;
+    text-transform: uppercase;
+    text-shadow: 0 3px 14px rgba(0,0,0,0.75);
+  }
+
+  .lyric-card.huge .lyric-text {
+    color: var(--amber);
+    font-size: clamp(22px, 6vw, 30px);
+    text-shadow: 0 0 20px rgba(255,42,60,0.85);
+  }
+
+  .lyric-sub {
+    margin-top: 7px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #ffd1d6;
+  }
+
+  .lyric-caption {
+    margin-top: 8px;
+    padding-top: 7px;
+    border-top: 1px dashed rgba(255,255,255,0.18);
+    font-size: 11.5px;
+    color: var(--muted);
+    font-family: 'Share Tech Mono', monospace;
+    line-height: 1.3;
+  }
+
+  /* Нижняя панель управления */
+  .deck-panel {
+    position: relative;
+    z-index: 30;
+    padding: 10px 14px calc(14px + env(safe-area-inset-bottom));
+    background: linear-gradient(0deg, rgba(5,7,10,0.95) 30%, rgba(5,7,10,0.55) 80%, transparent);
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .progress-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.16);
+    border-radius: 999px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--red), var(--amber), var(--cyan));
+    border-radius: 999px;
+    will-change: width;
+  }
+
+  .controls-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ctrl-btn {
+    height: 44px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.07);
+    color: var(--white);
+    font-family: 'Russo One', sans-serif;
+    font-size: 12px;
+    padding: 0 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.14s ease, background 0.15s;
+    white-space: nowrap;
+  }
+  .ctrl-btn:active { transform: scale(0.94); }
+
+  .ctrl-btn.main-play {
+    flex: 1;
+    background: linear-gradient(135deg, var(--red), #b91c1c);
+    border: none;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    box-shadow: 0 6px 22px rgba(255,42,60,0.45);
+    height: 48px;
+  }
+
+  .ctrl-btn.icon {
+    width: 44px;
+    padding: 0;
+    font-size: 17px;
+  }
+
+  .line-nav-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .line-nav-btn {
+    flex: 1;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: rgba(255,255,255,0.06);
+    color: var(--white);
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    cursor: pointer;
+  }
+  .line-nav-btn:active { background: rgba(255,183,3,0.22); }
+
+  .line-counter {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: var(--amber);
+    min-width: 68px;
+    text-align: center;
+  }
+
+  /* Стартовая заглушка */
+  .start-gate {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgba(6,8,12,0.93);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
     text-align: center;
     transition: opacity 0.35s ease, visibility 0.35s;
   }
-  .start-overlay.hidden {
+  .start-gate.hidden {
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
 
-  .start-badge {
+  .gate-badge {
     font-family: 'Share Tech Mono', monospace;
     font-size: 11px;
-    letter-spacing: 1.5px;
-    color: var(--teal);
-    border: 1px solid rgba(46, 196, 182, 0.4);
-    background: rgba(46, 196, 182, 0.1);
-    padding: 5px 12px;
+    color: var(--cyan);
+    border: 1px solid rgba(0,229,255,0.4);
+    background: rgba(0,229,255,0.1);
+    padding: 4px 12px;
     border-radius: 999px;
     margin-bottom: 14px;
+    letter-spacing: 1px;
   }
 
-  .start-overlay h1 {
-    font-size: 30px;
-    font-weight: 700;
-    line-height: 1.1;
+  .start-gate h1 {
+    font-family: 'Russo One', sans-serif;
+    font-size: 28px;
+    line-height: 1.12;
     text-transform: uppercase;
-    color: var(--cream);
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
-  .start-overlay h1 span {
+  .start-gate h1 span {
     color: var(--amber);
+    text-shadow: 0 0 18px rgba(255,183,3,0.5);
   }
 
-  .start-overlay p {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 12px;
+  .start-gate p {
+    font-size: 13px;
+    line-height: 1.45;
     color: var(--muted);
-    max-width: 270px;
-    line-height: 1.5;
+    max-width: 280px;
     margin-bottom: 24px;
   }
 
-  .start-big-btn {
-    width: 104px;
-    height: 104px;
+  .ignite-btn {
+    width: 112px;
+    height: 112px;
     border-radius: 50%;
-    border: 2px solid rgba(255, 183, 3, 0.55);
+    border: 2px solid rgba(255,183,3,0.65);
     background: radial-gradient(circle at 35% 30%, #ffd166, var(--amber) 55%, #b45309 100%);
-    color: #1b1000;
-    font-size: 34px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    color: #1b0f00;
+    font-family: 'Russo One', sans-serif;
+    font-size: 15px;
+    line-height: 1.1;
     cursor: pointer;
-    box-shadow: 0 0 40px rgba(255, 183, 3, 0.42);
-    margin-bottom: 14px;
+    box-shadow: 0 0 44px rgba(255,183,3,0.5);
+    margin-bottom: 12px;
     transition: transform 0.16s ease;
   }
-  .start-big-btn:active { transform: scale(0.92); }
+  .ignite-btn:active { transform: scale(0.92); }
 
-  .start-hint {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 11px;
-    color: var(--muted);
-  }
-
-  /* Финальный экран эфира */
-  .final-screen {
+  /* Финальный экран */
+  .final-gate {
     position: absolute;
     inset: 0;
-    z-index: 45;
-    background: radial-gradient(circle at 50% 35%, #17362c 0%, #09130f 72%);
+    z-index: 55;
+    background: rgba(5,7,10,0.9);
     display: none;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 28px 22px calc(28px + env(safe-area-inset-bottom));
+    padding: 26px 22px calc(26px + env(safe-area-inset-bottom));
     text-align: center;
   }
-  .final-screen.show {
+  .final-gate.show {
     display: flex;
-    animation: fadeIn 0.45s ease both;
+    animation: fadeIn 0.4s ease both;
   }
   @keyframes fadeIn {
     from { opacity: 0; transform: scale(0.97); }
     to   { opacity: 1; transform: scale(1); }
   }
 
-  .final-freq {
-    font-family: 'Share Tech Mono', monospace;
-    font-size: 12px;
-    letter-spacing: 2px;
-    color: var(--teal);
-    margin-bottom: 10px;
-  }
-
-  .final-title {
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.15;
-    text-transform: uppercase;
+  .final-gate h2 {
+    font-family: 'Russo One', sans-serif;
+    font-size: 25px;
+    line-height: 1.18;
     color: var(--amber);
-    margin-bottom: 12px;
+    margin: 8px 0 10px;
   }
-
-  .final-sub {
-    font-family: 'Caveat', cursive;
-    font-size: 26px;
-    color: var(--cream);
-    margin-bottom: 22px;
-  }
-
-  .final-card {
-    background: var(--cream);
-    color: #14201b;
-    border-radius: 10px;
-    padding: 16px 18px;
+  .final-gate p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--white);
     max-width: 290px;
-    box-shadow: 0 16px 40px rgba(0,0,0,0.5);
-    margin-bottom: 20px;
-    transform: rotate(-1deg);
-  }
-  .final-card p {
-    font-family: 'Caveat', cursive;
-    font-size: 24px;
-    line-height: 1.25;
+    margin-bottom: 18px;
   }
 
   .replay-btn {
-    padding: 13px 24px;
+    padding: 12px 22px;
     border-radius: 12px;
-    border: 1px solid rgba(244, 239, 228, 0.28);
-    background: rgba(255,255,255,0.08);
-    color: var(--cream);
-    font-family: 'Oswald', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
+    border: none;
+    background: linear-gradient(135deg, var(--red), #b91c1c);
+    color: #fff;
+    font-family: 'Russo One', sans-serif;
+    font-size: 13px;
     cursor: pointer;
   }
-  .replay-btn:active { transform: scale(0.95); }
 
-  /* Вспышка сигнала */
-  .flash {
-    position: absolute;
-    inset: 0;
-    background: var(--amber);
-    opacity: 0;
-    pointer-events: none;
-    z-index: 50;
-  }
-  .flash.go { animation: flashAnim 0.34s ease-out forwards; }
-  @keyframes flashAnim {
-    0% { opacity: 0.55; }
-    100% { opacity: 0; }
-  }
-
-  /* Модалка редактора таймингов */
-  .tuner-modal {
+  /* Редактор */
+  .editor-modal {
     position: absolute;
     inset: 0;
     z-index: 80;
-    background: rgba(7, 16, 12, 0.97);
+    background: rgba(7,9,13,0.98);
     display: none;
     flex-direction: column;
   }
-  .tuner-modal.open { display: flex; }
+  .editor-modal.open { display: flex; }
 
-  .tuner-head {
-    padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
-    background: #0d1c16;
+  .editor-head {
+    padding: calc(10px + env(safe-area-inset-top)) 14px 10px;
+    background: #11151c;
     border-bottom: 1px solid var(--border);
     flex-shrink: 0;
   }
-  .tuner-head-row {
+  .editor-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 8px;
   }
-  .tuner-title {
-    font-size: 15px;
-    font-weight: 700;
+  .editor-top h3 {
+    font-family: 'Russo One', sans-serif;
+    font-size: 14px;
     color: var(--amber);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
   }
-  .tuner-close {
-    background: rgba(255,255,255,0.1);
+  .close-editor {
+    background: rgba(255,255,255,0.12);
     border: none;
-    color: var(--cream);
+    color: #fff;
     padding: 6px 12px;
     border-radius: 8px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
   }
-  .tuner-clock {
+  .editor-clock {
     font-family: 'Share Tech Mono', monospace;
     font-size: 26px;
     text-align: center;
-    color: var(--cream);
+    color: #fff;
     margin-bottom: 6px;
   }
-  .tuner-range {
+  .editor-range {
     width: 100%;
     accent-color: var(--amber);
     margin-bottom: 8px;
   }
-  .tuner-btns {
+  .editor-audio-row {
     display: flex;
     gap: 5px;
   }
-  .tuner-btns button {
+  .editor-audio-row button {
     flex: 1;
     padding: 8px 4px;
     border-radius: 8px;
     border: 1px solid var(--border);
     background: rgba(255,255,255,0.08);
-    color: var(--cream);
+    color: #fff;
     font-family: 'Share Tech Mono', monospace;
     font-size: 11px;
     cursor: pointer;
   }
-  .tuner-btns button.main {
+  .editor-audio-row button.main {
     background: var(--amber);
     color: #1c1200;
-    font-weight: 700;
+    font-weight: 800;
     border: none;
     flex: 1.4;
   }
 
-  .tuner-list {
+  .editor-list {
     flex: 1;
     overflow-y: auto;
-    padding: 12px 12px 96px;
+    padding: 10px 12px 92px;
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
 
-  .cue-item {
+  .cue-card {
     background: rgba(255,255,255,0.05);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px 12px;
+    padding: 10px;
     display: flex;
     flex-direction: column;
     gap: 7px;
@@ -753,18 +728,18 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     flex-wrap: wrap;
   }
-  .cue-idx {
+  .cue-num {
     font-family: 'Share Tech Mono', monospace;
     font-size: 12px;
-    color: var(--teal);
+    color: var(--cyan);
   }
   .cue-time {
     width: 74px;
-    background: rgba(0,0,0,0.4);
-    border: 1px solid rgba(255,183,3,0.35);
+    background: rgba(0,0,0,0.45);
+    border: 1px solid rgba(255,183,3,0.4);
     color: var(--amber);
     font-family: 'Share Tech Mono', monospace;
     font-size: 12px;
@@ -777,276 +752,408 @@
     color: #1c1200;
     border: none;
     font-size: 11px;
-    font-weight: 700;
+    font-weight: 800;
     padding: 5px 8px;
     border-radius: 6px;
     cursor: pointer;
   }
   .cue-btn.ghost {
-    background: rgba(255,255,255,0.1);
-    color: var(--cream);
-  }
-  .cue-btn.danger {
-    background: rgba(255, 89, 94, 0.8);
+    background: rgba(255,255,255,0.11);
     color: #fff;
   }
-  .cue-input, .cue-textarea {
+  .cue-btn.red {
+    background: rgba(255,42,60,0.8);
+    color: #fff;
+  }
+  .cue-input, .cue-area {
     width: 100%;
-    background: rgba(0,0,0,0.34);
+    background: rgba(0,0,0,0.36);
     border: 1px solid var(--border);
-    color: var(--cream);
+    color: #fff;
     border-radius: 8px;
     padding: 7px 9px;
     font-family: inherit;
     font-size: 12.5px;
   }
-  .cue-textarea { min-height: 42px; resize: vertical; }
+  .cue-area { min-height: 42px; resize: vertical; }
 
-  .tuner-footer {
+  .editor-foot {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
-    background: #0d1c16;
+    padding: 9px 12px calc(11px + env(safe-area-inset-bottom));
+    background: #11151c;
     border-top: 1px solid var(--border);
     display: flex;
     gap: 6px;
   }
-  .tuner-footer button {
+  .editor-foot button {
     flex: 1;
-    padding: 10px 5px;
-    border-radius: 10px;
+    padding: 10px 4px;
+    border-radius: 9px;
     border: none;
     font-size: 11.5px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
     color: #fff;
   }
-  .tf-add { background: rgba(255,255,255,0.14); }
-  .tf-save { background: var(--teal); color: #051b18; }
-  .tf-dl { background: linear-gradient(135deg, var(--amber), var(--amber-2)); color: #1c1200; }
+  .ef-add { background: rgba(255,255,255,0.15); }
+  .ef-save { background: #16a34a; }
+  .ef-dl { background: linear-gradient(135deg, var(--red), var(--amber)); color: #1c0d00; }
 
-  /* Летящие сигналы */
-  .floating-sig {
+  /* Вспышка/искры */
+  .spark {
     position: fixed;
     pointer-events: none;
     z-index: 100;
-    font-size: 22px;
+    font-size: 20px;
     will-change: transform, opacity;
-    animation: sigFloat 1.3s ease-out forwards;
+    animation: sparkUp 1.25s ease-out forwards;
   }
-  @keyframes sigFloat {
+  @keyframes sparkUp {
     0% { opacity: 1; transform: translate3d(0,0,0) scale(0.6); }
-    100% { opacity: 0; transform: translate3d(var(--dx,0), -130px, 0) scale(1.5) rotate(var(--rot,15deg)); }
+    100% { opacity: 0; transform: translate3d(var(--dx,0), -120px, 0) scale(1.5) rotate(var(--rot,20deg)); }
   }
 </style>
 </head>
 <body>
 
-<div class="room-bg"></div>
-
-<div class="radio-deck" id="radioDeck">
-  <!-- Верхняя панель частоты -->
-  <div class="freq-header">
-    <div class="station-info">
-      <div class="station-code">BEACON • 2026</div>
-      <div class="station-name">KARINA FM</div>
+<div class="app-shell" id="appShell">
+  <!-- Фон -->
+  <div class="night-scene">
+    <div class="stars"></div>
+    <div class="sunset-glow"></div>
+    <div class="skyline">
+      <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
+      <div class="bldg"></div><div class="bldg"></div><div class="bldg"></div>
     </div>
-    <div class="freq-display">
-      <span>104.8</span>
-      <span style="font-size:11px;color:var(--muted);">MHz</span>
-      <div class="signal-bars">
-        <span></span><span></span><span></span><span></span><span></span>
-      </div>
+    <div class="karina-watermark">KARINA • 2110</div>
+
+    <!-- Силуэт девушки на фоне -->
+    <svg class="bg-girl" viewBox="0 0 120 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="girlGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffb703" stop-opacity="0.85"/>
+          <stop offset="55%" stop-color="#ff2a3c" stop-opacity="0.55"/>
+          <stop offset="100%" stop-color="#00e5ff" stop-opacity="0.15"/>
+        </linearGradient>
+      </defs>
+      <!-- Волосы -->
+      <path d="M58 28 C42 34 36 62 34 96 C32 126 28 156 24 184 C42 178 58 164 64 142 C70 118 72 86 68 54 Z" fill="url(#girlGrad)"/>
+      <!-- Голова -->
+      <circle cx="66" cy="34" r="16" fill="url(#girlGrad)"/>
+      <!-- Шея и плечи/фигура -->
+      <path d="M58 48 C52 58 42 68 38 86 C34 104 38 126 42 150 C46 170 44 188 40 204 L86 204 C80 184 80 160 84 138 C88 112 90 86 82 68 C76 56 70 50 66 48 Z" fill="url(#girlGrad)"/>
+      <!-- Пряди ветром -->
+      <path d="M46 36 C26 52 18 88 12 124 C8 150 6 172 2 190 C12 178 18 150 24 118 C30 88 38 62 50 46 Z" fill="#ffb703" fill-opacity="0.45"/>
+    </svg>
+
+    <!-- Дорога -->
+    <div class="road">
+      <div class="road-curb"></div>
+      <div class="road-lights"></div>
+      <div class="road-dashes"></div>
     </div>
   </div>
 
-  <!-- Основная сцена эфира -->
-  <div class="broadcast-stage">
-    <div class="radar-bg"></div>
-    <div class="radar-sweep"></div>
-
-    <div class="vinyl-row">
-      <div class="vinyl">
-        <div class="vinyl-center"></div>
-      </div>
-      <div class="on-air-box">
-        <div class="on-air-label"><span class="on-air-dot"></span> ON AIR</div>
-        <div class="time-code" id="timeCode">00:00</div>
+  <!-- Верхняя панель -->
+  <div class="dash-header">
+    <div class="car-badge">
+      <div class="badge-box">2110</div>
+      <div class="badge-title">
+        <strong>РАДИОМАЯК</strong>
+        <span>ЧЕСТНЫЙ • ДЛЯ КАРИНЫ</span>
       </div>
     </div>
-
-    <div class="polaroid-stack" id="polaroidStack"></div>
+    <div class="speed-box">
+      <span id="speedNum">88</span>
+      <span>KM/H</span>
+    </div>
   </div>
 
-  <!-- Нижние регуляторы -->
-  <div class="controls-area">
-    <div class="vu-meter" id="vuMeter"></div>
-    <div class="transport-row">
-      <button class="tune-btn" id="tuneBtn" onclick="togglePlay()">▶ Включить эфир</button>
-      <button class="icon-btn" onclick="openTuner()" aria-label="Настройка таймингов">⚙️</button>
+  <!-- Зона текста -->
+  <div class="lyrics-zone">
+    <div class="lyric-stage" id="lyricStage"></div>
+  </div>
+
+  <!-- ВАЗ 2110 (SVG) -->
+  <div class="car-wrap">
+    <div class="car-underglow"></div>
+    <div class="car-body">
+      <svg viewBox="0 0 300 120" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#dce6f2"/>
+            <stop offset="45%" stop-color="#8b9bb0"/>
+            <stop offset="100%" stop-color="#3b4757"/>
+          </linearGradient>
+          <linearGradient id="glassGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#101923"/>
+            <stop offset="50%" stop-color="#1c3347"/>
+            <stop offset="100%" stop-color="#070b10"/>
+          </linearGradient>
+          <radialGradient id="headLight" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#fff8d6"/>
+            <stop offset="45%" stop-color="#ffb703"/>
+            <stop offset="100%" stop-color="rgba(255,183,3,0)"/>
+          </radialGradient>
+          <radialGradient id="tailLight" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#ffd1d6"/>
+            <stop offset="50%" stop-color="#ff2a3c"/>
+            <stop offset="100%" stop-color="rgba(255,42,60,0)"/>
+          </radialGradient>
+          <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <!-- Луч фар -->
+        <polygon points="252,68 300,46 300,96 252,78" fill="url(#headLight)" opacity="0.65"/>
+
+        <!-- Кузов ВАЗ 2110 (седан) -->
+        <path d="M24 82
+                 C22 70 28 62 42 60
+                 L72 58
+                 L102 38
+                 C112 33 132 32 154 33
+                 C172 34 186 38 198 46
+                 L228 58
+                 L256 62
+                 C268 64 276 70 276 80
+                 C276 88 270 92 258 92
+                 L40 92
+                 C28 92 24 88 24 82 Z"
+              fill="url(#bodyGrad)" stroke="#1e2631" stroke-width="1.5"/>
+
+        <!-- Тёмный низ / порог -->
+        <path d="M42 90 L258 90 L254 95 L46 95 Z" fill="#11161d"/>
+
+        <!-- Стекло боковое (тонированное) -->
+        <path d="M88 57 L112 41 C122 37 138 36 154 37 C166 38 176 41 184 48 L204 57 Z"
+              fill="url(#glassGrad)" stroke="#253242" stroke-width="1.2"/>
+        <!-- Стойка B -->
+        <rect x="136" y="37" width="5" height="20" fill="#151c24" transform="rotate(4 136 37)"/>
+        <!-- Ручка двери -->
+        <rect x="146" y="62" width="12" height="3.2" rx="1.5" fill="#11151c"/>
+        <rect x="104" y="62" width="12" height="3.2" rx="1.5" fill="#11151c"/>
+
+        <!-- Линия бампера и молдинг -->
+        <path d="M28 80 L272 80" stroke="#2a3442" stroke-width="2"/>
+        <path d="M30 72 L270 72" stroke="rgba(255,255,255,0.35)" stroke-width="1"/>
+
+        <!-- Задняя фара (слева) -->
+        <rect x="24" y="64" width="16" height="9" rx="2" fill="url(#tailLight)" filter="url(#glow)"/>
+        <!-- Передняя фара (справа) -->
+        <path d="M242 64 L268 66 C272 67 273 72 270 75 L242 73 Z" fill="url(#headLight)" filter="url(#glow)"/>
+        <!-- Противотуманка -->
+        <rect x="250" y="81" width="10" height="4" rx="1.5" fill="#fff2b2"/>
+
+        <!-- Зеркало -->
+        <path d="M192 48 L202 46 L204 52 L190 53 Z" fill="#8b9bb0"/>
+
+        <!-- Сплиттер / губа -->
+        <path d="M238 89 L274 86 L270 92 L240 93 Z" fill="#1c222b"/>
+
+        <!-- Выхлоп -->
+        <rect x="18" y="85" width="12" height="5" rx="2" fill="#7c8796"/>
+
+        <!-- Колёса ВАЗ 2110 -->
+        <g>
+          <!-- Заднее колесо -->
+          <circle cx="78" cy="94" r="20" fill="#0d1015" stroke="#252d38" stroke-width="2"/>
+          <g transform="translate(78 94)" class="wheel-spin">
+            <circle r="12" fill="none" stroke="#b9c6d6" stroke-width="3"/>
+            <line x1="-12" y1="0" x2="12" y2="0" stroke="#9fb0c4" stroke-width="3"/>
+            <line x1="0" y1="-12" x2="0" y2="12" stroke="#9fb0c4" stroke-width="3"/>
+            <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#7d8c9e" stroke-width="2.5"/>
+            <line x1="-8.5" y1="8.5" x2="8.5" y2="-8.5" stroke="#7d8c9e" stroke-width="2.5"/>
+            <circle r="4" fill="#e2e8f0"/>
+          </g>
+          <!-- Переднее колесо -->
+          <circle cx="218" cy="94" r="20" fill="#0d1015" stroke="#252d38" stroke-width="2"/>
+          <g transform="translate(218 94)" class="wheel-spin">
+            <circle r="12" fill="none" stroke="#b9c6d6" stroke-width="3"/>
+            <line x1="-12" y1="0" x2="12" y2="0" stroke="#9fb0c4" stroke-width="3"/>
+            <line x1="0" y1="-12" x2="0" y2="12" stroke="#9fb0c4" stroke-width="3"/>
+            <line x1="-8.5" y1="-8.5" x2="8.5" y2="8.5" stroke="#7d8c9e" stroke-width="2.5"/>
+            <line x1="-8.5" y1="8.5" x2="8.5" y2="-8.5" stroke="#7d8c9e" stroke-width="2.5"/>
+            <circle r="4" fill="#e2e8f0"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Нижняя панель управления -->
+  <div class="deck-panel">
+    <div class="progress-row">
+      <span id="curTime">0:00</span>
+      <div class="progress-track" id="progressTrack" onclick="seekByClick(event)">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span id="durTime">0:00</span>
+    </div>
+
+    <div class="controls-row">
+      <button class="ctrl-btn icon" onclick="prevLine()" aria-label="Предыдущая строка">⏮</button>
+      <button class="ctrl-btn main-play" id="mainPlayBtn" onclick="togglePlay()">▶ ЗАВЕСТИ ДЕСЯТКУ</button>
+      <button class="ctrl-btn icon" onclick="nextLine()" aria-label="Следующая строка">⏭</button>
+      <button class="ctrl-btn icon" onclick="openEditor()" aria-label="Редактор кадров">⚙️</button>
+    </div>
+
+    <div class="line-nav-row">
+      <button class="line-nav-btn" onclick="prevLine()">‹ Пред. строка</button>
+      <div class="line-counter" id="lineCounter">0 / 0</div>
+      <button class="line-nav-btn" onclick="nextLine()">След. строка ›</button>
     </div>
   </div>
 
   <!-- Стартовый экран -->
-  <div class="start-overlay" id="startOverlay">
-    <span class="start-badge">РАДИОСИГНАЛ ДЛЯ КАРИНЫ</span>
-    <h1>ТЫ МОЙ<br><span>РАДИОМАЯК</span></h1>
-    <p>Нажми на кнопку, чтобы поймать волну и запустить эфир с песней «Радиомаяк».</p>
-    <button class="start-big-btn" onclick="startBroadcast()" aria-label="Запустить эфир">📻</button>
-    <div class="start-hint">Звук включится сразу • Честный — Радиомаяк</div>
+  <div class="start-gate" id="startGate">
+    <span class="gate-badge">ВАЗ 2110 • НОЧНАЯ ТРАССА • 2026</span>
+    <h1>КАРИНА,<br><span>ЛОВИ СИГНАЛ</span></h1>
+    <p>Радиомаяк на связи. Нажми, чтобы завести «десятку» и включить текст под песню без пропусков.</p>
+    <button class="ignite-btn" onclick="startExperience()">▶<br>ЗАВЕСТИ</button>
   </div>
 
   <!-- Финальный экран -->
-  <div class="final-screen" id="finalScreen">
-    <div class="final-freq">SIGNAL RECEIVED • 104.8 MHz</div>
-    <div class="final-title">ТЫ ВСЕГДА<br>ДАЙ МНЕ ЗНАК</div>
-    <div class="final-sub">Я на волне. Слышу тебя.</div>
-    <div class="final-card">
-      <p>Карина, ты — мой радиомаяк.<br>Куда бы ни занесло — я ловлю твой сигнал 📡</p>
-    </div>
-    <button class="replay-btn" onclick="replayBroadcast()">🔁 Поймать снова</button>
+  <div class="final-gate" id="finalGate">
+    <span class="gate-badge">СИГНАЛ ПРИНЯТ • 2110</span>
+    <h2>ТЫ МОЙ РАДИОМАЯК ❤️</h2>
+    <p>Карина, куда бы ни занесло — я всегда поймаю твой сигнал. Спасибо, что ты рядом.</p>
+    <button class="replay-btn" onclick="replayAll()">🔁 Врубить ещё раз</button>
   </div>
 
-  <div class="flash" id="flash"></div>
-
-  <!-- Редактор тайм-кодов -->
-  <div class="tuner-modal" id="tunerModal">
-    <div class="tuner-head">
-      <div class="tuner-head-row">
-        <div class="tuner-title">⚙️ Тайм-коды эфира</div>
-        <button class="tuner-close" onclick="closeTuner()">✕ Закрыть</button>
+  <!-- Редактор -->
+  <div class="editor-modal" id="editorModal">
+    <div class="editor-head">
+      <div class="editor-top">
+        <h3>⚙️ Тайминги и строки</h3>
+        <button class="close-editor" onclick="closeEditor()">✕ Закрыть</button>
       </div>
-      <div class="tuner-clock" id="tunerClock">0:00.0</div>
-      <input type="range" class="tuner-range" id="tunerRange" min="0" max="240" step="0.05" value="0" oninput="onScrub(this.value)">
-      <div class="tuner-btns">
-        <button class="main" id="tunerPlayBtn" onclick="tunerTogglePlay()">▶ Играть</button>
-        <button onclick="tunerNudge(-1)">-1с</button>
-        <button onclick="tunerNudge(-0.2)">-0.2с</button>
-        <button onclick="tunerNudge(0.2)">+0.2с</button>
-        <button onclick="tunerNudge(1)">+1с</button>
+      <div class="editor-clock" id="editorClock">0:00.0</div>
+      <input type="range" class="editor-range" id="editorRange" min="0" max="240" step="0.05" value="0" oninput="onEditorScrub(this.value)">
+      <div class="editor-audio-row">
+        <button class="main" id="editorPlayBtn" onclick="editorTogglePlay()">▶ Играть</button>
+        <button onclick="editorNudge(-1)">-1с</button>
+        <button onclick="editorNudge(-0.2)">-0.2с</button>
+        <button onclick="editorNudge(0.2)">+0.2с</button>
+        <button onclick="editorNudge(1)">+1с</button>
       </div>
     </div>
 
-    <div class="tuner-list" id="tunerList"></div>
+    <div class="editor-list" id="editorList"></div>
 
-    <div class="tuner-footer">
-      <button class="tf-add" onclick="addCue()">+ Строка</button>
-      <button class="tf-save" onclick="saveCues(true)">💾 Сохранить</button>
-      <button class="tf-dl" onclick="downloadHtml()">⬇️ Скачать index.html</button>
+    <div class="editor-foot">
+      <button class="ef-add" onclick="addCue()">+ Строка</button>
+      <button class="ef-save" onclick="saveCues(true)">💾 Сохранить</button>
+      <button class="ef-dl" onclick="downloadHtml()">⬇️ Скачать index.html</button>
     </div>
   </div>
 </div>
 
-<audio id="audio" src="radiomayak.mp3?v=2" preload="auto" playsinline webkit-playsinline></audio>
+<audio id="audio" src="radiomayak.mp3?v=3" preload="auto" playsinline webkit-playsinline></audio>
 
-<!-- Встроенные кадры эфира -->
+<!-- Встроенные строки по умолчанию -->
 <script id="initial-frames" type="application/json">
 [
   {
-    "time": 12.0,
-    "tag": "📡 СИГНАЛ В ЭФИРЕ",
-    "text": "Ты мой радиомаяк,<br>слышь, алло, ты дай мне знак",
-    "sub": "Я на волне",
+    "time": 8.0,
+    "tag": "📡 СИГНАЛ",
+    "text": "Ты мой радиомаяк",
+    "sub": "Слышь, алло, ты дай мне знак",
     "caption": "«Ты мой радиомаяк, слышь, алло, ты дай мне знак»",
-    "stickers": "📡 🌊 ✨",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 17.5,
-    "tag": "🌊 ЧАСТОТА",
-    "text": "Просто утону в тебе,<br>пока пацаны в делах",
-    "sub": "",
+    "time": 13.5,
+    "tag": "🌊 ВОЛНА",
+    "text": "Я на волне твоей",
+    "sub": "Ловлю каждый твой сигнал",
+    "caption": "«Я на волне твоей»",
+    "huge": false
+  },
+  {
+    "time": 19.0,
+    "tag": "🚗 ТРАССА",
+    "text": "Просто утону в тебе",
+    "sub": "Пока пацаны в делах",
     "caption": "«Просто утону в тебе, пока пацаны в делах»",
-    "stickers": "",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 23.0,
-    "tag": "🎨 ЛИНИИ",
+    "time": 25.0,
+    "tag": "🎨 РИСУНОК",
     "text": "Мне понравился безумно<br>души твоей рисунок",
     "sub": "",
     "caption": "«Мне понравился безумно души твоей рисунок»",
-    "stickers": "🎨",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 28.5,
-    "tag": "❓ РЕАЛЬНОСТЬ",
+    "time": 31.0,
+    "tag": "❓ НАЯВУ?",
     "text": "Ты наяву была<br>или я тебя придумал?",
     "sub": "",
     "caption": "«Ты наяву была или я тебя придумал?»",
-    "stickers": "",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 34.0,
-    "tag": "🌸 МЕЧТЫ",
+    "time": 37.0,
+    "tag": "🌸 ЦВЕТЫ",
     "text": "Сохраню в своих мечтах,<br>как ты купаешься в цветах",
     "sub": "",
     "caption": "«Сохраню в своих мечтах, как ты купаешься в цветах»",
-    "stickers": "🌸 ✨",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 40.0,
-    "tag": "📡 ГЛАВНЫЙ СИГНАЛ",
-    "text": "Ты мой радиомаяк,<br>слышь, алло, ты дай мне знак",
-    "sub": "Карина, это про тебя",
+    "time": 44.0,
+    "tag": "📡 ГЛАВНОЕ",
+    "text": "Ты мой радиомаяк",
+    "sub": "Слышь, алло, ты дай мне знак",
     "caption": "«Ты мой радиомаяк, слышь, алло, ты дай мне знак»",
-    "stickers": "📡 💙 ✨",
-    "huge": true,
-    "flash": true
+    "huge": true
   },
   {
-    "time": 47.0,
+    "time": 51.0,
     "tag": "🌌 КРАСОТА",
     "text": "Для себя тайно<br>в корейских красотах теряясь",
     "sub": "",
     "caption": "«Для себя тайно в корейских красотах теряясь»",
-    "stickers": "",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 53.0,
+    "time": 58.0,
     "tag": "🌫 ТУМАН",
     "text": "Затяжкой пал в туман,<br>все обиды передумаю",
     "sub": "",
     "caption": "«Затяжкой пал в туман, все обиды передумаю»",
-    "stickers": "",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 59.0,
+    "time": 65.0,
     "tag": "📞 НОМЕР",
     "text": "Наизусть шепчу<br>твой номер",
     "sub": "",
     "caption": "«Наизусть шепчу твой номер»",
-    "stickers": "📞",
-    "huge": false,
-    "flash": false
+    "huge": false
   },
   {
-    "time": 65.0,
-    "tag": "📻 ФИНАЛ ЭФИРА",
+    "time": 73.0,
+    "tag": "❤️ ДЛЯ КАРИНЫ",
     "text": "Ты мой радиомаяк.<br>Я на волне.",
-    "sub": "Всегда дай мне знак.",
+    "sub": "Карина, всегда дай мне знак",
     "caption": "Ты мой радиомаяк. Я на волне.",
-    "stickers": "📡 💙 ✨",
-    "huge": true,
-    "flash": true
+    "huge": true
   }
 ]
 </script>
 
 <script>
-  const STORAGE_KEY = 'karina_radio_fm_frames_v2';
+  const STORAGE_KEY = 'karina_vaz2110_frames_v3';
+  const MIN_SHOW_MS = 1300; // минимальное время показа строки, чтобы текст не пропускался
 
   function loadFrames() {
     try {
@@ -1065,35 +1172,35 @@
 
   let frames = loadFrames();
   let scenes = [];
-  let currentScene = -1;
+  let displayedIdx = -1;
+  let pendingQueue = [];
+  let lastVisualChange = 0;
+
   let playing = false;
-  let rafId = null;
-  let tunerOpen = false;
   let finished = false;
+  let rafId = null;
+  let isBuffering = false;
+  let editorOpen = false;
+  let speedVal = 88;
 
   const audio = document.getElementById('audio');
-  const radioDeck = document.getElementById('radioDeck');
-  const startOverlay = document.getElementById('startOverlay');
-  const finalScreen = document.getElementById('finalScreen');
-  const flash = document.getElementById('flash');
-  const timeCode = document.getElementById('timeCode');
-  const tuneBtn = document.getElementById('tuneBtn');
-  const polaroidStack = document.getElementById('polaroidStack');
-  const vuMeter = document.getElementById('vuMeter');
-  const tunerModal = document.getElementById('tunerModal');
-  const tunerClock = document.getElementById('tunerClock');
-  const tunerRange = document.getElementById('tunerRange');
-  const tunerPlayBtn = document.getElementById('tunerPlayBtn');
-  const tunerList = document.getElementById('tunerList');
+  const appShell = document.getElementById('appShell');
+  const startGate = document.getElementById('startGate');
+  const finalGate = document.getElementById('finalGate');
+  const lyricStage = document.getElementById('lyricStage');
+  const mainPlayBtn = document.getElementById('mainPlayBtn');
+  const curTimeEl = document.getElementById('curTime');
+  const durTimeEl = document.getElementById('durTime');
+  const progressFill = document.getElementById('progressFill');
+  const progressTrack = document.getElementById('progressTrack');
+  const lineCounter = document.getElementById('lineCounter');
+  const speedNum = document.getElementById('speedNum');
 
-  const VU_COUNT = 22;
-  const vuBars = [];
-  for (let i = 0; i < VU_COUNT; i++) {
-    const b = document.createElement('div');
-    b.className = 'vu-bar';
-    vuMeter.appendChild(b);
-    vuBars.push(b);
-  }
+  const editorModal = document.getElementById('editorModal');
+  const editorList = document.getElementById('editorList');
+  const editorClock = document.getElementById('editorClock');
+  const editorRange = document.getElementById('editorRange');
+  const editorPlayBtn = document.getElementById('editorPlayBtn');
 
   function fmt(sec, tenths = false) {
     if (!isFinite(sec) || sec < 0) sec = 0;
@@ -1101,151 +1208,167 @@
     const s = Math.floor(sec % 60);
     const t = Math.floor((sec % 1) * 10);
     return tenths
-      ? `${m}:${String(s).padStart(2,'0')}.${t}`
-      : `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+      ? `${m}:${String(s).padStart(2, '0')}.${t}`
+      : `${m}:${String(s).padStart(2, '0')}`;
   }
 
+  // Собираем сцены и DOM-карточки
   function buildScenes() {
-    frames.sort((a,b) => a.time - b.time);
+    frames.sort((a, b) => a.time - b.time);
     scenes = frames.map((f, idx) => {
       const next = frames[idx + 1];
-      const end = next ? next.time : f.time + 7.0;
-      const stickers = (f.stickers || '').trim()
-        ? f.stickers.trim().split(/\s+/).filter(Boolean)
-        : [];
+      const end = next ? next.time : f.time + 8.0;
       return {
-        time: f.time,
-        end: Math.max(f.time + 0.4, end),
+        time: Number(f.time) || 0,
+        end: Math.max((Number(f.time) || 0) + 1.0, end),
         tag: f.tag || '',
         text: f.text || '',
         sub: f.sub || '',
         caption: f.caption || f.text || '',
-        stickers,
-        huge: !!f.huge,
-        flash: !!f.flash
+        huge: !!f.huge
       };
     });
 
-    polaroidStack.innerHTML = '';
+    lyricStage.innerHTML = '';
     scenes.forEach((sc, idx) => {
       const card = document.createElement('div');
-      card.className = 'polaroid-card';
-      card.dataset.scene = idx;
-
-      let html = '';
-      if (sc.tag) html += `<div class="card-tag">${sc.tag}</div>`;
-      if (sc.text) html += `<div class="card-title ${sc.huge ? 'huge' : ''}">${sc.text}</div>`;
-      if (sc.sub) html += `<div class="card-sub">${sc.sub}</div>`;
-      if (sc.stickers.length) {
-        html += `<div class="card-stickers">${sc.stickers.map(s => `<div class="card-sticker">${s}</div>`).join('')}</div>`;
-      }
-      if (sc.caption) html += `<div class="card-caption">${sc.caption}</div>`;
-
-      card.innerHTML = html;
-      polaroidStack.appendChild(card);
+      card.className = 'lyric-card' + (sc.huge ? ' huge' : '');
+      card.dataset.idx = idx;
+      let inner = '';
+      if (sc.tag) inner += `<div class="lyric-tag">${sc.tag}</div>`;
+      if (sc.text) inner += `<div class="lyric-text">${sc.text}</div>`;
+      if (sc.sub) inner += `<div class="lyric-sub">${sc.sub}</div>`;
+      if (sc.caption) inner += `<div class="lyric-caption">${sc.caption}</div>`;
+      card.innerHTML = inner;
+      lyricStage.appendChild(card);
     });
 
-    currentScene = -1;
+    displayedIdx = -1;
+    pendingQueue = [];
   }
 
-  function triggerFlash() {
-    flash.classList.remove('go');
-    void flash.offsetWidth;
-    flash.classList.add('go');
-  }
+  function showScene(idx, force = false) {
+    if (idx < 0 || idx >= scenes.length) return;
+    if (!force && idx === displayedIdx) return;
+    displayedIdx = idx;
+    lastVisualChange = performance.now();
 
-  function showScene(idx) {
-    if (idx === currentScene) return;
-    currentScene = idx;
-    const cards = polaroidStack.children;
+    const cards = lyricStage.children;
     for (let i = 0; i < cards.length; i++) {
       cards[i].classList.toggle('active', i === idx);
     }
-    const sc = scenes[idx];
-    if (sc && sc.flash) {
-      triggerFlash();
-      burstSignals(10);
+
+    lineCounter.textContent = `${idx + 1} / ${scenes.length}`;
+
+    // Искры при крупной строке
+    if (scenes[idx].huge) {
+      burstSparks(8);
     }
   }
 
-  function updateVU(t) {
+  function updateProgressAndTime(t) {
+    curTimeEl.textContent = fmt(t);
+    const dur = isFinite(audio.duration) ? audio.duration : 0;
+    durTimeEl.textContent = fmt(dur);
+    if (dur > 0) {
+      const pct = Math.min(100, Math.max(0, (t / dur) * 100));
+      progressFill.style.width = pct.toFixed(2) + '%';
+    }
+  }
+
+  function updateSpeed() {
     if (!playing) {
-      for (let i = 0; i < VU_COUNT; i++) {
-        vuBars[i].style.transform = 'scaleY(0.2)';
-        vuBars[i].style.opacity = '0.35';
-      }
+      speedNum.textContent = '0';
       return;
     }
-    const beat = Math.sin(t * 6.2) * 0.5 + 0.5;
-    const beat2 = Math.sin(t * 11.7 + 1.3) * 0.5 + 0.5;
-    for (let i = 0; i < VU_COUNT; i++) {
-      const wave = Math.abs(Math.sin(t * 4.5 + i * 0.55));
-      const val = Math.max(0.16, Math.min(1, wave * 0.65 + beat * 0.25 + beat2 * 0.12));
-      vuBars[i].style.transform = `scaleY(${val.toFixed(3)})`;
-      vuBars[i].style.opacity = (0.55 + val * 0.45).toFixed(2);
-    }
+    speedVal = 82 + Math.floor(Math.sin(audio.currentTime * 2.3) * 9 + Math.sin(audio.currentTime * 5.7) * 4);
+    speedNum.textContent = String(Math.max(60, Math.min(128, speedVal)));
   }
 
-  function updateUI(songTime) {
-    if (!scenes.length) return;
-
-    let sceneIdx = 0;
-    for (let i = 0; i < scenes.length; i++) {
-      if (songTime >= scenes[i].time) sceneIdx = i;
-    }
-
-    showScene(sceneIdx);
-    timeCode.textContent = fmt(songTime);
-    updateVU(songTime);
-
-    const lastEnd = scenes[scenes.length - 1].end;
-    if (songTime >= lastEnd && !finished && !tunerOpen) {
-      finishBroadcast();
-    }
-  }
-
-  function loop() {
+  // Главный цикл: ГАРАНТИРУЕТ, что строки не пропускаются
+  function tick() {
     if (!playing) return;
+
     const t = audio.currentTime;
-    if (scenes.length && t >= scenes[0].time - 0.4) {
-      updateUI(t);
+    updateProgressAndTime(t);
+    updateSpeed();
+
+    if (!isBuffering && !audio.seeking) {
+      const now = performance.now();
+
+      // 1) Если есть очередь пропущенных строк — показываем по одной с задержкой MIN_SHOW_MS
+      if (pendingQueue.length > 0) {
+        if (now - lastVisualChange >= MIN_SHOW_MS) {
+          const nextIdx = pendingQueue.shift();
+          showScene(nextIdx, true);
+        }
+      }
+
+      // 2) Определяем, до какой сцены уже дошло время
+      let targetIdx = 0;
+      for (let i = 0; i < scenes.length; i++) {
+        if (t >= scenes[i].time) targetIdx = i;
+      }
+
+      if (displayedIdx < 0) {
+        // Старт с первой строки
+        showScene(0, true);
+      } else if (targetIdx > displayedIdx) {
+        // Если перескочили через несколько строк (лаг/буфер/тап вперёд) — не пропускаем!
+        for (let i = displayedIdx + 1; i <= targetIdx; i++) {
+          if (!pendingQueue.includes(i)) pendingQueue.push(i);
+        }
+        // Если очередь позволяет и прошло достаточно времени — сразу шагнём, иначе ждём в очереди
+        if (now - lastVisualChange >= MIN_SHOW_MS && pendingQueue.length > 0) {
+          const nextIdx = pendingQueue.shift();
+          showScene(nextIdx, true);
+        }
+      }
+
+      // 3) Финал, когда дошли до последней строки и она уже показана
+      if (pendingQueue.length === 0 && displayedIdx === scenes.length - 1 && scenes.length > 0) {
+        const lastEnd = scenes[scenes.length - 1].end;
+        if (t >= lastEnd && !finished) {
+          finishExperience();
+        }
+      }
     }
-    rafId = requestAnimationFrame(loop);
+
+    rafId = requestAnimationFrame(tick);
   }
 
-  function startBroadcast() {
-    startOverlay.classList.add('hidden');
-    finalScreen.classList.remove('show');
+  function startPlayback() {
+    if (!scenes.length) return;
+    startGate.classList.add('hidden');
+    finalGate.classList.remove('show');
     finished = false;
 
-    if (!scenes.length) return;
-    const startTime = scenes[0].time;
+    const startTime = Math.max(0, scenes[0].time - 0.25);
 
-    radioDeck.classList.add('playing');
-    tuneBtn.textContent = '❚❚ Пауза эфира';
-
-    // Разблокировка звука внутри клика для iOS
+    // Разблокировка звука на iOS
     const p = audio.play();
     try { audio.currentTime = startTime; } catch (e) {}
 
-    const onStart = () => {
+    const onSuccess = () => {
       try { audio.currentTime = startTime; } catch (e) {}
       playing = true;
-      radioDeck.classList.add('playing');
-      tuneBtn.textContent = '❚❚ Пауза эфира';
-      currentScene = -1;
-      updateUI(startTime);
+      isBuffering = false;
+      appShell.classList.add('playing');
+      mainPlayBtn.textContent = '❚❚ ПАУЗА';
+      displayedIdx = -1;
+      pendingQueue = [];
+      showScene(0, true);
       cancelAnimationFrame(rafId);
-      loop();
+      tick();
     };
 
     if (p && p.then) {
-      p.then(onStart).catch(() => {
-        startOverlay.classList.remove('hidden');
-        radioDeck.classList.remove('playing');
+      p.then(onSuccess).catch(() => {
+        startGate.classList.remove('hidden');
+        appShell.classList.remove('playing');
       });
     } else {
-      onStart();
+      onSuccess();
     }
 
     audio.addEventListener('loadedmetadata', () => {
@@ -1253,162 +1376,209 @@
     }, { once: true });
   }
 
+  function startExperience() {
+    startPlayback();
+  }
+
   function togglePlay() {
-    if (startOverlay.classList.contains('hidden') === false) {
-      startBroadcast();
+    if (!startGate.classList.contains('hidden')) {
+      startPlayback();
       return;
     }
-    if (finalScreen.classList.contains('show')) {
-      replayBroadcast();
+    if (finalGate.classList.contains('show')) {
+      replayAll();
       return;
     }
+    if (!scenes.length) return;
+
     if (audio.paused) {
       audio.play();
       playing = true;
-      radioDeck.classList.add('playing');
-      tuneBtn.textContent = '❚❚ Пауза эфира';
-      loop();
+      appShell.classList.add('playing');
+      mainPlayBtn.textContent = '❚❚ ПАУЗА';
+      cancelAnimationFrame(rafId);
+      tick();
     } else {
       audio.pause();
       playing = false;
-      radioDeck.classList.remove('playing');
-      tuneBtn.textContent = '▶ Продолжить эфир';
+      appShell.classList.remove('playing');
+      mainPlayBtn.textContent = '▶ ПРОДОЛЖИТЬ';
       cancelAnimationFrame(rafId);
-      updateVU(0);
     }
   }
 
-  function finishBroadcast() {
+  function finishExperience() {
     if (finished) return;
     finished = true;
     playing = false;
     cancelAnimationFrame(rafId);
-    radioDeck.classList.remove('playing');
+    appShell.classList.remove('playing');
     audio.pause();
-    tuneBtn.textContent = '▶ Включить эфир';
-    finalScreen.classList.add('show');
-    burstSignals(18);
+    mainPlayBtn.textContent = '▶ ЗАВЕСТИ ДЕСЯТКУ';
+    finalGate.classList.add('show');
+    burstSparks(18);
   }
 
-  function replayBroadcast() {
-    finalScreen.classList.remove('show');
+  function replayAll() {
+    finalGate.classList.remove('show');
     finished = false;
-    currentScene = -1;
-    startBroadcast();
+    displayedIdx = -1;
+    pendingQueue = [];
+    startPlayback();
   }
 
-  audio.addEventListener('ended', finishBroadcast);
+  // Ручное переключение строк (без пропусков)
+  function nextLine() {
+    if (!scenes.length) return;
+    pendingQueue = [];
+    const next = Math.min(scenes.length - 1, (displayedIdx < 0 ? 0 : displayedIdx + 1));
+    showScene(next, true);
+    if (scenes[next]) {
+      try { audio.currentTime = scenes[next].time; } catch (e) {}
+    }
+  }
 
-  // ===== РЕДАКТОР ТАЙМ-КОДОВ =====
-  function openTuner() {
-    tunerOpen = true;
+  function prevLine() {
+    if (!scenes.length) return;
+    pendingQueue = [];
+    const prev = Math.max(0, (displayedIdx <= 0 ? 0 : displayedIdx - 1));
+    showScene(prev, true);
+    if (scenes[prev]) {
+      try { audio.currentTime = scenes[prev].time; } catch (e) {}
+    }
+  }
+
+  function seekByClick(e) {
+    if (!isFinite(audio.duration)) return;
+    const rect = progressTrack.getBoundingClientRect();
+    const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    audio.currentTime = ratio * audio.duration;
+    // После ручного перехода ставим ближайшую строку без очереди
+    let nearest = 0;
+    for (let i = 0; i < scenes.length; i++) {
+      if (audio.currentTime >= scenes[i].time) nearest = i;
+    }
+    pendingQueue = [];
+    showScene(nearest, true);
+  }
+
+  // Буферизация: не двигаем текст, пока грузится звук
+  audio.addEventListener('waiting', () => { isBuffering = true; });
+  audio.addEventListener('stalled', () => { isBuffering = true; });
+  audio.addEventListener('playing', () => { isBuffering = false; });
+  audio.addEventListener('canplay', () => { isBuffering = false; });
+  audio.addEventListener('ended', () => {
+    if (!editorOpen) finishExperience();
+  });
+
+  audio.addEventListener('loadedmetadata', () => {
+    durTimeEl.textContent = fmt(audio.duration);
+    if (isFinite(audio.duration)) editorRange.max = audio.duration.toFixed(2);
+  });
+
+  // ===== РЕДАКТОР =====
+  function openEditor() {
+    editorOpen = true;
     audio.pause();
     playing = false;
-    radioDeck.classList.remove('playing');
+    appShell.classList.remove('playing');
     cancelAnimationFrame(rafId);
-    tunerModal.classList.add('open');
-    tunerPlayBtn.textContent = '▶ Играть';
-    if (audio.duration) tunerRange.max = audio.duration.toFixed(2);
-    tunerRange.value = audio.currentTime.toFixed(2);
-    tunerClock.textContent = fmt(audio.currentTime, true);
-    renderTunerList();
+    editorModal.classList.add('open');
+    editorPlayBtn.textContent = '▶ Играть';
+    if (isFinite(audio.duration)) editorRange.max = audio.duration.toFixed(2);
+    editorRange.value = audio.currentTime.toFixed(2);
+    editorClock.textContent = fmt(audio.currentTime, true);
+    renderEditorList();
   }
 
-  function closeTuner() {
-    tunerOpen = false;
+  function closeEditor() {
+    editorOpen = false;
     audio.pause();
     playing = false;
-    tunerModal.classList.remove('open');
+    editorModal.classList.remove('open');
     buildScenes();
-    if (!startOverlay.classList.contains('hidden')) return;
-    tuneBtn.textContent = '▶ Включить эфир';
+    if (startGate.classList.contains('hidden')) {
+      mainPlayBtn.textContent = '▶ ЗАВЕСТИ ДЕСЯТКУ';
+    }
   }
 
-  function renderTunerList() {
-    tunerList.innerHTML = '';
-    frames.sort((a,b) => a.time - b.time);
+  function renderEditorList() {
+    editorList.innerHTML = '';
+    frames.sort((a, b) => a.time - b.time);
     frames.forEach((f, idx) => {
-      const el = document.createElement('div');
-      el.className = 'cue-item';
-      el.innerHTML = `
+      const card = document.createElement('div');
+      card.className = 'cue-card';
+      card.innerHTML = `
         <div class="cue-top">
-          <span class="cue-idx">#${idx + 1}</span>
-          <input class="cue-time" type="number" step="0.05" value="${Number(f.time).toFixed(2)}" onchange="changeTime(${idx}, this.value)">
-          <button class="cue-btn" onclick="setTimeNow(${idx})">📍 Взять время</button>
+          <span class="cue-num">#${idx + 1}</span>
+          <input class="cue-time" type="number" step="0.05" value="${Number(f.time).toFixed(2)}" onchange="editTime(${idx}, this.value)">
+          <button class="cue-btn" onclick="takeTimeNow(${idx})">📍 Взять время</button>
           <button class="cue-btn ghost" onclick="playFromCue(${idx})">▶ С строки</button>
-          <button class="cue-btn danger" onclick="removeCue(${idx})">🗑</button>
+          <button class="cue-btn red" onclick="removeCue(${idx})">🗑</button>
         </div>
-        <input class="cue-input" type="text" placeholder="Тег (например: 📡 СИГНАЛ)" value="${escAttr(f.tag||'')}" oninput="editField(${idx},'tag',this.value)">
-        <textarea class="cue-textarea" placeholder="Главный текст (можно <br>)" oninput="editField(${idx},'text',this.value)">${escHtml(f.text||'')}</textarea>
-        <input class="cue-input" type="text" placeholder="Подпись (sub)" value="${escAttr(f.sub||'')}" oninput="editField(${idx},'sub',this.value)">
-        <input class="cue-input" type="text" placeholder="Субтитр внизу карточки" value="${escAttr(f.caption||'')}" oninput="editField(${idx},'caption',this.value)">
-        <input class="cue-input" type="text" placeholder="Стикеры через пробел: 📡 🌊 ✨" value="${escAttr(f.stickers||'')}" oninput="editField(${idx},'stickers',this.value)">
-        <div style="display:flex;gap:12px;font-size:11.5px;color:#8fa89d;">
-          <label><input type="checkbox" ${f.huge?'checked':''} onchange="editField(${idx},'huge',this.checked)"> Крупный текст</label>
-          <label><input type="checkbox" ${f.flash?'checked':''} onchange="editField(${idx},'flash',this.checked)"> Вспышка</label>
-        </div>
+        <input class="cue-input" type="text" placeholder="Тег (например: 📡 СИГНАЛ)" value="${escAttr(f.tag || '')}" oninput="editField(${idx},'tag',this.value)">
+        <textarea class="cue-area" placeholder="Текст строки (можно <br>)" oninput="editField(${idx},'text',this.value)">${escHtml(f.text || '')}</textarea>
+        <input class="cue-input" type="text" placeholder="Подзаголовок (sub)" value="${escAttr(f.sub || '')}" oninput="editField(${idx},'sub',this.value)">
+        <input class="cue-input" type="text" placeholder="Субтитр внизу" value="${escAttr(f.caption || '')}" oninput="editField(${idx},'caption',this.value)">
+        <label style="display:flex;align-items:center;gap:6px;font-size:11.5px;color:#9aa7b8;">
+          <input type="checkbox" ${f.huge ? 'checked' : ''} onchange="editField(${idx},'huge',this.checked)"> Крупная строка (акцент)
+        </label>
       `;
-      tunerList.appendChild(el);
+      editorList.appendChild(card);
     });
   }
 
   function escHtml(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function escAttr(s) { return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
   function editField(idx, key, val) { if (frames[idx]) frames[idx][key] = val; }
-  function changeTime(idx, val) { if (frames[idx]) frames[idx].time = Math.max(0, Number(val)||0); }
-  function setTimeNow(idx) {
+  function editTime(idx, val) { if (frames[idx]) frames[idx].time = Math.max(0, Number(val) || 0); }
+  function takeTimeNow(idx) {
     if (!frames[idx]) return;
     frames[idx].time = Number(audio.currentTime.toFixed(2));
-    renderTunerList();
+    renderEditorList();
   }
-  function removeCue(idx) { frames.splice(idx, 1); renderTunerList(); }
+  function removeCue(idx) { frames.splice(idx, 1); renderEditorList(); }
   function addCue() {
     frames.push({
       time: Number(audio.currentTime.toFixed(2)),
-      tag: "📡 НОВЫЙ СИГНАЛ",
+      tag: "📡 НОВАЯ СТРОКА",
       text: "Текст строки",
       sub: "",
-      caption: "Подпись",
-      stickers: "📡",
-      huge: false,
-      flash: false
+      caption: "",
+      huge: false
     });
-    renderTunerList();
-    tunerList.scrollTop = tunerList.scrollHeight;
+    renderEditorList();
+    editorList.scrollTop = editorList.scrollHeight;
   }
 
-  function tunerTogglePlay() {
+  function editorTogglePlay() {
     if (audio.paused) {
       audio.play();
-      tunerPlayBtn.textContent = '❚❚ Пауза';
+      editorPlayBtn.textContent = '❚❚ Пауза';
     } else {
       audio.pause();
-      tunerPlayBtn.textContent = '▶ Играть';
+      editorPlayBtn.textContent = '▶ Играть';
     }
   }
 
-  function tunerNudge(d) {
+  function editorNudge(d) {
     audio.pause();
-    tunerPlayBtn.textContent = '▶ Играть';
-    audio.currentTime = Math.max(0, Math.min(audio.duration||9999, audio.currentTime + d));
-    tunerClock.textContent = fmt(audio.currentTime, true);
-    tunerRange.value = audio.currentTime.toFixed(2);
+    editorPlayBtn.textContent = '▶ Играть';
+    audio.currentTime = Math.max(0, Math.min(audio.duration || 9999, audio.currentTime + d));
+    editorClock.textContent = fmt(audio.currentTime, true);
+    editorRange.value = audio.currentTime.toFixed(2);
   }
 
-  function onScrub(v) {
+  function onEditorScrub(v) {
     audio.currentTime = Number(v);
-    tunerClock.textContent = fmt(audio.currentTime, true);
+    editorClock.textContent = fmt(audio.currentTime, true);
   }
 
   audio.addEventListener('timeupdate', () => {
-    if (tunerOpen) {
-      tunerClock.textContent = fmt(audio.currentTime, true);
-      tunerRange.value = audio.currentTime.toFixed(2);
+    if (editorOpen) {
+      editorClock.textContent = fmt(audio.currentTime, true);
+      editorRange.value = audio.currentTime.toFixed(2);
     }
-  });
-
-  audio.addEventListener('loadedmetadata', () => {
-    if (isFinite(audio.duration)) tunerRange.max = audio.duration.toFixed(2);
   });
 
   function playFromCue(idx) {
@@ -1416,15 +1586,15 @@
     if (!f) return;
     try { audio.currentTime = f.time; } catch (e) {}
     audio.play();
-    tunerPlayBtn.textContent = '❚❚ Пауза';
+    editorPlayBtn.textContent = '❚❚ Пауза';
   }
 
   function saveCues(alertUser = false) {
-    frames.sort((a,b) => a.time - b.time);
+    frames.sort((a, b) => a.time - b.time);
     localStorage.setItem(STORAGE_KEY, JSON.stringify(frames));
     buildScenes();
     if (alertUser) {
-      alert('Тайм-коды сохранены! Нажми «⬇️ Скачать index.html», чтобы вшить их в файл для GitHub.');
+      alert('Тайминги сохранены! Нажми «⬇️ Скачать index.html», затем загрузи этот файл в GitHub вместо старого index.html.');
     }
   }
 
@@ -1433,12 +1603,12 @@
     const clone = document.documentElement.cloneNode(true);
     const cfg = clone.querySelector('#initial-frames');
     if (cfg) cfg.textContent = JSON.stringify(frames, null, 2);
-    const tm = clone.querySelector('#tunerModal'); if (tm) tm.classList.remove('open');
-    const so = clone.querySelector('#startOverlay'); if (so) so.classList.remove('hidden');
-    const fs = clone.querySelector('#finalScreen'); if (fs) fs.classList.remove('show');
-    const rd = clone.querySelector('#radioDeck'); if (rd) rd.classList.remove('playing');
-    const ps = clone.querySelector('#polaroidStack'); if (ps) ps.innerHTML = '';
-    const tl = clone.querySelector('#tunerList'); if (tl) tl.innerHTML = '';
+    const em = clone.querySelector('#editorModal'); if (em) em.classList.remove('open');
+    const sg = clone.querySelector('#startGate'); if (sg) sg.classList.remove('hidden');
+    const fg = clone.querySelector('#finalGate'); if (fg) fg.classList.remove('show');
+    const sh = clone.querySelector('#appShell'); if (sh) sh.classList.remove('playing');
+    const ls = clone.querySelector('#lyricStage'); if (ls) ls.innerHTML = '';
+    const el = clone.querySelector('#editorList'); if (el) el.innerHTML = '';
 
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -1452,39 +1622,71 @@
     setTimeout(() => URL.revokeObjectURL(url), 2000);
   }
 
-  // Клик по сцене — пауза/продолжить
-  radioDeck.addEventListener('click', (e) => {
-    if (e.target.closest('button')) return;
-    if (e.target.closest('.tuner-modal')) return;
-    if (!startOverlay.classList.contains('hidden')) return;
-    if (finalScreen.classList.contains('show')) return;
-    if (tunerOpen) return;
-    togglePlay();
+  // Вращение колёс через CSS-переменную / Web Animations API
+  const wheelGroups = document.querySelectorAll('.wheel-spin');
+  function animateWheels() {
+    if (!playing) {
+      wheelGroups.forEach(g => g.style.transform = 'rotate(0deg)');
+      return;
+    }
+    const angle = (audio.currentTime * 720) % 360;
+    wheelGroups.forEach(g => {
+      const base = g.getAttribute('data-base') || (g.parentElement.cx ? '' : '');
+      if (g.dataset.tx) {
+        g.style.transform = `translate(${g.dataset.tx}px, ${g.dataset.ty}px) rotate(${angle}deg)`;
+      }
+    });
+    rafIdWheel = requestAnimationFrame(animateWheels);
+  }
+  // Установим базовые координаты для колёс из атрибутов cx/cy
+  wheelGroups.forEach(g => {
+    const circle = g.parentElement.querySelector('circle');
+    if (circle) {
+      const cx = circle.getAttribute('cx');
+      const cy = circle.getAttribute('cy');
+      g.dataset.tx = cx;
+      g.dataset.ty = cy;
+      g.removeAttribute('transform');
+    }
   });
+  let rafIdWheel = null;
 
-  function burstSignals(count) {
+  function burstSparks(count) {
     const cx = window.innerWidth / 2;
     const cy = window.innerHeight * 0.42;
-    const icons = ['📡','✨','🌊','💙','📻'];
+    const icons = ['🔥','⚡','❤️','💨','✨','🏁'];
     for (let i = 0; i < count; i++) {
       setTimeout(() => {
         const el = document.createElement('div');
-        el.className = 'floating-sig';
+        el.className = 'spark';
         el.textContent = icons[i % icons.length];
         const dx = (Math.random() * 120 - 60).toFixed(0) + 'px';
         const rot = (Math.random() * 30 - 15).toFixed(0) + 'deg';
-        el.style.left = (cx + (Math.random() * 80 - 40)) + 'px';
-        el.style.top = (cy + (Math.random() * 60 - 30)) + 'px';
+        el.style.left = (cx + (Math.random() * 70 - 35)) + 'px';
+        el.style.top = (cy + (Math.random() * 50 - 25)) + 'px';
         el.style.fontSize = (18 + Math.random() * 14) + 'px';
         el.style.setProperty('--dx', dx);
         el.style.setProperty('--rot', rot);
         document.body.appendChild(el);
-        setTimeout(() => el.remove(), 1350);
-      }, i * 28);
+        setTimeout(() => el.remove(), 1250);
+      }, i * 26);
     }
   }
 
+  // Запускаем анимацию колёс вместе с основным циклом
+  const origTick = tick;
+  tick = function() {
+    origTick();
+    if (playing) {
+      const angle = (audio.currentTime * 760) % 360;
+      wheelGroups.forEach(g => {
+        g.style.transform = `translate(${g.dataset.tx}px, ${g.dataset.ty}px) rotate(${angle}deg)`;
+      });
+    }
+  };
+
   buildScenes();
+  durTimeEl.textContent = '0:00';
 </script>
 </body>
 </html>
