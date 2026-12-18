@@ -28,7 +28,6 @@
     justify-content: center;
   }
 
-  /* Фон вокруг видео на ПК */
   .ambient {
     position: fixed;
     inset: 0;
@@ -40,7 +39,6 @@
     filter: blur(40px);
   }
 
-  /* Вертикальный экран видео 9:16 */
   .video-shell {
     position: relative;
     z-index: 2;
@@ -54,22 +52,15 @@
   }
 
   @media (max-width: 480px) {
-    .video-shell {
-      width: 100vw;
-      height: 100vh;
-      border-radius: 0;
-    }
+    .video-shell { width: 100vw; height: 100vh; border-radius: 0; }
   }
 
-  /* Динамический фон */
   .bg-layer {
     position: absolute;
     inset: 0;
     z-index: 1;
     overflow: hidden;
-    background:
-      radial-gradient(circle at 50% 20%, #3b0764 0%, #11051f 45%, #05020c 100%);
-    transition: filter 0.6s ease;
+    background: radial-gradient(circle at 50% 20%, #3b0764 0%, #11051f 45%, #05020c 100%);
   }
 
   .orb {
@@ -106,7 +97,6 @@
     z-index: 3;
   }
 
-  /* Вспышка при кульминации */
   .flash {
     position: absolute;
     inset: 0;
@@ -114,7 +104,6 @@
     opacity: 0;
     pointer-events: none;
     z-index: 40;
-    transition: opacity 0.15s ease;
   }
   .flash.go { animation: flashAnim 0.45s ease-out forwards; }
   @keyframes flashAnim {
@@ -122,7 +111,6 @@
     100% { opacity: 0; }
   }
 
-  /* Верхний прогресс (Stories) */
   .top-ui {
     position: absolute;
     top: 0; left: 0; right: 0;
@@ -176,7 +164,6 @@
   }
   @keyframes pulseDot { 50% { opacity: 0.35; } }
 
-  /* Сцены видео */
   .scenes-wrap {
     position: absolute;
     inset: 0;
@@ -199,7 +186,7 @@
     opacity: 0;
     transform: scale(0.86) translateY(24px);
     filter: blur(10px);
-    transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22,1,0.36,1), filter 0.55s ease;
+    transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1), filter 0.5s ease;
     pointer-events: none;
   }
   .scene.active {
@@ -226,9 +213,9 @@
 
   .scene-title {
     font-family: 'Unbounded', sans-serif;
-    font-size: clamp(28px, 7vw, 42px);
+    font-size: clamp(24px, 6.2vw, 36px);
     font-weight: 900;
-    line-height: 1.08;
+    line-height: 1.14;
     text-transform: uppercase;
     background: linear-gradient(135deg, #fff 0%, #ff9ec2 50%, #c084fc 100%);
     -webkit-background-clip: text;
@@ -238,7 +225,7 @@
   }
 
   .scene-title.huge {
-    font-size: clamp(34px, 8.5vw, 50px);
+    font-size: clamp(30px, 7.6vw, 44px);
     background: linear-gradient(135deg, #ffffff, #ff3d8b, #ffd166);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -252,20 +239,21 @@
   }
 
   .scene-sub {
-    font-size: 15px;
+    font-size: 14.5px;
     line-height: 1.5;
-    color: rgba(255,255,255,0.88);
+    color: rgba(255,255,255,0.9);
     max-width: 300px;
     font-weight: 600;
   }
 
   .scene-quote {
     font-family: 'Unbounded', sans-serif;
-    font-size: clamp(20px, 5vw, 26px);
+    font-size: clamp(18px, 4.6vw, 24px);
     font-weight: 800;
     line-height: 1.3;
     color: #fff;
     text-shadow: 0 4px 25px rgba(139, 92, 246, 0.9);
+    margin-bottom: 10px;
   }
 
   .name-glow {
@@ -292,7 +280,7 @@
     justify-content: center;
   }
   .big-sticker {
-    font-size: 38px;
+    font-size: 36px;
     padding: 10px 14px;
     border-radius: 20px;
     background: rgba(255,255,255,0.1);
@@ -302,12 +290,12 @@
   }
   .big-sticker:nth-child(2) { animation-delay: 0.3s; }
   .big-sticker:nth-child(3) { animation-delay: 0.6s; }
+  .big-sticker:nth-child(4) { animation-delay: 0.9s; }
   @keyframes stickerBounce {
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-8px) rotate(4deg); }
   }
 
-  /* Субтитры-караоке внизу */
   .caption-bar {
     position: absolute;
     left: 16px;
@@ -323,18 +311,15 @@
     border: 1px solid rgba(255,255,255,0.16);
     padding: 10px 14px;
     border-radius: 16px;
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     line-height: 1.35;
     color: #fff;
     box-shadow: 0 8px 25px rgba(0,0,0,0.4);
     transition: transform 0.2s ease;
   }
-  .caption-pill.pop {
-    transform: scale(1.04);
-  }
+  .caption-pill.pop { transform: scale(1.04); }
 
-  /* Нижняя панель TikTok + диск */
   .bottom-ui {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -345,16 +330,8 @@
     justify-content: space-between;
     background: linear-gradient(to top, rgba(0,0,0,0.78), transparent);
   }
-  .author-block {
-    font-size: 13px;
-    font-weight: 800;
-  }
-  .author-sub {
-    font-size: 11.5px;
-    color: rgba(255,255,255,0.78);
-    margin-top: 3px;
-    font-weight: 500;
-  }
+  .author-block { font-size: 13px; font-weight: 800; }
+  .author-sub { font-size: 11.5px; color: rgba(255,255,255,0.78); margin-top: 3px; font-weight: 500; }
   .music-marquee {
     margin-top: 8px;
     display: inline-flex;
@@ -370,21 +347,16 @@
   }
 
   .disc-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    width: 44px; height: 44px; border-radius: 50%;
     background: radial-gradient(circle, #fff 0%, #fff 18%, #111 19%, #333 60%, #111 100%);
     border: 2px solid rgba(255,255,255,0.6);
     box-shadow: 0 0 18px rgba(255, 61, 139, 0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     font-size: 18px;
   }
   .disc-box.spinning { animation: spinDisc 4s linear infinite; }
   @keyframes spinDisc { to { transform: rotate(360deg); } }
 
-  /* Правая панель действий (лайки/стикеры) */
   .side-rail {
     position: absolute;
     right: 12px;
@@ -396,165 +368,94 @@
     align-items: center;
   }
   .rail-btn {
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
+    width: 44px; height: 44px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,0.2);
     background: rgba(18, 12, 32, 0.65);
     backdrop-filter: blur(10px);
     color: white;
     font-size: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     cursor: pointer;
     transition: transform 0.2s ease, background 0.2s;
     position: relative;
   }
-  .rail-btn:hover {
-    transform: scale(1.12);
-    background: rgba(255, 61, 139, 0.35);
-  }
+  .rail-btn:hover { transform: scale(1.12); background: rgba(255, 61, 139, 0.35); }
   .rail-btn:active { transform: scale(0.9); }
   .rail-count {
-    position: absolute;
-    bottom: -15px;
-    font-size: 10px;
-    font-weight: 800;
-    color: #fff;
+    position: absolute; bottom: -15px;
+    font-size: 10px; font-weight: 800; color: #fff;
   }
 
-  /* Обложка "Нажми чтобы включить" */
   .cover {
-    position: absolute;
-    inset: 0;
-    z-index: 60;
+    position: absolute; inset: 0; z-index: 60;
     background: rgba(6, 3, 14, 0.86);
     backdrop-filter: blur(18px);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
     transition: opacity 0.45s ease, visibility 0.45s;
   }
-  .cover.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-  }
+  .cover.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
   .cover-badge {
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    color: #ff9ec2;
-    padding: 5px 12px;
-    border-radius: 999px;
+    font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase;
+    color: #ff9ec2; padding: 5px 12px; border-radius: 999px;
     border: 1px solid rgba(255, 61, 139, 0.45);
     background: rgba(255, 61, 139, 0.14);
     margin-bottom: 14px;
   }
   .cover h1 {
     font-family: 'Unbounded', sans-serif;
-    font-size: 30px;
-    font-weight: 900;
-    line-height: 1.15;
+    font-size: 30px; font-weight: 900; line-height: 1.15;
     background: linear-gradient(135deg, #fff, #ff8bb8, #c084fc);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     margin-bottom: 10px;
   }
   .cover p {
-    font-size: 13.5px;
-    color: rgba(255,255,255,0.78);
-    max-width: 270px;
-    line-height: 1.5;
-    margin-bottom: 24px;
+    font-size: 13.5px; color: rgba(255,255,255,0.78);
+    max-width: 280px; line-height: 1.5; margin-bottom: 22px;
   }
   .play-cover-btn {
-    width: 92px;
-    height: 92px;
-    border-radius: 50%;
-    border: none;
+    width: 92px; height: 92px; border-radius: 50%; border: none;
     background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
-    color: #fff;
-    font-size: 32px;
-    cursor: pointer;
+    color: #fff; font-size: 32px; cursor: pointer;
     box-shadow: 0 0 45px rgba(255, 61, 139, 0.75);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    display: flex; align-items: center; justify-content: center;
     transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
     margin-bottom: 12px;
   }
   .play-cover-btn:hover { transform: scale(1.08); }
   .play-cover-btn:active { transform: scale(0.94); }
-  .cover-hint {
-    font-size: 11.5px;
-    color: rgba(255,255,255,0.55);
-    margin-bottom: 18px;
-  }
+  .cover-hint { font-size: 11.5px; color: rgba(255,255,255,0.55); margin-bottom: 16px; }
 
   .sync-box {
-    display: flex;
-    align-items: center;
-    gap: 8px;
+    display: flex; align-items: center; gap: 8px;
     background: rgba(255,255,255,0.07);
     border: 1px solid rgba(255,255,255,0.14);
-    padding: 7px 10px;
-    border-radius: 14px;
-    font-size: 11px;
+    padding: 7px 10px; border-radius: 14px; font-size: 11px;
   }
   .sync-box button {
-    background: rgba(255,255,255,0.14);
-    border: none;
-    color: #fff;
-    padding: 5px 9px;
-    border-radius: 8px;
-    font-weight: 800;
-    cursor: pointer;
-    font-size: 11px;
+    background: rgba(255,255,255,0.14); border: none; color: #fff;
+    padding: 5px 9px; border-radius: 8px; font-weight: 800; cursor: pointer; font-size: 11px;
   }
   .sync-box button:hover { background: #ff3d8b; }
 
-  /* Кнопка повтора в конце */
   .end-overlay {
-    position: absolute;
-    inset: 0;
-    z-index: 55;
+    position: absolute; inset: 0; z-index: 55;
     background: rgba(5, 2, 12, 0.72);
     backdrop-filter: blur(10px);
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    text-align: center;
+    display: none; flex-direction: column; align-items: center; justify-content: center;
+    padding: 24px; text-align: center;
   }
   .end-overlay.show { display: flex; }
   .replay-btn {
-    margin-top: 18px;
-    padding: 13px 24px;
-    border-radius: 999px;
-    border: none;
+    margin-top: 18px; padding: 13px 24px; border-radius: 999px; border: none;
     background: linear-gradient(135deg, #ff3d8b, #8b5cf6);
-    color: #fff;
-    font-family: 'Unbounded', sans-serif;
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: 0 10px 30px rgba(255, 61, 139, 0.55);
+    color: #fff; font-family: 'Unbounded', sans-serif; font-size: 13px; font-weight: 800;
+    cursor: pointer; box-shadow: 0 10px 30px rgba(255, 61, 139, 0.55);
   }
   .replay-btn:active { transform: scale(0.95); }
 
-  /* Летящие сердечки */
   .floating-emoji {
-    position: fixed;
-    pointer-events: none;
-    z-index: 100;
-    font-size: 24px;
+    position: fixed; pointer-events: none; z-index: 100; font-size: 24px;
     animation: floatUp 1.6s ease-out forwards;
   }
   @keyframes floatUp {
@@ -568,7 +469,6 @@
 <div class="ambient"></div>
 
 <div class="video-shell" id="videoShell">
-  <!-- Фон -->
   <div class="bg-layer" id="bgLayer">
     <div class="orb orb-1"></div>
     <div class="orb orb-2"></div>
@@ -578,104 +478,21 @@
   <div class="vignette"></div>
   <div class="flash" id="flash"></div>
 
-  <!-- Верхняя панель Stories -->
   <div class="top-ui">
     <div class="story-bars" id="storyBars"></div>
     <div class="top-row">
       <span class="live-badge"><span class="live-dot"></span> ВИДЕО ДЛЯ КАРИНЫ</span>
-      <span id="videoTimer">0:00</span>
+      <span id="videoTimer">0:38</span>
     </div>
   </div>
 
-  <!-- Сцены -->
-  <div class="scenes-wrap" id="scenesWrap">
-    <!-- Сцена 0 -->
-    <div class="scene active" data-scene="0">
-      <span class="pill-tag">2026 • SPECIAL VIDEO</span>
-      <div class="name-glow">КАРИНА</div>
-      <div class="scene-sub">У меня есть кое-что важное,<br>что я хочу сказать тебе под эту песню…</div>
-      <div class="sticker-row">
-        <div class="big-sticker">💌</div>
-        <div class="big-sticker">✨</div>
-        <div class="big-sticker">💖</div>
-      </div>
-    </div>
+  <!-- Сцены генерируются из JS -->
+  <div class="scenes-wrap" id="scenesWrap"></div>
 
-    <!-- Сцена 1 -->
-    <div class="scene" data-scene="1">
-      <span class="pill-tag">🎵 GONE.Fludd — Как делишки</span>
-      <div class="scene-quote">«Детка, детка, детка,<br>уоу-эй...»</div>
-      <div class="sticker-row">
-        <div class="big-sticker">🔥</div>
-        <div class="big-sticker">💫</div>
-      </div>
-    </div>
-
-    <!-- Сцена 2: Главное признание -->
-    <div class="scene" data-scene="2">
-      <span class="pill-tag">❤️ ГЛАВНОЕ ПРИЗНАНИЕ</span>
-      <div class="scene-title huge">Я ХОЧУ, ЧТОБ ТЫ БЫЛА МОЕЙ ❤️</div>
-      <div class="scene-sub">Карина, слышишь? Это только для тебя.</div>
-      <div class="sticker-row">
-        <div class="big-sticker">💘</div>
-        <div class="big-sticker">🌹</div>
-        <div class="big-sticker">💍</div>
-      </div>
-    </div>
-
-    <!-- Сцена 3 -->
-    <div class="scene" data-scene="3">
-      <span class="pill-tag">✨ О НАС</span>
-      <div class="scene-title">Пока летает,<br>тает ночи тень</div>
-      <div class="scene-sub">Она — удача, я бегу за ней.<br>И я бегу за тобой, Карина.</div>
-    </div>
-
-    <!-- Сцена 4 -->
-    <div class="scene" data-scene="4">
-      <span class="pill-tag">🎰 JACKPOT</span>
-      <div class="scene-title">Ты мой джекпот,<br>я кричу: «БИНГО!»</div>
-      <div class="sticker-row">
-        <div class="big-sticker">🎰</div>
-        <div class="big-sticker">💘</div>
-        <div class="big-sticker">🔥</div>
-      </div>
-    </div>
-
-    <!-- Сцена 5 -->
-    <div class="scene" data-scene="5">
-      <span class="pill-tag">🫀 ПОЛОВИНКА</span>
-      <div class="scene-title">Заполонила меня<br>моя половинка</div>
-      <div class="scene-sub">Ты — моя половинка, Карина 💖</div>
-    </div>
-
-    <!-- Сцена 6 -->
-    <div class="scene" data-scene="6">
-      <span class="pill-tag">📞 АЛЛО?</span>
-      <div class="scene-quote">«Как делишки у моей малышки, алло?»</div>
-      <div class="scene-sub">У моей малышки — у тебя — всё будет отлично,<br>потому что я рядом ❤️</div>
-    </div>
-
-    <!-- Сцена 7: Финал -->
-    <div class="scene" data-scene="7">
-      <span class="pill-tag">💍 ФИНАЛ</span>
-      <div class="name-glow">КАРИНА</div>
-      <div class="scene-title">БУДЬ МОЕЙ<br>НАВСЕГДА ❤️</div>
-      <div class="scene-sub">Я тебя очень сильно люблю.</div>
-      <div class="sticker-row">
-        <div class="big-sticker">❤️</div>
-        <div class="big-sticker">💍</div>
-        <div class="big-sticker">✨</div>
-        <div class="big-sticker">💌</div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Субтитры -->
   <div class="caption-bar">
     <div class="caption-pill" id="captionPill">Карина, нажми ▶ чтобы начать видео…</div>
   </div>
 
-  <!-- Правая панель как в TikTok -->
   <div class="side-rail">
     <button class="rail-btn" id="likeBtn" onclick="likeBurst(event)">
       ❤️<span class="rail-count" id="likeCount">1</span>
@@ -685,7 +502,6 @@
     <button class="rail-btn" onclick="stickerBurst('✨', event)">✨</button>
   </div>
 
-  <!-- Нижняя панель -->
   <div class="bottom-ui">
     <div>
       <div class="author-block">@arkemzis • для Карины 💌</div>
@@ -699,19 +515,18 @@
   <div class="cover" id="cover">
     <span class="cover-badge">Видео-признание • 2026</span>
     <h1>Для Карины ❤️</h1>
-    <p>Нажми на кнопку, чтобы включить звук и запустить видео-признание.</p>
+    <p>Нажми на кнопку, чтобы включить звук и запустить видео с нужного момента песни.</p>
     <button class="play-cover-btn" id="startVideoBtn" onclick="startVideo()">▶</button>
-    <div class="cover-hint">Звук включится автоматически</div>
+    <div class="cover-hint">Старт с «твой выстрел…» • на 0:58 — главное признание</div>
 
     <div class="sync-box">
-      <span>Старт с признания:</span>
-      <button onclick="adjustStart(-3)">-3с</button>
-      <strong id="startLabel">0:45</strong>
-      <button onclick="adjustStart(3)">+3с</button>
+      <span>Старт звука:</span>
+      <button onclick="adjustStart(-1)">-1с</button>
+      <strong id="startLabel">0:38</strong>
+      <button onclick="adjustStart(1)">+1с</button>
     </div>
   </div>
 
-  <!-- Экран завершения -->
   <div class="end-overlay" id="endOverlay">
     <span class="pill-tag">Конец видео</span>
     <h2 style="font-family:'Unbounded',sans-serif;font-size:24px;line-height:1.2;">
@@ -728,50 +543,130 @@
 
 <script>
   // ============================================================
-  // НАСТРОЙКА СТАРТА (с какой секунды начинается признание)
+  // СТАРТ ЗВУКА: 0:38 — с «твой выстрел... Детка, ты карамель»
+  // На 0:58 — «Детка, детка, детка, уоу-эй»
+  // На 1:02 — «Я хочу, чтоб ты была моей ❤️»
   // ============================================================
-  let startSec = Number(localStorage.getItem('karina_video_start'));
-  if (!startSec || isNaN(startSec)) startSec = 45;
+  let startSec = Number(localStorage.getItem('karina_start_38'));
+  if (!startSec || isNaN(startSec)) startSec = 38;
 
-  const TOTAL_SCENES = 8;
-  const sceneDuration = 4.8; // примерно по 4.8 сек на сцену
-  const totalVideoDuration = TOTAL_SCENES * sceneDuration;
-
+  // Сцены синхронизированы по АБСОЛЮТНОМУ времени песни (в секундах)
   const scenes = [
     {
-      caption: "Карина, у меня есть кое-что важное сказать тебе…",
-      flash: false
+      time: 38.0,
+      end: 43.2,
+      tag: "🎯 ТВОЙ ВЫСТРЕЛ",
+      title: "«Я приму твой выстрел,<br>не могу терпеть уже»",
+      sub: "Целься в сердце, чтобы оно перестало жечь…",
+      stickers: ["🎯", "🔥", "💘"],
+      caption: "«Я приму твой выстрел, не могу терпеть уже (Эй) / Целься в сердце, чтобы оно перестало жечь»"
     },
     {
+      time: 43.2,
+      end: 47.5,
+      tag: "🍬 КАРАМЕЛЬ",
+      title: "«Детка, ты<br>карамель-карамель»",
+      sub: "Опутало только чарами-чарами…",
+      stickers: ["🍬", "✨", "💜"],
+      caption: "«Детка, ты карамель-карамель / Опутало только чарами-чарами»"
+    },
+    {
+      time: 47.5,
+      end: 51.5,
+      tag: "🎶 ДУША КРИЧИТ",
+      title: "«Душа кричит, будто<br>флейта свирелями»",
+      sub: "Губы твои стали алыми-алыми…",
+      stickers: ["🎶", "🌹", "💋"],
+      caption: "«Душа кричит, будто флейта свирелями / Губы твои стали алыми-алыми»"
+    },
+    {
+      time: 51.5,
+      end: 55.2,
+      tag: "🥂 ДО ТАЛОГО",
+      title: "«Выпью тебя я<br>до талого, мало мне»",
+      sub: "Медленный стал, пока мы с бокалами…",
+      stickers: ["🥂", "🔥", "💫"],
+      caption: "«Выпью тебя я до талого, мало мне / Медленный стал пока мы с бокалами»"
+    },
+    {
+      time: 55.2,
+      end: 58.0,
+      tag: "💧 САМЫЕ-САМЫЕ",
+      title: "«Ловим те капли,<br>что самыми-самыми»",
+      sub: "Станут для нас и залечат все раны нам…",
+      stickers: ["💧", "💖", "✨"],
+      caption: "«Ловим те капли, что самыми-самыми / Станут для нас и залечат все раны нам»"
+    },
+    {
+      time: 58.0,
+      end: 61.2,
+      tag: "🔥 0:58 • ГЛАВНЫЙ МОМЕНТ",
+      quote: "«Детка, детка, детка,<br>уоу-эй...»",
+      sub: "Сейчас будет самое важное…",
+      stickers: ["🔥", "💫", "💘"],
       caption: "«Детка, детка, детка, уоу-эй...»",
-      flash: false
+      flash: true,
+      hearts: 18
     },
     {
+      time: 61.2,
+      end: 65.5,
+      tag: "❤️ ПРИЗНАНИЕ",
+      huge: "Я ХОЧУ, ЧТОБ<br>ТЫ БЫЛА МОЕЙ ❤️",
+      sub: "Карина, это только для тебя.",
+      stickers: ["💘", "🌹", "💍"],
       caption: "«Я хочу, чтоб ты была моей ❤️»",
       flash: true,
-      hearts: 28
+      hearts: 36
     },
     {
-      caption: "«Пока летает, тает ночи тень — она удача, я бегу за ней»",
-      flash: false
+      time: 65.5,
+      end: 69.5,
+      tag: "✨ О НАС",
+      title: "«Пока летает,<br>тает ночи тень»",
+      sub: "Она — удача, я бегу за ней…",
+      stickers: ["🌙", "✨", "💫"],
+      caption: "«Пока летает, тает ночи тень / Она — удача, я бегу за ней»"
     },
     {
-      caption: "«Ты мой джекпот, я кричу: Бинго!»",
-      flash: false,
+      time: 69.5,
+      end: 74.0,
+      tag: "🎰 JACKPOT",
+      title: "«Ты мой джекпот,<br>я кричу: БИНГО!»",
+      sub: "Как делишки, детка, где твоя улыбка?",
+      stickers: ["🎰", "💘", "🔥"],
+      caption: "«Как делишки, детка, где твоя улыбка? Ты мой джекпот, я кричу: Бинго!»",
       hearts: 12
     },
     {
-      caption: "«Заполонила меня моя половинка»",
-      flash: false
+      time: 74.0,
+      end: 78.0,
+      tag: "🫀 ПОЛОВИНКА",
+      title: "«Заполонила меня<br>моя половинка»",
+      sub: "Ты — моя половинка, Карина 💖",
+      stickers: ["🫀", "💖", "💫"],
+      caption: "«Заполонила меня моя половинка»"
     },
     {
-      caption: "«Как делишки у моей малышки, алло?»",
-      flash: false
+      time: 78.0,
+      end: 83.0,
+      tag: "📞 АЛЛО?",
+      quote: "«Как делишки у моей<br>малышки, алло?»",
+      sub: "У моей малышки — у тебя — всё будет отлично, потому что я рядом ❤️",
+      stickers: ["📞", "💖", "✨"],
+      caption: "«Как делишки у моей малышки, алло?»"
     },
     {
+      time: 83.0,
+      end: 92.0,
+      tag: "💍 ФИНАЛ",
+      name: "КАРИНА",
+      huge: "БУДЬ МОЕЙ<br>НАВСЕГДА ❤️",
+      sub: "Я тебя очень сильно люблю.",
+      stickers: ["❤️", "💍", "✨", "💌"],
       caption: "Карина, будь моей навсегда ❤️",
       flash: true,
-      hearts: 40
+      hearts: 42
     }
   ];
 
@@ -784,6 +679,7 @@
   const discBox = document.getElementById('discBox');
   const startLabel = document.getElementById('startLabel');
   const storyBars = document.getElementById('storyBars');
+  const scenesWrap = document.getElementById('scenesWrap');
 
   let currentScene = -1;
   let lastCaption = "";
@@ -804,17 +700,35 @@
 
   function adjustStart(delta) {
     startSec = Math.max(0, startSec + delta);
-    localStorage.setItem('karina_video_start', startSec);
+    localStorage.setItem('karina_start_38', startSec);
     updateStartLabel();
   }
 
-  // Полоски прогресса
-  for (let i = 0; i < TOTAL_SCENES; i++) {
+  // Генерируем сцены в DOM
+  scenes.forEach((sc, idx) => {
+    const el = document.createElement('div');
+    el.className = 'scene';
+    el.dataset.scene = idx;
+
+    let inner = '';
+    if (sc.tag) inner += `<span class="pill-tag">${sc.tag}</span>`;
+    if (sc.name) inner += `<div class="name-glow">${sc.name}</div>`;
+    if (sc.quote) inner += `<div class="scene-quote">${sc.quote}</div>`;
+    if (sc.title) inner += `<div class="scene-title">${sc.title}</div>`;
+    if (sc.huge) inner += `<div class="scene-title huge">${sc.huge}</div>`;
+    if (sc.sub) inner += `<div class="scene-sub">${sc.sub}</div>`;
+    if (sc.stickers) {
+      inner += `<div class="sticker-row">${sc.stickers.map(s => `<div class="big-sticker">${s}</div>`).join('')}</div>`;
+    }
+    el.innerHTML = inner;
+    scenesWrap.appendChild(el);
+
+    // Полоска прогресса
     const seg = document.createElement('div');
     seg.className = 'story-seg';
-    seg.innerHTML = `<div class="story-seg-fill" id="segFill-${i}"></div>`;
+    seg.innerHTML = `<div class="story-seg-fill" id="segFill-${idx}"></div>`;
     storyBars.appendChild(seg);
-  }
+  });
 
   function triggerFlash() {
     flash.classList.remove('go');
@@ -850,33 +764,39 @@
     }
   }
 
-  function updateUI(rel) {
-    // Обновляем сегменты
-    const sceneIdx = Math.min(TOTAL_SCENES - 1, Math.floor(rel / sceneDuration));
-    const localProgress = (rel % sceneDuration) / sceneDuration;
-
-    for (let i = 0; i < TOTAL_SCENES; i++) {
-      const fill = document.getElementById('segFill-' + i);
-      if (!fill) continue;
-      if (i < sceneIdx) fill.style.width = '100%';
-      else if (i === sceneIdx) fill.style.width = (localProgress * 100) + '%';
-      else fill.style.width = '0%';
+  function updateUI(songTime) {
+    let sceneIdx = -1;
+    for (let i = 0; i < scenes.length; i++) {
+      if (songTime >= scenes[i].time) sceneIdx = i;
     }
+    if (sceneIdx < 0) sceneIdx = 0;
+
+    // Прогресс полосок
+    scenes.forEach((sc, i) => {
+      const fill = document.getElementById('segFill-' + i);
+      if (!fill) return;
+      if (songTime >= sc.end) fill.style.width = '100%';
+      else if (songTime >= sc.time) {
+        const p = (songTime - sc.time) / (sc.end - sc.time);
+        fill.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
+      } else {
+        fill.style.width = '0%';
+      }
+    });
 
     showScene(sceneIdx);
-    videoTimer.textContent = fmt(Math.max(0, rel));
+    videoTimer.textContent = fmt(songTime);
 
-    if (rel >= totalVideoDuration) {
+    const lastEnd = scenes[scenes.length - 1].end;
+    if (songTime >= lastEnd) {
       finishVideo();
     }
   }
 
   function loop() {
     if (!playing) return;
-    const rel = audio.currentTime - startSec;
-    if (rel >= 0) {
-      updateUI(rel);
-    }
+    const t = audio.currentTime;
+    if (t >= startSec) updateUI(t);
     rafId = requestAnimationFrame(loop);
   }
 
@@ -885,18 +805,16 @@
     endOverlay.classList.remove('show');
 
     const beginPlayback = () => {
-      try {
-        audio.currentTime = startSec;
-      } catch (e) {}
+      try { audio.currentTime = startSec; } catch (e) {}
       audio.play().then(() => {
         playing = true;
         discBox.classList.add('spinning');
         currentScene = -1;
         lastCaption = "";
         cancelAnimationFrame(rafId);
+        updateUI(startSec);
         loop();
       }).catch(() => {
-        // Повторная попытка по клику
         cover.classList.remove('hidden');
       });
     };
@@ -924,7 +842,6 @@
     startVideo();
   }
 
-  // Клик по центральной части — пауза/продолжить
   document.getElementById('videoShell').addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
     if (!cover.classList.contains('hidden')) return;
@@ -945,7 +862,6 @@
 
   audio.addEventListener('ended', finishVideo);
 
-  // Лайки и стикеры
   let likes = 1;
   const likeCount = document.getElementById('likeCount');
   function likeBurst(ev) {
@@ -975,4 +891,4 @@
   }
 </script>
 </body>
-</html>
+  </html>
