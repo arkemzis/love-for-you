@@ -2,8 +2,10 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Кристина ❤️ Видео-признание</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Аня 💜 Лучшая подруга</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&family=Unbounded:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -19,10 +21,13 @@
   html, body {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     background: #04020a;
     font-family: 'Inter', sans-serif;
     color: var(--white);
     overflow: hidden;
+    overscroll-behavior: none;
+    touch-action: manipulation;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -43,7 +48,8 @@
     position: relative;
     z-index: 2;
     width: min(100vw, 440px);
-    height: min(100vh, 860px);
+    height: 100dvh;
+    max-height: 860px;
     aspect-ratio: 9 / 16;
     background: #0a0616;
     border-radius: 32px;
@@ -52,7 +58,7 @@
   }
 
   @media (max-width: 480px) {
-    .video-shell { width: 100vw; height: 100vh; border-radius: 0; }
+    .video-shell { width: 100vw; height: 100dvh; max-height: none; border-radius: 0; }
   }
 
   .bg-layer {
@@ -85,6 +91,7 @@
     background-image: linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
                       linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
     background-size: 34px 34px;
+    -webkit-mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
     mask-image: radial-gradient(circle at center, black 30%, transparent 85%);
     pointer-events: none;
   }
@@ -114,7 +121,7 @@
   .top-ui {
     position: absolute;
     top: 0; left: 0; right: 0;
-    padding: 14px 14px 8px;
+    padding: calc(14px + env(safe-area-inset-top)) 14px 8px;
     z-index: 30;
     background: linear-gradient(to bottom, rgba(0,0,0,0.65), transparent);
   }
@@ -132,9 +139,12 @@
   }
   .story-seg-fill {
     height: 100%;
-    width: 0%;
+    width: 100%;
     background: #fff;
     border-radius: 99px;
+    transform-origin: left center;
+    transform: scaleX(0);
+    will-change: transform;
     box-shadow: 0 0 8px #fff;
   }
   .top-row {
@@ -187,6 +197,7 @@
     transform: scale(0.92) translateY(14px);
     transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22,1,0.36,1);
     pointer-events: none;
+    will-change: transform, opacity;
   }
   .scene.active {
     opacity: 1;
@@ -217,6 +228,7 @@
     text-transform: uppercase;
     background: linear-gradient(135deg, #fff 0%, #ff9ec2 50%, #c084fc 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 6px 24px rgba(255, 61, 139, 0.45));
     margin-bottom: 10px;
@@ -226,6 +238,7 @@
     font-size: clamp(28px, 7.2vw, 42px);
     background: linear-gradient(135deg, #ffffff, #ff3d8b, #ffd166);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     filter: drop-shadow(0 0 22px rgba(255, 61, 139, 0.9));
     animation: beatZoom 1.2s ease-in-out infinite;
@@ -251,6 +264,7 @@
     background: linear-gradient(90deg, #ff3d8b, #c084fc, #22d3ee, #ff3d8b);
     background-size: 300% 100%;
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     animation: gradMove 2.5s linear infinite;
     margin: 6px 0;
@@ -280,7 +294,7 @@
     position: absolute;
     left: 14px;
     right: 70px;
-    bottom: 76px;
+    bottom: calc(76px + env(safe-area-inset-bottom));
     z-index: 25;
     pointer-events: none;
   }
@@ -301,7 +315,7 @@
   .bottom-ui {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    padding: 12px 16px 18px;
+    padding: 12px 16px calc(18px + env(safe-area-inset-bottom));
     z-index: 28;
     display: flex;
     align-items: flex-end;
@@ -333,6 +347,7 @@
     box-shadow: 0 0 18px rgba(255, 61, 139, 0.7);
     display: flex; align-items: center; justify-content: center;
     font-size: 18px;
+    will-change: transform;
   }
   .disc-box.spinning { animation: spinDisc 4s linear infinite; }
   @keyframes spinDisc { to { transform: rotate(360deg); } }
@@ -340,7 +355,7 @@
   .side-rail {
     position: absolute;
     right: 12px;
-    bottom: 115px;
+    bottom: calc(115px + env(safe-area-inset-bottom));
     z-index: 29;
     display: flex;
     flex-direction: column;
@@ -357,7 +372,9 @@
     display: flex; align-items: center; justify-content: center;
     cursor: pointer;
     position: relative;
+    transition: transform 0.14s ease;
   }
+  .rail-btn:active { transform: scale(0.9); }
   .rail-count {
     position: absolute; bottom: -15px;
     font-size: 10px; font-weight: 800; color: #fff;
@@ -383,7 +400,8 @@
     font-family: 'Unbounded', sans-serif;
     font-size: 28px; font-weight: 900; line-height: 1.15;
     background: linear-gradient(135deg, #fff, #ff8bb8, #c084fc);
-    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
     margin-bottom: 8px;
   }
   .cover p {
@@ -398,6 +416,7 @@
     display: flex; align-items: center; justify-content: center;
     margin-bottom: 10px;
   }
+  .play-cover-btn:active { transform: scale(0.94); }
   .cover-hint { font-size: 11px; color: rgba(255,255,255,0.55); margin-bottom: 12px; }
 
   .cover-btns {
@@ -417,7 +436,6 @@
     font-weight: 700;
     cursor: pointer;
   }
-  .settings-toggle:hover { background: rgba(255,255,255,0.2); }
 
   /* ===== РЕДАКТОР КАДРОВ ===== */
   .editor-panel {
@@ -432,7 +450,7 @@
   .editor-panel.open { display: flex; }
 
   .editor-header {
-    padding: 12px 14px 10px;
+    padding: calc(12px + env(safe-area-inset-top)) 14px 10px;
     background: rgba(15, 12, 28, 0.95);
     border-bottom: 1px solid rgba(255,255,255,0.12);
     flex-shrink: 0;
@@ -474,7 +492,6 @@
   .editor-audio-controls {
     display: flex;
     gap: 5px;
-    flex-wrap: nowrap;
   }
   .editor-audio-controls button {
     flex: 1;
@@ -501,8 +518,6 @@
     flex-direction: column;
     gap: 12px;
   }
-  .editor-list::-webkit-scrollbar { width: 5px; }
-  .editor-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 6px; }
 
   .frame-card {
     background: rgba(255,255,255,0.06);
@@ -595,7 +610,7 @@
   .editor-footer {
     position: absolute;
     left: 0; right: 0; bottom: 0;
-    padding: 10px 12px 14px;
+    padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
     background: rgba(12, 9, 24, 0.96);
     border-top: 1px solid rgba(255,255,255,0.12);
     display: flex;
@@ -677,28 +692,28 @@
   <div class="top-ui">
     <div class="story-bars" id="storyBars"></div>
     <div class="top-row">
-      <span class="live-badge"><span class="live-dot"></span> ВИДЕО ДЛЯ КРИСТИНЫ</span>
-      <span id="videoTimer">0:43</span>
+      <span class="live-badge"><span class="live-dot"></span> ВИДЕО ДЛЯ АНИ</span>
+      <span id="videoTimer">0:44</span>
     </div>
   </div>
 
   <div class="scenes-wrap" id="scenesWrap"></div>
 
   <div class="caption-bar">
-    <div class="caption-pill" id="captionPill">Кристина, нажми ▶ чтобы начать видео…</div>
+    <div class="caption-pill" id="captionPill">Аня, нажми ▶ чтобы начать видео…</div>
   </div>
 
   <div class="side-rail">
-    <button class="rail-btn" onclick="likeBurst(event)">❤️<span class="rail-count" id="likeCount">1</span></button>
-    <button class="rail-btn" onclick="stickerBurst('🥹', event)">🥹</button>
+    <button class="rail-btn" onclick="likeBurst(event)">💜<span class="rail-count" id="likeCount">1</span></button>
+    <button class="rail-btn" onclick="stickerBurst('🫂', event)">🫂</button>
     <button class="rail-btn" onclick="stickerBurst('🔥', event)">🔥</button>
     <button class="rail-btn" onclick="stickerBurst('✨', event)">✨</button>
   </div>
 
   <div class="bottom-ui">
     <div>
-      <div class="author-block">@arkemzis • для Кристины 💌</div>
-      <div class="author-sub">Признание в любви • 2026</div>
+      <div class="author-block">@arkemzis • для Ани 💜</div>
+      <div class="author-sub">Лучшая подруга • 2026</div>
       <div class="music-marquee">🎵 GONE.Fludd — КАК ДЕЛИШКИ</div>
     </div>
     <div class="disc-box" id="discBox">💿</div>
@@ -708,9 +723,9 @@
 
   <!-- Обложка -->
   <div class="cover" id="cover">
-    <span class="cover-badge">Видео-признание • 2026</span>
-    <h1>Для Кристины ❤️</h1>
-    <p>Нажми ▶, чтобы включить видео. Или открой редактор, чтобы настроить каждый кадр под песню.</p>
+    <span class="cover-badge">Для лучшей подруги • 2026</span>
+    <h1>Для Ани 💜</h1>
+    <p>Нажми ▶, чтобы включить видео. Или открой редактор, чтобы настроить каждый кадр под себя.</p>
     <button class="play-cover-btn" onclick="startVideo()">▶</button>
     <div class="cover-hint" id="coverHint">Кадров: 18 • Первый с 0:44.4</div>
 
@@ -750,157 +765,157 @@
   <div class="end-overlay" id="endOverlay">
     <span class="pill-tag">Конец видео</span>
     <h2 style="font-family:'Unbounded',sans-serif;font-size:24px;line-height:1.2;">
-      Кристина, я хочу,<br>чтобы ты была моей ❤️
+      Аня, ты —<br>лучшая подруга 💜
     </h2>
     <p style="margin-top:10px;color:rgba(255,255,255,0.78);font-size:13.5px;">
-      Пересмотреть ещё раз?
+      Спасибо, что ты есть. Пересмотреть ещё раз?
     </p>
     <button class="replay-btn" onclick="replayVideo()">🔁 Смотреть снова</button>
   </div>
 </div>
 
-<audio id="audio" src="kak-delishki.mp3?v=5" preload="auto"></audio>
+<audio id="audio" src="kak-delishki.mp3?v=5" preload="auto" playsinline webkit-playsinline></audio>
 
-<!-- Встроенные начальные кадры для Кристины -->
+<!-- Встроенные кадры для Ани (18 кадров, те же тайминги 44.4 → 84.0) -->
 <script id="initial-frames" type="application/json">[
   {
     "time": 44.4,
-    "tag": "🎯 ТВОЙ ВЫСТРЕЛ",
-    "text": "Я приму твой выстрел,<br>не могу терпеть уже",
-    "sub": "Целься в сердце, чтобы оно перестало жечь…",
-    "caption": "«Я приму твой выстрел, не могу терпеть уже (Эй)»",
-    "stickers": "🎯🔥💘",
+    "tag": "💜 ЛУЧШАЯ ПОДРУГА",
+    "text": "Аня, это видео<br>только для тебя",
+    "sub": "Погнали 💫",
+    "caption": "Аня, слышишь? Это только для тебя 💜",
+    "stickers": "💜✨🫂",
     "huge": false,
     "flash": false,
     "hearts": 6
   },
   {
     "time": 47.2,
-    "tag": "💔 В СЕРДЦЕ",
-    "text": "Целься в сердце, чтобы<br>оно перестало жечь",
+    "tag": "🤝 СВОЯ",
+    "text": "С тобой даже<br>обычный день — топ",
     "sub": "",
-    "caption": "«Целься в сердце, чтобы оно перестало жечь (Жечь)»",
-    "stickers": "",
+    "caption": "С тобой даже обычный день — топ",
+    "stickers": "😎🔥",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 50.6,
-    "tag": "🍬 КАРАМЕЛЬ",
-    "text": "Детка, ты<br>карамель-карамель",
+    "tag": "🫂 ЗА ТЕБЯ",
+    "text": "Ты всегда прикроешь<br>и поймёшь без слов",
     "sub": "",
-    "caption": "«Детка, ты карамель-карамель»",
-    "stickers": "🍬✨💜",
+    "caption": "Ты всегда прикроешь и поймёшь без слов",
+    "stickers": "🫂💜✨",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
-    "time": 52,
-    "tag": "✨ ЧАРАМИ",
-    "text": "Опутало только<br>чарами-чарами",
+    "time": 52.0,
+    "tag": "😂 ВАЙБ",
+    "text": "С тобой можно<br>ржать до слёз",
     "sub": "",
-    "caption": "«Опутало только чарами-чарами»",
-    "stickers": "",
+    "caption": "С тобой можно ржать до слёз",
+    "stickers": "😂🔥",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 53.5,
-    "tag": "🎶 ДУША КРИЧИТ",
-    "text": "Душа кричит, будто<br>флейта свирелями",
+    "tag": "🎧 ОДНА ВОЛНА",
+    "text": "Мы с тобой<br>на одной волне",
     "sub": "",
-    "caption": "«Душа кричит, будто флейта свирелями»",
-    "stickers": "🎶🌹",
+    "caption": "Мы с тобой на одной волне",
+    "stickers": "🎧✨",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 54.9,
-    "tag": "💋 АЛЫМИ",
-    "text": "Губы твои стали<br>алыми-алыми",
+    "tag": "💬 СВОИ",
+    "text": "С тобой можно<br>говорить обо всём",
     "sub": "",
-    "caption": "«Губы твои стали алыми-алыми»",
-    "stickers": "",
+    "caption": "С тобой можно говорить обо всём",
+    "stickers": "💬💜",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 56.7,
-    "tag": "🥂 ДО ТАЛОГО",
-    "text": "Выпью тебя я<br>до талого, мало мне",
+    "tag": "⚡ ПОДДЕРЖКА",
+    "text": "Ты — человек,<br>на которого можно положиться",
     "sub": "",
-    "caption": "«Выпью тебя я до талого, мало мне»",
-    "stickers": "🥂🔥",
+    "caption": "Ты — человек, на которого можно положиться",
+    "stickers": "⚡🤝",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
-    "time": 58,
-    "tag": "🥂 БОКАЛЫ",
-    "text": "Медленный стал пока<br>мы с бокалами",
+    "time": 58.0,
+    "tag": "🌟 ЛУЧШАЯ",
+    "text": "Лучшая подруга —<br>это про тебя",
     "sub": "",
-    "caption": "«Медленный стал пока мы с бокалами»",
-    "stickers": "",
+    "caption": "Лучшая подруга — это про тебя",
+    "stickers": "🌟💜",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 59.1,
-    "tag": "💧 КАПЛИ",
-    "text": "Ловим те капли, что<br>самыми-самыми",
+    "tag": "💫 ВРЕМЯ",
+    "text": "Сколько бы времени<br>ни прошло — мы те же",
     "sub": "",
-    "caption": "«Ловим те капли, что самыми-самыми»",
-    "stickers": "💧💖",
+    "caption": "Сколько бы времени ни прошло — мы те же",
+    "stickers": "💫⏳",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
-    "time": 61,
-    "tag": "💖 ЗАЛЕЧАТ",
-    "text": "Станут для нас и<br>залечат все раны нам",
+    "time": 61.0,
+    "tag": "🔥 КОМАНДА",
+    "text": "Ты моя команда<br>и мой тыл",
     "sub": "",
-    "caption": "«Станут для нас и залечат все раны нам»",
-    "stickers": "",
+    "caption": "Ты моя команда и мой тыл",
+    "stickers": "🔥🛡️",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 63.1,
-    "tag": "🔥 ДЕТКА, ДЕТКА, ДЕТКА",
-    "text": "«Детка, детка, детка,<br>уоу-эй...»",
-    "sub": "Сейчас будет самое главное…",
-    "caption": "«Детка, детка, детка, уоу-эй...»",
-    "stickers": "🔥💫💘",
+    "tag": "💜 ГЛАВНОЕ",
+    "text": "Аня, ты<br>лучшая подруга",
+    "sub": "Сейчас будет самое важное…",
+    "caption": "Аня, ты лучшая подруга 💜",
+    "stickers": "💜✨🫂",
     "huge": false,
     "flash": true,
     "hearts": 14
   },
   {
     "time": 67.1,
-    "tag": "❤️ ПРИЗНАНИЕ",
-    "text": "Я ХОЧУ, ЧТОБ<br>ТЫ БЫЛА МОЕЙ ❤️",
-    "sub": "Кристина, это только для тебя.",
-    "caption": "«Я хочу, чтоб ты была моей ❤️»",
-    "stickers": "💘🌹💍",
+    "tag": "💜 СПАСИБО",
+    "text": "СПАСИБО, ЧТО<br>ТЫ ЕСТЬ 💜",
+    "sub": "Аня, это только для тебя.",
+    "caption": "Спасибо, что ты есть, Аня 💜",
+    "stickers": "💜🫂✨",
     "huge": true,
     "flash": true,
     "hearts": 36
   },
   {
     "time": 69.7,
-    "tag": "🌙 НОЧИ ТЕНЬ",
-    "text": "Пока летает,<br>тает ночи тень",
+    "tag": "🌙 ВСЕГДА",
+    "text": "Буду рядом,<br>когда нужно",
     "sub": "",
-    "caption": "«Пока летает, тает ночи тень»",
+    "caption": "Буду рядом, когда нужно",
     "stickers": "🌙✨",
     "huge": false,
     "flash": false,
@@ -908,67 +923,65 @@
   },
   {
     "time": 73.6,
-    "tag": "🏃 БЕГУ ЗА НЕЙ",
-    "text": "Она — удача,<br>я бегу за ней",
+    "tag": "🎯 БЕЗ ФАЛЬШИ",
+    "text": "С тобой всё<br>по-настоящему",
     "sub": "",
-    "caption": "«Она — удача, я бегу за ней»",
-    "stickers": "✨💫",
+    "caption": "С тобой всё по-настоящему",
+    "stickers": "🎯💜",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 75.8,
-    "tag": "😊 УЛЫБКА",
-    "text": "Как делишки, детка,<br>где твоя улыбка?",
+    "tag": "😎 СВОИ ЛЮДИ",
+    "text": "Ты моя своя<br>в доску",
     "sub": "",
-    "caption": "«Как делишки, детка, где твоя улыбка?»",
-    "stickers": "",
+    "caption": "Ты моя своя в доску",
+    "stickers": "😎🔥",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
     "time": 78.8,
-    "tag": "🎰 JACKPOT",
-    "text": "Ты мой джекпот,<br>я кричу: БИНГО!",
+    "tag": "🏆 ТОП",
+    "text": "Таких, как ты,<br>больше нет",
     "sub": "",
-    "caption": "«Ты мой джекпот, я кричу: Бинго!»",
-    "stickers": "🎰💘🔥",
+    "caption": "Таких, как ты, больше нет",
+    "stickers": "🏆💜",
     "huge": false,
     "flash": false,
     "hearts": 14
   },
   {
-    "time": 81,
-    "tag": "🫀 ПОЛОВИНКА",
-    "text": "Заполонила меня<br>моя половинка",
+    "time": 81.0,
+    "tag": "🫶 НАВСЕГДА",
+    "text": "Подруга —<br>это навсегда",
     "sub": "",
-    "caption": "«Заполонила меня моя половинка»",
-    "stickers": "",
+    "caption": "Подруга — это навсегда",
+    "stickers": "🫶✨",
     "huge": false,
     "flash": false,
     "hearts": 0
   },
   {
-    "time": 84,
-    "tag": "💍 ФИНАЛ",
-    "text": "БУДЬ МОЕЙ<br>НАВСЕГДА ❤️",
-    "sub": "Кристина, я тебя очень сильно люблю.",
-    "caption": "Кристина, будь моей навсегда ❤️",
-    "stickers": "❤️💍✨💌",
+    "time": 84.0,
+    "tag": "💜 ФИНАЛ",
+    "text": "ТЫ ЛУЧШАЯ<br>ПОДРУГА 💜",
+    "sub": "Спасибо, что ты есть.",
+    "caption": "Аня, ты лучшая подруга 💜",
+    "stickers": "💜🫂✨💌",
     "huge": true,
     "flash": true,
     "hearts": 44,
-    "name": "КРИСТИНА"
+    "name": "АНЯ"
   }
 ]</script>
 
 <script>
-  // ============================================================
-  // ЗАГРУЗКА КАДРОВ
-  // ============================================================
-  const STORAGE_KEY = 'kristina_frames_editor_v5';
+  const STORAGE_KEY = 'anya_bestie_frames_v1';
+  const MIN_SHOW_MS = 1300; // защита от пропуска текста
 
   function loadInitialFrames() {
     try {
@@ -981,7 +994,7 @@
     try {
       const emb = document.getElementById('initial-frames').textContent;
       const arr = JSON.parse(emb);
-      if (Array.isArray(arr)) return arr;
+      if (Array.isArray(arr) && arr.length) return arr;
     } catch (e) {}
     return [];
   }
@@ -1009,9 +1022,13 @@
   const backToEditorPill = document.getElementById('backToEditorPill');
 
   let currentScene = -1;
+  let pendingQueue = [];
+  let lastVisualChange = 0;
   let lastCaption = "";
   let playing = false;
+  let finished = false;
   let rafId = null;
+  let isBuffering = false;
   let editorOpen = false;
   let previewModeFromEditor = false;
 
@@ -1025,9 +1042,6 @@
       : `${m}:${String(s).padStart(2, '0')}`;
   }
 
-  // ============================================================
-  // ПОСТРОЕНИЕ ВИДЕО-СЦЕН ИЗ КАДРОВ
-  // ============================================================
   function buildScenes() {
     sortedFrames = [...frames].sort((a, b) => a.time - b.time);
 
@@ -1039,8 +1053,8 @@
         : null;
 
       return {
-        time: f.time,
-        end: Math.max(f.time + 0.4, end),
+        time: Number(f.time) || 0,
+        end: Math.max((Number(f.time) || 0) + 0.4, end),
         tag: f.tag || '',
         name: f.name || '',
         title: f.text || '',
@@ -1089,6 +1103,7 @@
     });
 
     currentScene = -1;
+    pendingQueue = [];
   }
 
   function triggerFlash() {
@@ -1097,9 +1112,12 @@
     flash.classList.add('go');
   }
 
-  function showScene(idx) {
-    if (idx === currentScene) return;
+  function showScene(idx, force = false) {
+    if (idx < 0 || idx >= scenes.length) return;
+    if (!force && idx === currentScene) return;
+
     currentScene = idx;
+    lastVisualChange = performance.now();
 
     document.querySelectorAll('.scene').forEach((el, i) => {
       el.classList.toggle('active', i === idx);
@@ -1116,46 +1134,65 @@
         const cx = window.innerWidth / 2;
         const cy = window.innerHeight / 2;
         for (let i = 0; i < sc.hearts; i++) {
-          setTimeout(() => spawnHeart(cx, cy, ['❤️','💖','💘','✨','💌'][i % 5]), i * 28);
+          setTimeout(() => spawnHeart(cx, cy, ['💜','🫂','✨','🔥','💌'][i % 5]), i * 28);
         }
       }
     }
   }
 
-  function updateUI(songTime) {
-    if (!scenes.length) return;
-    let sceneIdx = 0;
-    for (let i = 0; i < scenes.length; i++) {
-      if (songTime >= scenes[i].time) sceneIdx = i;
-    }
-
+  function updateSegments(songTime) {
     scenes.forEach((sc, i) => {
       const fill = document.getElementById('segFill-' + i);
       if (!fill) return;
-      if (songTime >= sc.end) fill.style.width = '100%';
+      let p = 0;
+      if (songTime >= sc.end) p = 1;
       else if (songTime >= sc.time) {
-        const p = (songTime - sc.time) / Math.max(0.01, sc.end - sc.time);
-        fill.style.width = Math.min(100, Math.max(0, p * 100)) + '%';
-      } else {
-        fill.style.width = '0%';
+        p = (songTime - sc.time) / Math.max(0.01, sc.end - sc.time);
+        p = Math.min(1, Math.max(0, p));
       }
+      fill.style.transform = `scaleX(${p.toFixed(4)})`;
     });
-
-    showScene(sceneIdx);
-    videoTimer.textContent = fmt(songTime);
-
-    const lastEnd = scenes[scenes.length - 1].end;
-    if (songTime >= lastEnd && !editorOpen) {
-      finishVideo();
-    }
   }
 
   function loop() {
     if (!playing) return;
+
     const t = audio.currentTime;
-    if (scenes.length && t >= scenes[0].time - 0.5) {
-      updateUI(t);
+    videoTimer.textContent = fmt(t);
+    updateSegments(t);
+
+    if (!isBuffering && !audio.seeking && scenes.length) {
+      const now = performance.now();
+
+      // Очередь строк, чтобы не пропускались
+      if (pendingQueue.length > 0) {
+        if (now - lastVisualChange >= MIN_SHOW_MS) {
+          showScene(pendingQueue.shift(), true);
+        }
+      }
+
+      let targetIdx = 0;
+      for (let i = 0; i < scenes.length; i++) {
+        if (t >= scenes[i].time) targetIdx = i;
+      }
+
+      if (currentScene < 0) {
+        showScene(0, true);
+      } else if (targetIdx > currentScene) {
+        for (let i = currentScene + 1; i <= targetIdx; i++) {
+          if (!pendingQueue.includes(i)) pendingQueue.push(i);
+        }
+        if (now - lastVisualChange >= MIN_SHOW_MS && pendingQueue.length > 0) {
+          showScene(pendingQueue.shift(), true);
+        }
+      }
+
+      const lastEnd = scenes[scenes.length - 1].end;
+      if (pendingQueue.length === 0 && currentScene === scenes.length - 1 && t >= lastEnd && !finished && !editorOpen) {
+        finishVideo();
+      }
     }
+
     rafId = requestAnimationFrame(loop);
   }
 
@@ -1164,23 +1201,30 @@
     endOverlay.classList.remove('show');
     backToEditorPill.classList.remove('show');
     previewModeFromEditor = false;
+    finished = false;
 
     if (!scenes.length) return;
-    const startTime = scenes[0].time;
+    const startTime = Math.max(0, scenes[0].time - 0.2);
 
     const go = () => {
       try { audio.currentTime = startTime; } catch (e) {}
-      audio.play().then(() => {
+      const p = audio.play();
+      const onOk = () => {
         playing = true;
+        isBuffering = false;
         discBox.classList.add('spinning');
         currentScene = -1;
+        pendingQueue = [];
         lastCaption = "";
         cancelAnimationFrame(rafId);
-        updateUI(startTime);
+        showScene(0, true);
         loop();
-      }).catch(() => {
-        cover.classList.remove('hidden');
-      });
+      };
+      if (p && p.then) {
+        p.then(onOk).catch(() => cover.classList.remove('hidden'));
+      } else {
+        onOk();
+      }
     };
 
     if (audio.readyState >= 1) go();
@@ -1188,6 +1232,8 @@
   }
 
   function finishVideo() {
+    if (finished) return;
+    finished = true;
     playing = false;
     cancelAnimationFrame(rafId);
     discBox.classList.remove('spinning');
@@ -1197,7 +1243,9 @@
 
   function replayVideo() {
     endOverlay.classList.remove('show');
+    finished = false;
     currentScene = -1;
+    pendingQueue = [];
     lastCaption = "";
     startVideo();
   }
@@ -1213,6 +1261,7 @@
       audio.play();
       playing = true;
       discBox.classList.add('spinning');
+      cancelAnimationFrame(rafId);
       loop();
     } else {
       audio.pause();
@@ -1222,13 +1271,15 @@
     }
   });
 
+  audio.addEventListener('waiting', () => { isBuffering = true; });
+  audio.addEventListener('stalled', () => { isBuffering = true; });
+  audio.addEventListener('playing', () => { isBuffering = false; });
+  audio.addEventListener('canplay', () => { isBuffering = false; });
   audio.addEventListener('ended', () => {
     if (!editorOpen && !previewModeFromEditor) finishVideo();
   });
 
-  // ============================================================
-  // РЕДАКТОР КАДРОВ
-  // ============================================================
+  // ===== РЕДАКТОР =====
   function openEditor() {
     editorOpen = true;
     previewModeFromEditor = false;
@@ -1241,7 +1292,7 @@
     audio.pause();
     editorPlayBtn.textContent = '▶ Играть';
 
-    if (audio.duration) {
+    if (isFinite(audio.duration)) {
       editorScrubber.max = audio.duration.toFixed(2);
     }
     editorScrubber.value = audio.currentTime.toFixed(2);
@@ -1273,7 +1324,6 @@
 
   function renderEditorList() {
     editorList.innerHTML = '';
-
     frames.sort((a, b) => a.time - b.time);
 
     frames.forEach((f, idx) => {
@@ -1294,7 +1344,7 @@
           <input type="text" value="${escapeAttr(f.tag || '')}" oninput="updateFrameField(${idx}, 'tag', this.value)">
         </div>
         <div class="frame-field">
-          <label>Главный текст / строка песни (можно &lt;br&gt;)</label>
+          <label>Главный текст / строка (можно &lt;br&gt;)</label>
           <textarea oninput="updateFrameField(${idx}, 'text', this.value)">${escapeHtml(f.text || '')}</textarea>
         </div>
         <div class="frame-field">
@@ -1306,13 +1356,13 @@
           <input type="text" value="${escapeAttr(f.sub || '')}" oninput="updateFrameField(${idx}, 'sub', this.value)">
         </div>
         <div class="frame-field">
-          <label>Стикеры через пробел (например: 💘 🌹 💍)</label>
+          <label>Стикеры через пробел</label>
           <input type="text" value="${escapeAttr(f.stickers || '')}" oninput="updateFrameField(${idx}, 'stickers', this.value)">
         </div>
         <div class="frame-flags">
           <label><input type="checkbox" ${f.huge ? 'checked' : ''} onchange="updateFrameField(${idx}, 'huge', this.checked)"> Huge</label>
           <label><input type="checkbox" ${f.flash ? 'checked' : ''} onchange="updateFrameField(${idx}, 'flash', this.checked)"> ⚡ Вспышка</label>
-          <label>❤️ Сердечки:
+          <label>💜 Сердечки:
             <input type="number" style="width:52px;padding:2px 4px;border-radius:6px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.2);color:#fff;"
                    value="${Number(f.hearts) || 0}" onchange="updateFrameField(${idx}, 'hearts', Number(this.value))">
           </label>
@@ -1358,7 +1408,7 @@
       text: "Текст нового кадра",
       sub: "",
       caption: "Подпись",
-      stickers: "💖",
+      stickers: "💜",
       huge: false,
       flash: false,
       hearts: 0
@@ -1408,7 +1458,7 @@
     localStorage.setItem(STORAGE_KEY, JSON.stringify(frames));
     buildScenes();
     if (!silent) {
-      alert('Кадры сохранены в браузере! Не забудь нажать «⬇️ Скачать index.html», чтобы загрузить обновлённый файл на GitHub.');
+      alert('Кадры сохранены! Не забудь нажать «⬇️ Скачать index.html», чтобы загрузить обновлённый файл на GitHub.');
     }
   }
 
@@ -1416,23 +1466,14 @@
     saveFrames(true);
     const clone = document.documentElement.cloneNode(true);
     const cfg = clone.querySelector('#initial-frames');
-    if (cfg) {
-      cfg.textContent = JSON.stringify(frames, null, 2);
-    }
-    const cloneEditor = clone.querySelector('#editorPanel');
-    if (cloneEditor) cloneEditor.classList.remove('open');
-    const cloneCover = clone.querySelector('#cover');
-    if (cloneCover) cloneCover.classList.remove('hidden');
-    const cloneEnd = clone.querySelector('#endOverlay');
-    if (cloneEnd) cloneEnd.classList.remove('show');
-    const clonePill = clone.querySelector('#backToEditorPill');
-    if (clonePill) clonePill.classList.remove('show');
-    const cloneList = clone.querySelector('#editorList');
-    if (cloneList) cloneList.innerHTML = '';
-    const cloneScenes = clone.querySelector('#scenesWrap');
-    if (cloneScenes) cloneScenes.innerHTML = '';
-    const cloneBars = clone.querySelector('#storyBars');
-    if (cloneBars) cloneBars.innerHTML = '';
+    if (cfg) cfg.textContent = JSON.stringify(frames, null, 2);
+    const ce = clone.querySelector('#editorPanel'); if (ce) ce.classList.remove('open');
+    const cc = clone.querySelector('#cover'); if (cc) cc.classList.remove('hidden');
+    const cend = clone.querySelector('#endOverlay'); if (cend) cend.classList.remove('show');
+    const cp = clone.querySelector('#backToEditorPill'); if (cp) cp.classList.remove('show');
+    const cl = clone.querySelector('#editorList'); if (cl) cl.innerHTML = '';
+    const cs = clone.querySelector('#scenesWrap'); if (cs) cs.innerHTML = '';
+    const cb = clone.querySelector('#storyBars'); if (cb) cb.innerHTML = '';
 
     const html = '<!DOCTYPE html>\n' + clone.outerHTML;
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
@@ -1461,7 +1502,7 @@
     cancelAnimationFrame(rafId);
 
     try { audio.currentTime = target.time; } catch (e) {}
-    updateUI(target.time);
+    showScene(idx, true);
     videoTimer.textContent = fmt(target.time);
   }
 
@@ -1479,8 +1520,9 @@
     playing = true;
     discBox.classList.add('spinning');
     currentScene = -1;
+    pendingQueue = [];
     lastCaption = "";
-    updateUI(target.time);
+    showScene(idx, true);
     cancelAnimationFrame(rafId);
     loop();
   }
@@ -1500,7 +1542,7 @@
     likeCount.textContent = likes;
     const x = ev ? ev.clientX : window.innerWidth - 40;
     const y = ev ? ev.clientY : window.innerHeight - 140;
-    for (let i = 0; i < 12; i++) spawnHeart(x, y, ['❤️','💖','💘','🔥','✨'][i % 5]);
+    for (let i = 0; i < 12; i++) spawnHeart(x, y, ['💜','🫂','✨','🔥','💌'][i % 5]);
   }
   function stickerBurst(emoji, ev) {
     const x = ev ? ev.clientX : window.innerWidth - 40;
